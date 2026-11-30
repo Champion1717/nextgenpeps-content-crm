@@ -83,10 +83,31 @@ site, so Vercel just serves the files.
 
 ## Notes
 
-- `cleanUrls` strips `.html` from URLs.
-- The rewrite sends any path without a file extension to `/index.html`, while
-  leaving `/api/*`, `/assets/*` and anything with an extension alone.
-- `index.html` is served with `max-age=0, must-revalidate` so a redeploy is picked
-  up immediately rather than served from a stale cache.
+- `cleanUrls` strips `.html` from URLs. Confirmed working.
+- The `Cache-Control` header rule is confirmed working: `/` responds with
+  `public, max-age=0, must-revalidate`, so a redeploy is picked up immediately
+  rather than served from a stale cache.
+- **Known issue: the SPA fallback rewrite does not take effect.** On this
+  no-framework static deployment, extensionless paths such as `/foo` return 404
+  instead of falling back to `/index.html`. Both the negative-lookahead form and
+  a plain `/(.*)` catch-all were deployed and tested live; neither fired, while
+  the `headers` rule from the same file did. This is a Vercel routing behaviour
+  for zero-config static projects, not a syntax error in this file.
+
+  It does not affect the deliverable today: the page has no client-side routing
+  at all (no `pushState`, no `popstate`, no hash routing), and its four tabs
+  switch in-page via `data-tab`. Nothing ever navigates to a sub-path.
+
+  If the CRM later adds real routes, the fallback has to be solved with the
+  lower-level `routes` property, which replaces `cleanUrls`, `headers` and
+  `rewrites`, or by moving to a framework preset.
 - A `.vercel.app` URL is public to anyone who has it. If this should not be, turn
   on Deployment Protection in the project's settings before sharing the link.
+
+## Deployment protection
+
+The project is created with Vercel Authentication on
+(`ssoProtection: all_except_custom_domains`). Every `.vercel.app` URL therefore
+asks for a Vercel login, and only a custom domain would be public. Check in a
+private window before sharing the link, and turn protection off in
+Settings > Deployment Protection if the report is meant to be open.
