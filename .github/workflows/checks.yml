@@ -1,0 +1,30 @@
+name: content checks
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - run: pip install pyyaml
+
+      - name: House rules
+        run: |
+          fail=0
+          for f in content/*.md; do
+            python checks/houserules.py "$f" || fail=1
+          done
+          exit $fail
+
+      - name: Build and verify citations
+        run: python build.py --check

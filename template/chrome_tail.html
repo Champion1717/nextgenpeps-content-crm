@@ -1,0 +1,225 @@
+<script>
+(function(){
+  var tabBtns = Array.prototype.slice.call(document.querySelectorAll('[role="tab"]'));
+  var tabPanels = Array.prototype.slice.call(document.querySelectorAll('[role="tabpanel"]'));
+  function applyTab(id) {
+    tabBtns.forEach(function(btn) {
+      var active = btn.getAttribute('data-tab') === id;
+      btn.setAttribute('aria-selected', active ? 'true' : 'false');
+      if (active) btn.classList.add('active');
+      else btn.classList.remove('active');
+    });
+    tabPanels.forEach(function(panel) {
+      if (panel.id === 'panel-' + id) panel.removeAttribute('hidden');
+      else panel.setAttribute('hidden', '');
+    });
+  }
+  function activateTab(id) {
+    applyTab(id);
+  }
+  tabBtns.forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      var id = btn.getAttribute('data-tab');
+      if (id) activateTab(id);
+    });
+  });
+
+  // Copy buttons (Markdown, HTML, Agent Prompt)
+  var copyBtns = Array.prototype.slice.call(document.querySelectorAll('[data-copy-target]'));
+  copyBtns.forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      var targetId = btn.getAttribute('data-copy-target');
+      var defaultLabel = btn.getAttribute('data-copy-label') || 'Copy';
+      var el = targetId ? document.getElementById(targetId) : null;
+      if (!el) return;
+      var text = el.value !== undefined ? el.value : (el.textContent || '');
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function() {
+          btn.textContent = 'Copied ✓';
+          setTimeout(function() { btn.textContent = defaultLabel; }, 2000);
+        });
+      }
+    });
+  });
+
+  // Global report theme sync (Dark Studio <-> Daylight Light Mode)
+  var readerStage = document.getElementById('reader-stage');
+  var themeBtns = Array.prototype.slice.call(document.querySelectorAll('[data-reader-theme-set]'));
+  function applyReaderSurface(mode) {
+    if (readerStage) readerStage.setAttribute('data-reader-theme', mode);
+    themeBtns.forEach(function(b) {
+      if (b.getAttribute('data-reader-theme-set') === mode) b.classList.add('active');
+      else b.classList.remove('active');
+    });
+  }
+  function setGlobalTheme(t) {
+    if (t !== 'dark' && t !== 'light') return;
+    document.documentElement.setAttribute('data-theme', t);
+    document.documentElement.style.colorScheme = t;
+    var tb = document.getElementById('atlas-theme-btn');
+    if (tb) tb.textContent = t === 'dark' ? 'Light theme' : 'Dark theme';
+    try { localStorage.setItem('ia.panel.theme', t); } catch (e) {}
+    applyReaderSurface(t === 'light' ? 'daylight' : 'dark');
+  }
+  var initialGlobalTheme = document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+  setGlobalTheme(initialGlobalTheme);
+  var atlasThemeBtn = document.getElementById('atlas-theme-btn');
+  if (atlasThemeBtn) {
+    atlasThemeBtn.addEventListener('click', function() {
+      var cur = document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+      setGlobalTheme(cur === 'dark' ? 'light' : 'dark');
+    });
+  }
+  window.addEventListener('message', function(ev) {
+    if (ev && ev.data && ev.data.type === 'ia-theme') setGlobalTheme(ev.data.theme);
+  });
+
+  // 1-Click Reader Surface Toggle (Dark Studio vs. Daylight Reader)
+  themeBtns.forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      var mode = btn.getAttribute('data-reader-theme-set') || 'dark';
+      applyReaderSurface(mode);
+    });
+  });
+
+  // Interactive Competitor Workbench (Master-Detail + Filter Pills + Prev/Next)
+  var compItems = Array.prototype.slice.call(document.querySelectorAll('.comp-item[data-comp-idx], .comp-bar-row[data-comp-name]'));
+  var compTitle = document.getElementById('comp-inspector-title');
+  var compKicker = document.getElementById('comp-inspector-kicker');
+  var compMeta = document.getElementById('comp-inspector-meta');
+  var compCover = document.getElementById('comp-inspector-cover');
+  var compBody = document.getElementById('comp-inspector-body');
+  var compUrl = document.getElementById('comp-inspector-url');
+  var compUrlWrap = document.getElementById('comp-inspector-url-wrap');
+  var compCleanUrl = document.getElementById('comp-inspector-clean-url');
+  var compWordsVal = document.getElementById('comp-metric-words-val');
+  var compWordsSub = document.getElementById('comp-metric-words-sub');
+  var compWordsBar = document.getElementById('comp-metric-words-bar');
+  var compAuthVal = document.getElementById('comp-metric-auth-val');
+  var compAuthSub = document.getElementById('comp-metric-auth-sub');
+  var compLane = document.getElementById('comp-metric-lane');
+  var compLanePill = document.getElementById('comp-metric-lane-pill');
+  var compHeadLanePill = document.getElementById('comp-head-lane-pill');
+  var compLaneCard = document.getElementById('comp-lane-card');
+  var compPrev = document.getElementById('comp-prev-btn');
+  var compNext = document.getElementById('comp-next-btn');
+  var filterBtns = Array.prototype.slice.call(document.querySelectorAll('.comp-filter-btn[data-comp-filter]'));
+
+  function selectCompRow(row) {
+    if (!row) return;
+    compItems.forEach(function(r) {
+      r.classList.remove('is-active');
+      r.setAttribute('aria-selected', 'false');
+    });
+    row.classList.add('is-active');
+    row.setAttribute('aria-selected', 'true');
+    if (compTitle) compTitle.textContent = row.getAttribute('data-comp-domain') || row.getAttribute('data-comp-name') || '';
+    if (compKicker) compKicker.textContent = row.getAttribute('data-comp-kicker') || '';
+    if (compMeta) compMeta.textContent = row.getAttribute('data-comp-meta') || '';
+    if (compCover) compCover.textContent = row.getAttribute('data-comp-cover') || '';
+    if (compBody) compBody.textContent = row.getAttribute('data-comp-gap') || '';
+    if (compWordsVal) compWordsVal.textContent = row.getAttribute('data-comp-words-val') || '';
+    if (compWordsSub) compWordsSub.textContent = row.getAttribute('data-comp-words-sub') || '';
+    if (compWordsBar) compWordsBar.style.width = (row.getAttribute('data-comp-words-pct') || '0') + '%';
+    if (compAuthVal) compAuthVal.textContent = row.getAttribute('data-comp-auth-val') || '';
+    if (compAuthSub) compAuthSub.textContent = row.getAttribute('data-comp-auth-sub') || '';
+    if (compLane) compLane.textContent = row.getAttribute('data-comp-lane') || '';
+    var lk = row.getAttribute('data-comp-lane-kind') || 'educational';
+    if (compLanePill) {
+      compLanePill.className = 'comp-lane-tag ' + lk;
+      compLanePill.textContent = row.getAttribute('data-comp-lane-type') || row.getAttribute('data-comp-lane-tag') || '';
+    }
+    if (compHeadLanePill) {
+      compHeadLanePill.className = 'comp-lane-tag ' + lk;
+      compHeadLanePill.textContent = row.getAttribute('data-comp-lane-tag') || '';
+    }
+    if (compLaneCard) {
+      compLaneCard.className = 'comp-metric-card kind-' + lk;
+    }
+    if (compCleanUrl) compCleanUrl.textContent = row.getAttribute('data-comp-clean-url') || '';
+    var href = row.getAttribute('data-comp-url') || '';
+    if (compUrl) {
+      if (href) {
+        compUrl.setAttribute('href', href);
+        compUrl.removeAttribute('hidden');
+        if (compUrlWrap) compUrlWrap.removeAttribute('hidden');
+      } else {
+        compUrl.setAttribute('hidden', '');
+        if (compUrlWrap) compUrlWrap.setAttribute('hidden', '');
+      }
+    }
+  }
+
+  compItems.forEach(function(row) {
+    row.addEventListener('click', function() { selectCompRow(row); });
+  });
+
+  function visibleCompItems() {
+    return compItems.filter(function(r) { return !r.hasAttribute('hidden'); });
+  }
+
+  function stepComp(delta) {
+    var vis = visibleCompItems();
+    if (!vis.length) return;
+    var cur = vis.findIndex(function(r) { return r.classList.contains('is-active'); });
+    var next = cur === -1 ? 0 : (cur + delta + vis.length) % vis.length;
+    selectCompRow(vis[next]);
+    if (vis[next] && vis[next].scrollIntoView) {
+      vis[next].scrollIntoView({ block: 'nearest' });
+    }
+  }
+
+  if (compPrev) compPrev.addEventListener('click', function() { stepComp(-1); });
+  if (compNext) compNext.addEventListener('click', function() { stepComp(1); });
+
+  filterBtns.forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      var mode = btn.getAttribute('data-comp-filter') || 'all';
+      filterBtns.forEach(function(b) { b.classList.toggle('is-active', b === btn); });
+      compItems.forEach(function(row) {
+        var pg = row.getAttribute('data-comp-page') || '1';
+        if (mode === 'all' || pg === mode) row.removeAttribute('hidden');
+        else row.setAttribute('hidden', '');
+      });
+      var vis = visibleCompItems();
+      if (vis.length && !vis.some(function(r) { return r.classList.contains('is-active'); })) {
+        selectCompRow(vis[0]);
+      }
+    });
+  });
+
+  // Cursor-tracked specular spotlight on .glass-surface
+  if (window.matchMedia && window.matchMedia('(pointer: fine)').matches) {
+    document.addEventListener('pointermove', function(e) {
+      var cards = document.querySelectorAll('.glass-surface');
+      for (var i = 0; i < cards.length; i++) {
+        var r = cards[i].getBoundingClientRect();
+        if (e.clientY >= r.top - 120 && e.clientY <= r.bottom + 120) {
+          cards[i].style.setProperty('--mx', (e.clientX - r.left) + 'px');
+          cards[i].style.setProperty('--my', (e.clientY - r.top) + 'px');
+        }
+      }
+    }, { passive: true });
+  }
+
+  // Higgsfield Video Loop Loader (only when loop file is ready and reduced-motion is off)
+  var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!reduceMotion && location.protocol !== 'file:') {
+    var vids = document.querySelectorAll('.higgy-stage-video[data-loop-ready="true"]');
+    var isMob = window.innerWidth <= 768;
+    for (var j = 0; j < vids.length; j++) {
+      (function(v) {
+        var src = isMob ? (v.getAttribute('data-src-mobile') || v.getAttribute('data-src')) : v.getAttribute('data-src');
+        if (!src) return;
+        v.src = src;
+        v.addEventListener('canplaythrough', function() {
+          v.classList.add('is-playing');
+          v.play().catch(function(){});
+        }, { once: true });
+        v.load();
+      })(vids[j]);
+    }
+  }
+})();
+</script>
+</body></html>

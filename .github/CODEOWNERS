@@ -1,0 +1,7 @@
+# The format is frozen. Content PRs touch content/ and d/ only.
+/template/   @Champion1717
+/build/      @Champion1717
+/checks/     @Champion1717
+/build.py    @Champion1717
+/vercel.json @Champion1717
+/.github/    @Champion1717
