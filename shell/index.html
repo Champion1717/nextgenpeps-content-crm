@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Intent Atlas · structural shell</title>
+<style>
+:root{
+  --ia-ground:#0b0d12; --ia-glass:#11141c; --ia-surface:#151924; --ia-surface-2:#1b2030;
+  --ia-line:#232838; --ia-line-2:#2c3346; --ia-ink:#e8ecf4; --ia-ink-2:#aab3c6;
+  --ia-ink-3:#7c869c; --ia-ink-4:#5a6378; --ia-cobalt:#4f7cff; --ia-cobalt-soft:#4f7cff1a;
+  --ia-good:#34d399; --ia-warn:#fbbf24; --ia-bad:#f87171;
+  --ia-font-ui:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+  --ia-font-display:Manrope,Inter,sans-serif;
+  --ia-font-mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ia-ground);color:var(--ia-ink);font-family:var(--ia-font-ui);font-size:14px;line-height:1.55}
+.ia-canvas{display:flex;min-height:100dvh}
+.ia-sidebar{width:232px;flex-shrink:0;background:var(--ia-glass);border-right:1px solid var(--ia-line);padding:14px}
+.ia-display{font-family:var(--ia-font-display);font-weight:800}
+.ia-ink-3{color:var(--ia-ink-3)} .ia-ink-4{color:var(--ia-ink-4)}
+.ia-nav-item{display:flex;justify-content:space-between;padding:7px 9px;border-radius:7px;color:var(--ia-ink-2);cursor:default}
+.ia-nav-item-active{background:var(--ia-surface-2);color:var(--ia-ink)}
+.ia-main{flex:1;min-width:0;display:flex;flex-direction:column}
+.ia-header{display:flex;align-items:center;gap:14px;height:56px;padding:0 20px;border-bottom:1px solid var(--ia-line);background:var(--ia-glass)}
+.ia-seg{display:flex;gap:4px;margin-left:8px}
+.ia-seg span{padding:5px 11px;border-radius:7px;color:var(--ia-ink-3);font-size:13px}
+.ia-seg span.on{background:var(--ia-surface-2);color:var(--ia-ink)}
+.ia-body{padding:22px;display:grid;gap:16px}
+.ia-card{background:var(--ia-surface);border:1px solid var(--ia-line);border-radius:12px;padding:16px}
+.ia-section-label{font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:var(--ia-ink-3);margin-bottom:11px}
+.ia-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:11px}
+.ia-field{background:var(--ia-surface-2);border:1px solid var(--ia-line);border-radius:9px;padding:10px 12px}
+.ia-field .k{font-size:11px;color:var(--ia-ink-3);text-transform:uppercase;letter-spacing:.05em}
+.ia-field .v{font-family:var(--ia-font-mono);font-size:12px;color:var(--ia-ink-4);margin-top:5px}
+.ia-table{width:100%;border-collapse:collapse;font-size:13px}
+.ia-table th{text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--ia-ink-3);padding:7px 9px;border-bottom:1px solid var(--ia-line-2);font-weight:600}
+.ia-table td{padding:8px 9px;border-bottom:1px solid var(--ia-line);color:var(--ia-ink-4);font-family:var(--ia-font-mono);font-size:12px}
+.ia-badge{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;border:1px solid}
+.ok{color:var(--ia-good);border-color:#34d39955;background:#34d3991a}
+.warn{color:var(--ia-warn);border-color:#fbbf2455;background:#fbbf241a}
+.bad{color:var(--ia-bad);border-color:#f8717155;background:#f871711a}
+.info{color:var(--ia-cobalt);border-color:#4f7cff55;background:var(--ia-cobalt-soft)}
+h1{font-family:var(--ia-font-display);font-size:30px;margin:0 0 4px}
+h2{font-family:var(--ia-font-display);font-size:17px;margin:0 0 3px}
+.note{border-left:2px solid var(--ia-cobalt);padding:10px 14px;background:var(--ia-cobalt-soft);border-radius:0 8px 8px 0;color:var(--ia-ink-2);font-size:13px}
+</style></head>
+<body><div class="ia-canvas">
+
+<aside class="ia-sidebar">
+  <div class="ia-display" style="font-size:15px">Intent Atlas</div>
+  <div class="ia-ink-3" style="font-size:12px;margin-bottom:16px">&lt;account name&gt;</div>
+  <div class="ia-nav-item">All websites</div>
+  <div class="ia-nav-item">Approvals</div>
+  <div class="ia-nav-item">Agent setup</div>
+  <div class="ia-nav-item">Team</div>
+  <div class="ia-nav-item">Credits <span class="ia-ink-4">&lt;n&gt;</span></div>
+  <div class="ia-section-label" style="margin-top:18px">Projects</div>
+  <div class="ia-nav-item ia-nav-item-active">&lt;site domain&gt;</div>
+</aside>
+
+<div class="ia-main">
+  <div class="ia-header">
+    <strong>&lt;site domain&gt;</strong>
+    <div class="ia-seg">
+      <span class="on">Live Site</span><span>E-Commerce Checker</span><span>Site Planner</span>
+      <span>Page Atlases (n)</span><span>Files</span>
+    </div>
+    <div style="margin-left:auto" class="ia-ink-3">Business Facts · Copy agent prompt · &lt;n&gt; credits</div>
+  </div>
+
+  <div class="ia-body">
+    <div class="note">Structural shell. Every value is a placeholder. Field names and
+    layout were captured from the live client app on 2026-11-30; the styling here is an
+    approximation in the same idiom, not their stylesheet. Full field reference:
+    <code>docs/intent-atlas-data-model.md</code>.</div>
+
+    <div class="ia-card">
+      <div class="ia-section-label">Live Site · standing audit</div>
+      <div class="ia-grid">
+        <div class="ia-field"><div class="k">Trajectory</div><div class="v">Declining | Flat | Growing</div></div>
+        <div class="ia-field"><div class="k">Penalty flags</div><div class="v">Core n/5 · Spam n/5</div></div>
+        <div class="ia-field"><div class="k">Task tracker</div><div class="v">&lt;done&gt; / &lt;total&gt; tasks</div></div>
+        <div class="ia-field"><div class="k">Page inventory</div><div class="v">&lt;n&gt; pages · verified · needs fix</div></div>
+        <div class="ia-field"><div class="k">Decisions</div><div class="v">&lt;n&gt; pending</div></div>
+        <div class="ia-field"><div class="k">Verification state</div><div class="v">Not verified yet | Verified</div></div>
+      </div>
+    </div>
+
+    <div class="ia-card">
+      <div class="ia-section-label">Decisions · per-URL, bucketed by click band (0 · 1–9 · 10–30 · 30+)</div>
+      <table class="ia-table">
+        <thead><tr><th>Page</th><th>Action</th><th>Target</th><th>Rationale</th><th>Traffic 90d</th><th>RD</th><th>State</th></tr></thead>
+        <tbody>
+          <tr><td>&lt;path&gt;</td><td><span class="ia-badge info">301</span></td><td>&lt;path&gt;</td><td>&lt;why, plus sequencing&gt;</td><td>&lt;clicks&gt; · &lt;impr&gt;</td><td>&lt;n&gt;</td><td><span class="ia-badge warn">Pending</span></td></tr>
+          <tr><td>&lt;path&gt;</td><td><span class="ia-badge bad">410</span></td><td>&mdash;</td><td>&lt;why&gt;</td><td>&lt;clicks&gt;</td><td>&lt;n&gt;</td><td><span class="ia-badge ok">Keep</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="ia-card">
+      <div class="ia-section-label">Business Facts · set once, reused by every page run</div>
+      <div class="ia-grid">
+        <div class="ia-field"><div class="k">Pricing</div><div class="v">&lt;unset&gt;</div></div>
+        <div class="ia-field"><div class="k">Guarantees</div><div class="v">&lt;unset&gt;</div></div>
+        <div class="ia-field"><div class="k">Refunds</div><div class="v">&lt;unset&gt;</div></div>
+        <div class="ia-field"><div class="k">Integrations</div><div class="v">&lt;unset&gt;</div></div>
+        <div class="ia-field"><div class="k">What you do not sell</div><div class="v">&lt;unset&gt;</div></div>
+      </div>
+    </div>
+
+    <div class="ia-card">
+      <div class="ia-section-label">Page Atlases</div>
+      <table class="ia-table">
+        <thead><tr><th>Keyword</th><th>Page</th><th>Tier</th><th>Status</th><th>Updated</th><th>Open</th></tr></thead>
+        <tbody><tr><td>&lt;head keyword&gt;</td><td>&lt;path&gt;</td><td>Premium (50 cr)</td>
+        <td><span class="ia-badge ok">Completed</span></td><td>&lt;date&gt;</td><td>Open report · Download</td></tr></tbody>
+      </table>
+    </div>
+
+    <h1 style="margin-top:14px">Page Atlas deliverable</h1>
+    <div class="ia-ink-3" style="margin-top:-6px">Four tabs. Self-contained HTML, ~430KB.</div>
+
+    <div class="ia-card">
+      <div class="ia-section-label">1. What Changed &amp; Why</div>
+      <div class="ia-grid">
+        <div class="ia-field"><div class="k">Executive summary</div><div class="v">2 paragraphs</div></div>
+        <div class="ia-field"><div class="k">Before</div><div class="v">position · words · weaknesses</div></div>
+        <div class="ia-field"><div class="k">After</div><div class="v">words · sections · verified facts · fixes</div></div>
+        <div class="ia-field"><div class="k">Head keyword</div><div class="v">&lt;string&gt;</div></div>
+        <div class="ia-field"><div class="k">Head aliases</div><div class="v">&lt;list&gt;</div></div>
+        <div class="ia-field"><div class="k">Final title / H1</div><div class="v">&lt;string&gt; / &lt;string&gt;</div></div>
+        <div class="ia-field"><div class="k">Page format</div><div class="v">&lt;one line&gt;</div></div>
+        <div class="ia-field"><div class="k">Who this serves</div><div class="v">&lt;one line&gt;</div></div>
+        <div class="ia-field"><div class="k">Main goal</div><div class="v">&lt;one line&gt;</div></div>
+        <div class="ia-field"><div class="k">How this page wins</div><div class="v">&lt;one line&gt;</div></div>
+      </div>
+    </div>
+
+    <div class="ia-card">
+      <div class="ia-section-label">2. Finished Page Copy &mdash; the only tab that ships</div>
+      <div class="ia-field"><div class="k">Body</div><div class="v">frontmatter title · H1 · H2 sections · word count · copy-as-markdown</div></div>
+    </div>
+
+    <div class="ia-card">
+      <div class="ia-section-label">3. Fact Check (COA) &mdash; generated, never authored</div>
+      <table class="ia-table">
+        <thead><tr><th>ID</th><th>State</th><th>Section</th><th>Claim</th><th>Source</th></tr></thead>
+        <tbody>
+          <tr><td>E01</td><td><span class="ia-badge ok">Verified</span></td><td>&lt;section&gt;</td><td>&lt;claim&gt;</td><td>PubMed / PMC / DailyMed / FDA / UniProt / USP</td></tr>
+          <tr><td>E13</td><td><span class="ia-badge warn">Corrected</span></td><td>&lt;section&gt;</td><td>&lt;what was wrong → what it became&gt;</td><td>&lt;source&gt;</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="ia-card">
+      <div class="ia-section-label">4. Publish with Your Agent</div>
+      <div class="ia-field"><div class="k">Body</div><div class="v">target URL · title · H1 · apply instructions</div></div>
+    </div>
+
+    <h2 style="margin-top:14px">Underlying files &mdash; richer than the tabs</h2>
+    <div class="ia-card">
+      <div class="ia-grid">
+        <div class="ia-field"><div class="k">report.md</div><div class="v">rankings · search lanes · competitors &amp; gaps · buyer situations · section plan with word budgets · tails</div></div>
+        <div class="ia-field"><div class="k">build_guide.md</div><div class="v">head meta · JSON-LD · legacy block disposition · build map · links checklist · facts to verify · business-fact placeholders</div></div>
+        <div class="ia-field"><div class="k">content.md</div><div class="v">the finished copy, source of truth</div></div>
+        <div class="ia-field"><div class="k">coa.md</div><div class="v">the full error ledger</div></div>
+      </div>
+    </div>
+
+  </div>
+</div>
+</div></body></html>
