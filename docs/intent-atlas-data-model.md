@@ -8,6 +8,62 @@ This is a structural record. It holds no audit data, only the shape of it.
 
 ---
 
+## Surface 0: account level
+
+Six pages above any single site. Captured 2026-11-30.
+
+### All websites (`/overview`)
+Roll-up across every site. Credits balance with the pay-as-you-go rate and a
+12-month expiry, website count, project and client counts, how many Checker and
+Planner reports exist, and how many Page Atlases are in progress. The table
+carries: Website, Client, Project, Site Checker state, Site Planner state, Page
+Atlases (n of n), Last activity. A project page (`/projects/<id>`) is the same
+view scoped to one project.
+
+### Approvals (`/approvals`)
+Every credit spend an agent requests lands here first.
+
+| Field | Shape |
+| --- | --- |
+| Waiting | count of jobs pending a decision |
+| Balance | shown at decision time |
+| Approval rule | e.g. "Ask twice before spending" |
+| History entry | job type and tier, site, keyword, requesting agent, age, credit cost |
+| History state | Approved / Cancelled / Expired |
+
+An unanswered request **expires**. That is the mechanism, not a failure.
+
+### Agent setup (`/agent`)
+An agent code to paste into Claude Code, Cursor, Codex or Antigravity; the
+approval rules; a list of connected agents plus disconnected history; and a
+manual API-key path for servers and CI.
+
+### Team (`/team`)
+Users with email, name, role, and date added. Roles: User (read-only), Manager,
+Admin. Actions: send login link, remove.
+
+### Credits (`/credits`)
+Balance, purchasable packs, Stripe receipts, and the price list.
+
+| Product | Scope | Cost |
+| --- | --- | --- |
+| Site Checker | whole site | 100 cr |
+| Site Planner · T1 Core Cleanup | up to 65 pages, 3–6 months | — |
+| Site Planner · T2 Growth Plan | up to 125 pages, 6–12 months | 200 cr |
+| Site Planner · T3 Expansion | up to 250 pages, 12–18 months | — |
+| Site Planner · T4 Enterprise | up to 500 pages, 12–24 months | 2,000 cr |
+| Page Atlas · Premium | per page | 50 cr |
+| Page Atlas · Standard | service, comparison, local area pages | 30 cr |
+| Guest Post Atlas · Premium | per post | 15 cr |
+| Guest Post Atlas · Standard | supporting post with links back | 5 cr |
+
+Packs: $500 → 500 cr ($1.00/cr); $1,000 → 1,100 cr (~$0.91/cr); $5,000 → 6,250 cr
+($0.80/cr). Credits valid 12 months.
+
+A Page Atlas **Ultra** tier also appears in approval history, above Premium.
+
+---
+
 ## Surface 1: site level (`clients.intentatlas.ai`)
 
 Set once per site and reused by every page run.

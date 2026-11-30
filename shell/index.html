@@ -74,6 +74,81 @@ h2{font-family:var(--ia-font-display);font-size:17px;margin:0 0 3px}
     approximation in the same idiom, not their stylesheet. Full field reference:
     <code>docs/intent-atlas-data-model.md</code>.</div>
 
+    <h1 style="margin-top:6px">Account level</h1>
+    <div class="ia-ink-3" style="margin-top:-6px">Above any single site. Six pages.</div>
+
+    <div class="ia-card">
+      <div class="ia-section-label">All websites (/overview) · and the same view scoped to one project</div>
+      <div class="ia-grid">
+        <div class="ia-field"><div class="k">Credits</div><div class="v">&lt;balance&gt; · $1/credit · valid 12 months</div></div>
+        <div class="ia-field"><div class="k">Websites</div><div class="v">&lt;n&gt; · &lt;n&gt; projects · &lt;n&gt; clients</div></div>
+        <div class="ia-field"><div class="k">Checker &amp; planner reports</div><div class="v">&lt;n&gt; Site Checker · &lt;n&gt; Site Planners</div></div>
+        <div class="ia-field"><div class="k">Page Atlases</div><div class="v">&lt;n&gt; in progress</div></div>
+      </div>
+      <table class="ia-table" style="margin-top:11px">
+        <thead><tr><th>Website</th><th>Client</th><th>Project</th><th>Site Checker</th><th>Site Planner</th><th>Page Atlases</th><th>Last activity</th></tr></thead>
+        <tbody><tr><td>&lt;domain&gt;</td><td>&lt;client&gt;</td><td>&lt;project&gt;</td><td>Completed</td><td>None yet</td><td>&lt;n&gt; of &lt;n&gt;</td><td>&lt;date&gt;</td></tr></tbody>
+      </table>
+    </div>
+
+    <div class="ia-card">
+      <div class="ia-section-label">Approvals (/approvals) · every credit spend passes through here</div>
+      <div class="ia-grid">
+        <div class="ia-field"><div class="k">Waiting</div><div class="v">&lt;n&gt; jobs</div></div>
+        <div class="ia-field"><div class="k">Approval rule</div><div class="v">Ask twice before spending</div></div>
+        <div class="ia-field"><div class="k">Balance at decision time</div><div class="v">&lt;n&gt; credits</div></div>
+      </div>
+      <table class="ia-table" style="margin-top:11px">
+        <thead><tr><th>Job</th><th>Site</th><th>Tier</th><th>Requested by</th><th>Age</th><th>Cost</th><th>State</th></tr></thead>
+        <tbody><tr><td>Page Atlas &mdash; "&lt;keyword&gt;"</td><td>&lt;domain&gt;</td><td>Ultra | Premium | Standard</td><td>&lt;agent name&gt;</td><td>&lt;n&gt;d ago</td><td>&lt;n&gt; cr</td>
+        <td><span class="ia-badge ok">Approved</span> <span class="ia-badge bad">Cancelled</span> <span class="ia-badge warn">Expired</span></td></tr></tbody>
+      </table>
+    </div>
+
+    <div class="ia-card">
+      <div class="ia-section-label">Agent setup (/agent)</div>
+      <div class="ia-grid">
+        <div class="ia-field"><div class="k">Agent code</div><div class="v">paste into Claude Code, Cursor, Codex, Antigravity</div></div>
+        <div class="ia-field"><div class="k">Connected agents</div><div class="v">&lt;n&gt; · plus disconnected history</div></div>
+        <div class="ia-field"><div class="k">Approval rules</div><div class="v">Ask twice before spending</div></div>
+        <div class="ia-field"><div class="k">Manual setup</div><div class="v">API key, for servers and CI</div></div>
+      </div>
+    </div>
+
+    <div class="ia-card">
+      <div class="ia-section-label">Team (/team)</div>
+      <table class="ia-table">
+        <thead><tr><th>Email</th><th>Name</th><th>Role</th><th>Added</th><th>Actions</th></tr></thead>
+        <tbody><tr><td>&lt;email&gt;</td><td>&lt;name&gt;</td><td>User (read-only) | Manager | Admin</td><td>&lt;date&gt;</td><td>Send login link · Remove</td></tr></tbody>
+      </table>
+    </div>
+
+    <div class="ia-card">
+      <div class="ia-section-label">Credits (/credits) · packs, Stripe receipts, and the price list</div>
+      <table class="ia-table">
+        <thead><tr><th>Product</th><th>Scope</th><th>Cost</th></tr></thead>
+        <tbody>
+          <tr><td>Site Checker</td><td>whole site</td><td>100 cr</td></tr>
+          <tr><td>Site Planner · T1 Core Cleanup</td><td>up to 65 pages, 3&ndash;6 months</td><td>&mdash;</td></tr>
+          <tr><td>Site Planner · T2 Growth Plan</td><td>up to 125 pages, 6&ndash;12 months</td><td>200 cr</td></tr>
+          <tr><td>Site Planner · T3 Expansion</td><td>up to 250 pages, 12&ndash;18 months</td><td>&mdash;</td></tr>
+          <tr><td>Site Planner · T4 Enterprise</td><td>up to 500 pages, 12&ndash;24 months</td><td>2,000 cr</td></tr>
+          <tr><td>Page Atlas · Premium</td><td>per page</td><td>50 cr</td></tr>
+          <tr><td>Page Atlas · Standard</td><td>service, comparison, local area pages</td><td>30 cr</td></tr>
+          <tr><td>Guest Post Atlas · Premium</td><td>per post</td><td>15 cr</td></tr>
+          <tr><td>Guest Post Atlas · Standard</td><td>supporting post with links back</td><td>5 cr</td></tr>
+        </tbody>
+      </table>
+      <div class="ia-grid" style="margin-top:11px">
+        <div class="ia-field"><div class="k">Standard Pack</div><div class="v">$500 &rarr; 500 cr · $1.00/cr</div></div>
+        <div class="ia-field"><div class="k">Growth Pack</div><div class="v">$1,000 &rarr; 1,100 cr · ~$0.91/cr</div></div>
+        <div class="ia-field"><div class="k">Scale Pack</div><div class="v">$5,000 &rarr; 6,250 cr · $0.80/cr</div></div>
+      </div>
+    </div>
+
+    <h1 style="margin-top:14px">Site level</h1>
+    <div class="ia-ink-3" style="margin-top:-6px">Per website. Five tabs.</div>
+
     <div class="ia-card">
       <div class="ia-section-label">Live Site · standing audit</div>
       <div class="ia-grid">
