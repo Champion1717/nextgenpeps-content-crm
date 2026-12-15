@@ -1,0 +1,2984 @@
+<!doctype html>
+<html lang="en" data-ia-theme-v2="1"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>GLOW Stack Peptide Blend · Intent Atlas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<script>(function(){try{var r=document.documentElement;if(window.self!==window.top)r.setAttribute('data-embedded','1');var p=r.getAttribute('data-theme');var q=new URLSearchParams(window.location.search).get('theme');var s=localStorage.getItem('ia.panel.theme');var t=(p==='light'||p==='dark')?p:(q==='light'||q==='dark')?q:(s==='light'||s==='dark')?s:'dark';r.setAttribute('data-theme',t);r.style.colorScheme=t;}catch(e){}})();</script>
+<style>
+
+.coa-shell {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+.coa-shell p {
+  max-width: none;
+}
+.coa-banner {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-strong);
+  border-radius: 16px;
+  padding: 22px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.coa-banner-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 14px;
+}
+.coa-eyebrow {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--emerald);
+  margin: 0 0 6px;
+}
+.coa-title {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--ink-primary);
+  margin: 0 0 4px;
+  letter-spacing: -0.02em;
+}
+.coa-banner-top > div:first-child {
+  flex: 1 1 420px;
+  min-width: 0;
+}
+.coa-sub {
+  font-size: 14px;
+  color: var(--ink-muted);
+  margin: 0;
+  max-width: 64ch;
+}
+.coa-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.coa-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+@media (max-width: 780px) {
+  .coa-kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.coa-kpi {
+  background: var(--bg-overlay);
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  padding: 13px 15px;
+}
+.coa-kpi-label {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--ink-muted);
+  margin: 0 0 6px;
+}
+.coa-kpi-value {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--ink-primary);
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+.coa-kpi-value.ok { color: var(--emerald); }
+.coa-kpi-value.warn { color: var(--amber); }
+.coa-kpi-value.err { color: var(--coral); }
+.coa-kpi-note {
+  font-size: 12px;
+  color: var(--ink-muted);
+  margin: 4px 0 0;
+}
+.coa-section {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  border-radius: 16px;
+  padding: 22px 24px;
+}
+.coa-section h2 {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--ink-primary);
+  margin: 0 0 6px;
+}
+.coa-section-lead {
+  font-size: 13.5px;
+  color: var(--ink-muted);
+  margin: 0 0 18px;
+}
+.coa-claim-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.coa-claim-card {
+  background: var(--bg-overlay);
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  padding: 15px 17px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.coa-claim-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.coa-claim-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--ink-muted);
+}
+.coa-claim-id {
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--ink-secondary);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  padding: 2px 7px;
+  border-radius: 6px;
+}
+.coa-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+.coa-badge.verified {
+  background: rgba(52, 211, 153, 0.14);
+  color: var(--emerald);
+  border: 1px solid rgba(52, 211, 153, 0.3);
+}
+.coa-badge.corrected {
+  background: rgba(96, 165, 250, 0.15);
+  color: var(--cyan);
+  border: 1px solid rgba(96, 165, 250, 0.32);
+}
+.coa-badge.unverified, .coa-badge.client-check {
+  background: rgba(251, 191, 36, 0.14);
+  color: var(--amber);
+  border: 1px solid rgba(251, 191, 36, 0.32);
+}
+.coa-badge.inaccurate, .coa-badge.error {
+  background: rgba(248, 113, 113, 0.14);
+  color: var(--coral);
+  border: 1px solid rgba(248, 113, 113, 0.32);
+}
+.coa-claim-text {
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--ink-primary);
+  margin: 0;
+  line-height: 1.48;
+}
+.coa-quote {
+  font-size: 13px;
+  color: var(--ink-muted);
+  border-left: 2px solid var(--border-strong);
+  padding-left: 10px;
+  margin: 0;
+}
+.coa-explanation {
+  font-size: 13.5px;
+  color: var(--ink-secondary);
+  margin: 0;
+  line-height: 1.5;
+}
+.coa-sources {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 4px;
+}
+.coa-source-row {
+  font-size: 12.5px;
+  color: var(--ink-secondary);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  padding: 8px 11px;
+  line-height: 1.45;
+}
+.coa-source-row a {
+  color: var(--link-color);
+  font-weight: 600;
+  text-decoration: none;
+}
+.coa-source-row a:hover { text-decoration: underline; }
+.coa-source-domain {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--ink-muted);
+  margin-left: 6px;
+}
+.coa-source-quote {
+  display: block;
+  margin-top: 4px;
+  color: var(--ink-muted);
+  font-style: italic;
+}
+.coa-table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+}
+.coa-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+}
+.coa-table th {
+  text-align: left;
+  padding: 10px 13px;
+  font-size: 11.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--ink-muted);
+  background: var(--bg-overlay);
+  border-bottom: 1px solid var(--border-strong);
+}
+.coa-table td {
+  padding: 11px 13px;
+  border-bottom: 1px solid var(--border-subtle);
+  color: var(--ink-secondary);
+  vertical-align: top;
+}
+.coa-table tr:last-child td { border-bottom: 0; }
+
+
+/* Search Lanes & Ranking Page Types Section */
+.lanes-stage {
+  padding: 24px 24px 22px;
+  margin-bottom: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.lanes-stage p {
+  max-width: none;
+}
+.lanes-head {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.lanes-head h2 {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-size: 24px;
+  line-height: 1.22;
+}
+.lanes-overview {
+  margin: 0;
+  max-width: none;
+  font-size: 13.5px;
+  line-height: 1.62;
+  color: var(--ink-secondary);
+}
+.lanes-family-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+  margin-top: 2px;
+}
+.lanes-family-label {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink-muted);
+  margin-right: 4px;
+}
+.lanes-split-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.lanes-split-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.lanes-split-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  background: var(--code-bg);
+  border: 1px solid var(--border-subtle);
+  color: var(--ink-primary);
+  font-variant-numeric: tabular-nums;
+}
+.lanes-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  display: inline-block;
+  flex-shrink: 0;
+}
+.lanes-stacked-bar {
+  display: flex;
+  width: 100%;
+  height: 30px;
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--code-bg);
+  border: 1px solid var(--border-strong);
+  gap: 2px;
+  padding: 2px;
+}
+.lanes-stacked-seg {
+  height: 100%;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 700;
+  color: #071018;
+  overflow: hidden;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  transition: opacity 150ms ease;
+}
+.lanes-stacked-seg:hover {
+  opacity: 0.9;
+}
+.lanes-bars-list {
+  display: grid;
+  gap: 10px;
+}
+.lane-bar-card {
+  background: var(--code-bg);
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.lane-bar-card.is-ours {
+  background: rgba(16, 185, 129, 0.08);
+  border-color: rgba(52, 211, 153, 0.42);
+}
+.lane-bar-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.lane-bar-title-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.lane-bar-name {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--ink-primary);
+}
+.lane-bar-stats {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  color: var(--ink-secondary);
+  font-variant-numeric: tabular-nums;
+}
+.lane-bar-stats strong {
+  color: var(--ink-primary);
+}
+.lane-track {
+  height: 8px;
+  border-radius: 999px;
+  background: var(--bg-elevated, rgba(148, 163, 184, 0.14));
+  overflow: hidden;
+}
+.lane-fill {
+  height: 100%;
+  border-radius: 999px;
+}
+.lane-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.lane-pill.provider {
+  background: rgba(16, 185, 129, 0.15);
+  color: var(--emerald, #34d399);
+  border: 1px solid rgba(52, 211, 153, 0.35);
+}
+.lane-pill.educational {
+  background: rgba(56, 189, 248, 0.15);
+  color: #38bdf8;
+  border: 1px solid rgba(56, 189, 248, 0.35);
+}
+[data-theme="light"] .lane-pill.educational {
+  background: #e0f2fe;
+  color: #0369a1;
+  border-color: #7dd3fc;
+}
+.lane-pill.other {
+  background: rgba(167, 139, 250, 0.16);
+  color: #c4b5fd;
+  border: 1px solid rgba(167, 139, 250, 0.36);
+}
+[data-theme="light"] .lane-pill.other {
+  background: #f3e8ff;
+  color: #6d28d9;
+  border-color: #d8b4fe;
+}
+.lane-pill.ours {
+  background: #10b981;
+  color: #04130d;
+  border: 1px solid #10b981;
+}
+.lane-pill.edge {
+  background: rgba(167, 139, 250, 0.16);
+  color: #c4b5fd;
+  border: 1px solid rgba(167, 139, 250, 0.36);
+}
+[data-theme="light"] .lane-pill.edge {
+  background: #f3e8ff;
+  color: #6d28d9;
+  border-color: #d8b4fe;
+}
+.lanes-explain-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+@media (max-width: 780px) {
+  .lanes-explain-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.lanes-explain-card {
+  background: var(--code-bg);
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  padding: 15px 17px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.lanes-explain-card.is-ours {
+  border-left: 3px solid #10b981;
+  background: rgba(16, 185, 129, 0.06);
+}
+.lanes-explain-kicker {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink-muted);
+}
+.lanes-explain-card.is-ours .lanes-explain-kicker {
+  color: var(--emerald, #34d399);
+}
+.lanes-explain-title {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--ink-primary);
+}
+.lanes-explain-body {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.58;
+  color: var(--ink-secondary);
+}
+.lanes-table-wrap tr.is-our-lane td {
+  background: rgba(16, 185, 129, 0.07);
+}
+.lanes-table-wrap tr.is-our-lane td:first-child {
+  box-shadow: inset 3px 0 0 #10b981;
+}
+
+
+/* Executive Summary & Baseline Head-Family Rankings */
+.exec-summary-card {
+  padding: 22px 24px;
+  margin-bottom: 20px;
+}
+.exec-summary-body {
+  display: grid;
+  gap: 11px;
+  margin-top: 6px;
+}
+.exec-summary-body p {
+  margin: 0;
+  max-width: none;
+  font-size: 14.5px;
+  line-height: 1.66;
+  color: var(--ink-secondary);
+}
+
+.ranks-card {
+  padding: 20px 24px;
+  margin-bottom: 24px;
+}
+.ranks-card-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.ranks-card-head h2 {
+  margin: 0 0 4px;
+  padding: 0;
+  border: 0;
+  font-size: 20px;
+  letter-spacing: -0.015em;
+  line-height: 1.24;
+}
+.ranks-card-sub {
+  margin: 0;
+  font-size: 13.5px;
+  color: var(--ink-secondary);
+}
+.ranks-checked-meta {
+  font: 500 11.5px/1 var(--mono);
+  color: var(--ink-muted);
+  white-space: nowrap;
+}
+.rank-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font: 700 12px/1 var(--mono);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.rank-badge.top10 {
+  background: rgba(16, 185, 129, 0.16);
+  color: var(--emerald);
+  border: 1px solid rgba(52, 211, 153, 0.38);
+}
+.rank-badge.top30 {
+  background: rgba(56, 189, 248, 0.15);
+  color: #38bdf8;
+  border: 1px solid rgba(56, 189, 248, 0.35);
+}
+[data-theme="light"] .rank-badge.top30 {
+  background: #e0f2fe;
+  color: #0369a1;
+  border-color: #7dd3fc;
+}
+.rank-badge.top100 {
+  background: rgba(245, 158, 11, 0.15);
+  color: var(--amber);
+  border: 1px solid rgba(245, 158, 11, 0.35);
+}
+.rank-badge.unranked {
+  background: rgba(148, 163, 184, 0.12);
+  color: var(--ink-muted);
+  border: 1px solid var(--border-subtle);
+}
+.rank-primary-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  background: rgba(16, 185, 129, 0.14);
+  color: var(--emerald);
+  border: 1px solid rgba(52, 211, 153, 0.32);
+  margin-left: 7px;
+}
+.rank-url-mismatch {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 7px;
+  border-radius: 6px;
+  font-size: 10.5px;
+  font-weight: 600;
+  background: rgba(245, 158, 11, 0.14);
+  color: var(--amber);
+  border: 1px solid rgba(245, 158, 11, 0.32);
+  margin-left: 6px;
+}
+
+/* Master-Detail Competitor Workbench (Fixed Semantic Lane Colors) */
+.comp-workbench {
+  padding: 24px;
+  margin-bottom: 26px;
+}
+.comp-wb-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 16px;
+}
+.comp-wb-heading-group {
+  min-width: 0;
+  flex: 1 1 420px;
+}
+.comp-wb-heading-group h2 {
+  margin: 0 0 6px;
+  padding: 0;
+  border: 0;
+  font-size: 24px;
+  letter-spacing: -0.02em;
+  line-height: 1.22;
+}
+.comp-wb-intro {
+  margin: 0;
+  max-width: 72ch;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--ink-secondary);
+}
+.comp-filter-bar {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 10px;
+  background: var(--code-bg);
+  border: 1px solid var(--border-subtle);
+  flex-shrink: 0;
+}
+.comp-filter-btn {
+  appearance: none;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--ink-secondary);
+  font: 600 12px/1 var(--sans);
+  padding: 7px 12px;
+  border-radius: 7px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.comp-filter-btn:hover {
+  color: var(--ink-primary);
+  background: var(--btn-secondary-hover);
+}
+.comp-filter-btn.is-active {
+  background: var(--btn-primary-bg);
+  color: var(--btn-primary-fg);
+}
+
+.comp-ours-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 13px 16px;
+  margin-bottom: 14px;
+  border-radius: 10px;
+  background: rgba(16, 185, 129, 0.08);
+  border: 1px solid rgba(52, 211, 153, 0.34);
+}
+[data-theme="light"] .comp-ours-banner {
+  background: #ecfdf5;
+  border-color: #a7f3d0;
+}
+.comp-ours-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+.comp-ours-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: #10b981;
+  color: #04130d;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.comp-ours-domain {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink-primary);
+}
+.comp-ours-stats {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.comp-stat-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 7px;
+  background: var(--ink-1);
+  border: 1px solid var(--border-subtle);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-primary);
+  font-variant-numeric: tabular-nums;
+}
+.comp-stat-chip span {
+  color: var(--ink-muted);
+  font-weight: 500;
+}
+
+.comp-legend-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 12px;
+  font-size: 12px;
+  color: var(--ink-secondary);
+}
+.comp-legend-label {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--ink-muted);
+}
+.comp-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+}
+.comp-legend-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 999px;
+  display: inline-block;
+}
+.comp-legend-dot.provider { background: #10b981; }
+.comp-legend-dot.educational { background: #38bdf8; }
+.comp-legend-dot.edge { background: #a78bfa; }
+
+.comp-split {
+  display: grid;
+  grid-template-columns: minmax(0, 390px) minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+@media (max-width: 900px) {
+  .comp-split {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.comp-rail {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 492px;
+  overflow-y: auto;
+  padding: 8px;
+  border-radius: 12px;
+  background: var(--code-bg);
+  border: 1px solid var(--border-subtle);
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-strong) transparent;
+}
+.comp-item {
+  appearance: none;
+  width: 100%;
+  text-align: left;
+  display: grid;
+  grid-template-columns: 38px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 9px;
+  background: var(--ink-1);
+  border: 1px solid var(--border-subtle);
+  border-left: 3px solid transparent;
+  color: var(--ink-primary);
+  font-family: var(--sans);
+  cursor: pointer;
+}
+.comp-item.kind-provider { border-left-color: rgba(16, 185, 129, 0.55); }
+.comp-item.kind-educational { border-left-color: rgba(56, 189, 248, 0.55); }
+.comp-item.kind-edge { border-left-color: rgba(167, 139, 250, 0.55); }
+.comp-item:hover {
+  background: var(--ink-2);
+  border-color: var(--border-strong);
+}
+.comp-item.kind-provider:hover { border-left-color: #10b981; }
+.comp-item.kind-educational:hover { border-left-color: #38bdf8; }
+.comp-item.kind-edge:hover { border-left-color: #a78bfa; }
+.comp-item:focus { outline: none; }
+.comp-item:focus-visible { box-shadow: 0 0 0 2px var(--accent-primary); }
+.comp-item.is-active {
+  background: var(--ink-2);
+}
+.comp-item.kind-provider.is-active {
+  border-color: rgba(16, 185, 129, 0.55);
+  border-left-color: #10b981;
+  background: rgba(16, 185, 129, 0.09);
+}
+.comp-item.kind-educational.is-active {
+  border-color: rgba(56, 189, 248, 0.55);
+  border-left-color: #38bdf8;
+  background: rgba(56, 189, 248, 0.09);
+}
+.comp-item.kind-edge.is-active {
+  border-color: rgba(167, 139, 250, 0.55);
+  border-left-color: #a78bfa;
+  background: rgba(167, 139, 250, 0.09);
+}
+[data-theme="light"] .comp-item {
+  background: #ffffff;
+  border-color: #e2e8f0;
+}
+[data-theme="light"] .comp-item.kind-provider { border-left-color: #10b981; }
+[data-theme="light"] .comp-item.kind-educational { border-left-color: #0284c7; }
+[data-theme="light"] .comp-item.kind-edge { border-left-color: #7c3aed; }
+[data-theme="light"] .comp-item:hover { background: #f8fafc; }
+[data-theme="light"] .comp-item.kind-provider.is-active { background: #ecfdf5; border-color: #6ee7b7; border-left-color: #059669; }
+[data-theme="light"] .comp-item.kind-educational.is-active { background: #f0f9ff; border-color: #7dd3fc; border-left-color: #0284c7; }
+[data-theme="light"] .comp-item.kind-edge.is-active { background: #f5f3ff; border-color: #c4b5fd; border-left-color: #7c3aed; }
+.comp-item[hidden] { display: none !important; }
+
+.comp-rank-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 28px;
+  width: 38px;
+  border-radius: 7px;
+  font: 700 12px/1 var(--mono);
+  font-variant-numeric: tabular-nums;
+}
+.comp-rank-pill.provider {
+  background: rgba(16, 185, 129, 0.16);
+  color: #34d399;
+  border: 1px solid rgba(52, 211, 153, 0.35);
+}
+.comp-rank-pill.educational {
+  background: rgba(56, 189, 248, 0.16);
+  color: #38bdf8;
+  border: 1px solid rgba(56, 189, 248, 0.35);
+}
+.comp-rank-pill.edge {
+  background: rgba(167, 139, 250, 0.16);
+  color: #c4b5fd;
+  border: 1px solid rgba(167, 139, 250, 0.38);
+}
+[data-theme="light"] .comp-rank-pill.provider { background: #d1fae5; color: #047857; border-color: #6ee7b7; }
+[data-theme="light"] .comp-rank-pill.educational { background: #e0f2fe; color: #0369a1; border-color: #7dd3fc; }
+[data-theme="light"] .comp-rank-pill.edge { background: #ede9fe; color: #6d28d9; border-color: #c4b5fd; }
+
+.comp-item-main {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.comp-item-domain {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--ink-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.comp-item-subrow {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+.comp-lane-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 6px;
+  border-radius: 4px;
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  flex-shrink: 0;
+}
+.comp-lane-tag.provider {
+  background: rgba(16, 185, 129, 0.16);
+  color: #34d399;
+}
+.comp-lane-tag.educational {
+  background: rgba(56, 189, 248, 0.16);
+  color: #38bdf8;
+}
+.comp-lane-tag.edge {
+  background: rgba(167, 139, 250, 0.16);
+  color: #c4b5fd;
+}
+[data-theme="light"] .comp-lane-tag.provider { background: #d1fae5; color: #047857; }
+[data-theme="light"] .comp-lane-tag.educational { background: #e0f2fe; color: #0369a1; }
+[data-theme="light"] .comp-lane-tag.edge { background: #ede9fe; color: #6d28d9; }
+
+.comp-item-lane {
+  font-size: 11.5px;
+  color: var(--ink-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.comp-item-metrics {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.comp-item-words {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-primary);
+}
+.comp-item-da {
+  font-size: 11px;
+  color: var(--ink-muted);
+}
+
+.comp-detail {
+  background: var(--code-bg);
+  border: 1px solid var(--border-strong);
+  border-radius: 12px;
+  padding: 20px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-height: 416px;
+}
+.comp-detail-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+.comp-detail-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--ink-muted);
+  margin-bottom: 4px;
+}
+.comp-detail-domain {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: var(--ink-primary);
+  line-height: 1.2;
+}
+.comp-visit-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px;
+  border-radius: 8px;
+  background: var(--ink-1);
+  border: 1px solid var(--border-strong);
+  color: var(--ink-primary);
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.comp-visit-btn:hover {
+  background: var(--ink-2);
+  opacity: 1;
+}
+
+.comp-metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+@media (max-width: 640px) {
+  .comp-metrics-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.comp-metric-card {
+  background: var(--ink-1);
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  padding: 11px 13px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.comp-metric-card.kind-provider { border-left: 3px solid #10b981; }
+.comp-metric-card.kind-educational { border-left: 3px solid #38bdf8; }
+.comp-metric-card.kind-edge { border-left: 3px solid #a78bfa; }
+[data-theme="light"] .comp-metric-card.kind-provider { border-left-color: #059669; }
+[data-theme="light"] .comp-metric-card.kind-educational { border-left-color: #0284c7; }
+[data-theme="light"] .comp-metric-card.kind-edge { border-left-color: #7c3aed; }
+.comp-metric-label {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--ink-muted);
+}
+.comp-metric-val {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--ink-primary);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.3;
+}
+.comp-metric-sub {
+  font-size: 11.5px;
+  color: var(--ink-secondary);
+  line-height: 1.35;
+}
+.comp-word-track {
+  height: 5px;
+  border-radius: 999px;
+  background: var(--ink-3);
+  overflow: hidden;
+  margin-top: 4px;
+}
+.comp-word-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--accent-primary);
+}
+
+.comp-insights {
+  display: grid;
+  gap: 12px;
+  flex: 1;
+}
+.comp-insight-box {
+  background: var(--ink-1);
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  padding: 14px 16px;
+}
+.comp-insight-box.is-gap {
+  background: rgba(16, 185, 129, 0.07);
+  border-color: rgba(52, 211, 153, 0.32);
+  border-left: 3px solid var(--emerald);
+}
+[data-theme="light"] .comp-insight-box.is-gap {
+  background: #ecfdf5;
+  border-color: #a7f3d0;
+  border-left-color: #047857;
+}
+.comp-insight-label {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink-muted);
+  margin-bottom: 6px;
+}
+.comp-insight-box.is-gap .comp-insight-label {
+  color: var(--emerald);
+}
+.comp-insight-text {
+  margin: 0;
+  max-width: none;
+  font-size: 14px;
+  line-height: 1.62;
+  color: var(--ink-primary);
+}
+
+.comp-detail-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border-subtle);
+}
+.comp-clean-url {
+  font: 500 12px/1.3 var(--mono);
+  color: var(--ink-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 420px;
+}
+.comp-nav-btns {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.comp-nav-btn {
+  appearance: none;
+  background: var(--ink-1);
+  border: 1px solid var(--border-strong);
+  color: var(--ink-primary);
+  font: 600 12px/1 var(--sans);
+  padding: 7px 11px;
+  border-radius: 7px;
+  cursor: pointer;
+}
+.comp-nav-btn:hover {
+  background: var(--ink-2);
+}
+
+:root,
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg-void: #090b10;
+  --ink-0: #090b10;
+  --ink-1: #11151f;
+  --ink-2: #161b27;
+  --ink-3: #1b2232;
+  --ink-4: #242d40;
+  --bone: #f5f7fb;
+  --ink-primary: #f5f7fb;
+  --fog: #dce3ed;
+  --ink-secondary: #dce3ed;
+  --ash: #98a4b8;
+  --dim: #738096;
+  --ink-muted: #98a4b8;
+  --emerald: #34d399;
+  --amber: #fbbf24;
+  --coral: #f87171;
+  --cyan: #60a5fa;
+  --bg-canvas: var(--bg-void);
+  --bg-elevated: var(--ink-1);
+  --bg-overlay: var(--ink-2);
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.15);
+  --border-focus: rgba(255, 255, 255, 0.28);
+  --accent-primary: #3b82f6;
+  --accent-subtle: rgba(59, 130, 246, 0.14);
+  --link-color: #60a5fa;
+  --code-fg: #cbd5e1;
+  --code-bg: #080a0f;
+  --btn-primary-bg: #f3f5f8;
+  --btn-primary-fg: #090b10;
+  --btn-primary-hover: #ffffff;
+  --btn-secondary-bg: rgba(255, 255, 255, 0.04);
+  --btn-secondary-hover: rgba(255, 255, 255, 0.08);
+  --card-shadow: 0 1px 2px rgba(0, 0, 0, 0.28);
+  --line: var(--border-subtle);
+  --line2: var(--border-strong);
+  --bg: var(--bg-canvas);
+  --panel: var(--bg-elevated);
+  --panel2: var(--bg-overlay);
+  --panel3: var(--ink-3);
+  --text: var(--ink-primary);
+  --muted: var(--ink-secondary);
+  --subtle: var(--ink-muted);
+  --accent: var(--accent-primary);
+  --serif: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+[data-theme="light"] {
+  color-scheme: light;
+  --bg-void: #f6f8fa;
+  --ink-0: #f6f8fa;
+  --ink-1: #ffffff;
+  --ink-2: #f1f4f8;
+  --ink-3: #e5e9f0;
+  --ink-4: #d5dde8;
+  --bone: #0f172a;
+  --ink-primary: #0f172a;
+  --fog: #334155;
+  --ink-secondary: #334155;
+  --ash: #475569;
+  --dim: #64748b;
+  --ink-muted: #64748b;
+  --emerald: #047857;
+  --amber: #b45309;
+  --coral: #b91c1c;
+  --cyan: #2563eb;
+  --bg-canvas: #f6f8fa;
+  --bg-elevated: #ffffff;
+  --bg-overlay: #f1f4f8;
+  --border-subtle: #e5e9f0;
+  --border-strong: #d5dde8;
+  --border-focus: #94a3b8;
+  --accent-primary: #2563eb;
+  --accent-subtle: #eff6ff;
+  --link-color: #1d4ed8;
+  --code-fg: #0f172a;
+  --code-bg: #f1f4f8;
+  --btn-primary-bg: #0f172a;
+  --btn-primary-fg: #ffffff;
+  --btn-primary-hover: #1e293b;
+  --btn-secondary-bg: #f1f4f8;
+  --btn-secondary-hover: #e5e9f0;
+  --card-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+*, *::before, *::after { box-sizing: border-box; }
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-padding-top: 84px;
+  max-width: 100vw;
+  overflow-x: hidden;
+}
+html[data-embedded="1"] .topbar { display: none !important; }
+html[data-embedded="1"] .canvas { padding-top: 22px; }
+body {
+  margin: 0;
+  background: var(--bg-void);
+  color: var(--ink-primary);
+  font: 14.5px/1.62 var(--sans);
+  -webkit-font-smoothing: antialiased;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  font-variant-numeric: tabular-nums;
+  max-width: 100vw;
+  overflow-x: hidden;
+}
+a { color: var(--link-color); text-decoration: none; transition: all 160ms ease; }
+a:hover { opacity: 0.85; }
+
+/* Enterprise Surface Cards */
+.glass-surface {
+  background: var(--ink-1);
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  box-shadow: var(--card-shadow);
+}
+
+/* Status Dots */
+.status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  display: inline-block;
+  margin-right: 7px;
+  flex-shrink: 0;
+  vertical-align: middle;
+}
+.dot-emerald { background: var(--emerald); }
+.dot-amber { background: var(--amber); }
+.dot-coral { background: var(--coral); }
+.dot-cyan { background: var(--cyan); }
+.dot-slate { background: var(--ash); }
+
+/* Sticky Top Header Bar (standalone view only; hidden inside panel drawer) */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: var(--ink-0);
+  border-bottom: 1px solid var(--border-subtle);
+}
+.topbar-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 10px 28px;
+  min-height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+.topbar-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 6px 12px;
+  border-radius: 8px;
+  background: var(--btn-secondary-bg);
+  border: 1px solid var(--border-strong);
+  color: var(--ink-primary);
+  font-size: 12.5px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.back-link:hover {
+  background: var(--btn-secondary-hover);
+  color: var(--ink-primary);
+}
+.topbar-sep {
+  width: 1px;
+  height: 16px;
+  background: var(--border-strong);
+  flex-shrink: 0;
+}
+.brand-mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--ink-primary);
+  font-weight: 600;
+  font-size: 13px;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+.brand-mark i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent-primary);
+  display: inline-block;
+}
+.topbar-center {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+.domain-label {
+  font-family: var(--mono);
+  font-size: 12.5px;
+  color: var(--ink-primary);
+  font-weight: 500;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.mode-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0;
+  border: none;
+  font-family: var(--sans);
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--ink-secondary);
+  background: transparent;
+  white-space: nowrap;
+}
+.topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+.agent-pill,
+.btn-copy,
+.btn-order {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 36px;
+  padding: 7px 14px;
+  border-radius: 8px;
+  font-family: var(--sans);
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--btn-primary-fg);
+  background: var(--btn-primary-bg);
+  border: 1px solid var(--btn-primary-bg);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: all 160ms ease;
+}
+.agent-pill:hover,
+.btn-copy:hover,
+.btn-order:hover {
+  background: var(--btn-primary-hover);
+  color: var(--btn-primary-fg);
+}
+.btn-secondary,
+.surface-toggle-btn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-family: var(--sans);
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--ink-secondary);
+  background: var(--btn-secondary-bg);
+  border: 1px solid var(--border-strong);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 160ms ease;
+}
+.btn-secondary:hover,
+.surface-toggle-btn:hover {
+  color: var(--ink-primary);
+  background: var(--btn-secondary-hover);
+}
+.surface-toggle-btn.active {
+  color: var(--btn-primary-fg);
+  background: var(--btn-primary-bg);
+  border-color: var(--btn-primary-bg);
+  font-weight: 600;
+}
+
+/* Open Centered Canvas */
+.canvas {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 32px 24px 96px;
+  min-width: 0;
+  width: 100%;
+}
+.hero {
+  position: relative;
+  padding: 8px 0 24px;
+  border-bottom: 1px solid var(--border-subtle);
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(260px, 0.85fr);
+  align-items: center;
+  gap: 24px;
+  min-width: 0;
+}
+.hero-copy {
+  position: relative;
+  z-index: 2;
+  min-width: 0;
+}
+.hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  margin: 0 0 8px;
+}
+.hero h1 {
+  font-family: var(--sans);
+  font-weight: 600;
+  font-size: clamp(24px, 3vw, 34px);
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  color: var(--ink-primary);
+  margin: 0 0 10px;
+  overflow-wrap: anywhere;
+}
+.hero .lede {
+  font-size: 14.5px;
+  line-height: 1.58;
+  color: var(--ink-secondary);
+  max-width: 64ch;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.higgy-stage {
+  position: relative;
+  width: 100%;
+  max-width: 400px;
+  aspect-ratio: 16 / 10;
+  margin-left: auto;
+  pointer-events: none;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+[data-theme="light"] .higgy-stage { display: none; }
+.higgy-stage-picture,
+.higgy-stage-img,
+.higgy-stage-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.higgy-stage-media {
+  mask-image: radial-gradient(ellipse 80% 75% at 50% 48%, #000 45%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 80% 75% at 50% 48%, #000 45%, transparent 100%);
+  mix-blend-mode: lighten;
+}
+.higgy-stage-video {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 600ms ease;
+}
+.higgy-stage-video.is-playing {
+  opacity: 1;
+}
+
+/* Horizontal Tab Bar */
+.tabbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 16px 0 14px;
+  border-bottom: 1px solid var(--border-subtle);
+  margin-bottom: 24px;
+}
+.tab-btn {
+  appearance: none;
+  background: var(--btn-secondary-bg);
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  color: var(--ink-secondary);
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 500;
+  padding: 8px 14px;
+  min-height: 36px;
+  cursor: pointer;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  transition: all 160ms ease;
+}
+.tab-btn:hover {
+  color: var(--ink-primary);
+  background: var(--btn-secondary-hover);
+  border-color: var(--border-strong);
+}
+.tab-btn.active,
+.tab-btn[aria-selected="true"] {
+  color: var(--btn-primary-fg);
+  background: var(--btn-primary-bg);
+  border-color: var(--btn-primary-bg);
+  font-weight: 600;
+}
+.tab-panel[hidden] {
+  display: none !important;
+}
+
+/* Tab 1: Strategy Cards & Competitor Coverage */
+.strategy-stage-grid {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+.strategy-card {
+  padding: 20px 22px;
+}
+.strategy-card-kicker {
+  display: inline-flex;
+  align-items: center;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 10px;
+}
+.seo-meta-pair {
+  display: grid;
+  gap: 12px;
+  margin-top: 6px;
+}
+.seo-meta-item {
+  background: var(--code-bg);
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  padding: 11px 14px;
+}
+.seo-meta-label {
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--ink-muted);
+  margin-bottom: 3px;
+}
+.seo-meta-val {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink-primary);
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+.charter-kv-list {
+  display: grid;
+  gap: 10px;
+  margin-top: 6px;
+}
+.charter-kv-row {
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+.charter-kv-row:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+.charter-kv-key {
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--ink-muted);
+  margin-bottom: 2px;
+}
+.charter-kv-val {
+  font-size: 13px;
+  color: var(--ink-primary);
+  line-height: 1.48;
+}
+
+/* Interactive Page-1 Competitor Coverage Visual Bar */
+.comp-stage {
+  padding: 22px;
+  margin-bottom: 24px;
+}
+.comp-bar-list {
+  display: grid;
+  gap: 8px;
+  margin: 14px 0;
+}
+.comp-bar-row {
+  appearance: none;
+  width: 100%;
+  text-align: left;
+  background: var(--ink-2);
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  padding: 11px 14px;
+  color: var(--ink-primary);
+  font-family: var(--sans);
+  cursor: pointer;
+  transition: all 150ms ease;
+}
+.comp-bar-row:hover,
+.comp-bar-row.is-active {
+  background: var(--ink-3);
+  border-color: var(--accent-primary);
+}
+.comp-bar-row.is-ours {
+  background: rgba(16, 185, 129, 0.08);
+  border-color: rgba(16, 185, 129, 0.35);
+  cursor: default;
+}
+.comp-bar-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+.comp-bar-name {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--ink-primary);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.comp-bar-meta {
+  font-size: 12px;
+  color: var(--ink-secondary);
+}
+.comp-track {
+  height: 7px;
+  border-radius: 6px;
+  background: var(--ink-3);
+  overflow: hidden;
+}
+.comp-fill {
+  height: 100%;
+  border-radius: 6px;
+  transition: width 300ms ease;
+}
+.comp-inspector {
+  background: var(--code-bg);
+  border: 1px solid var(--border-strong);
+  border-radius: 10px;
+  padding: 13px 15px;
+  margin-top: 10px;
+}
+.comp-inspector-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-primary);
+  margin-bottom: 4px;
+}
+.comp-inspector-body {
+  font-size: 13px;
+  color: var(--ink-secondary);
+  line-height: 1.52;
+  margin: 0;
+}
+
+/* Buyer Situations 2-Column Grid */
+.situations-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin: 14px 0 28px;
+}
+.situation-card {
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.situation-title {
+  font-family: var(--sans);
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--ink-primary);
+  margin: 0;
+}
+.situation-block-label {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--ink-muted);
+  margin-bottom: 2px;
+}
+.situation-block-text {
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--ink-secondary);
+  margin: 0;
+}
+
+/* Interactive Section-by-Section Visual Blueprint Flow */
+.blueprint-flow {
+  display: grid;
+  gap: 12px;
+  margin: 16px 0 28px;
+}
+.blueprint-step-card {
+  padding: 18px 20px;
+}
+.blueprint-step-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+.blueprint-step-title {
+  font-family: var(--sans);
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.22;
+  color: var(--ink-primary);
+  margin: 4px 0 0;
+}
+.blueprint-step-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 12px;
+  color: var(--ink-muted);
+}
+.blueprint-step-job {
+  font-size: 13.5px;
+  color: var(--ink-secondary);
+  line-height: 1.55;
+  margin: 0 0 10px;
+  max-width: 72ch;
+}
+.blueprint-topics-preview {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+.blueprint-topic-chip {
+  font-size: 12px;
+  color: var(--ink-primary);
+  background: var(--btn-secondary-bg);
+  border: 1px solid var(--border-subtle);
+  border-radius: 6px;
+  padding: 3px 9px;
+}
+
+/* Main Typography & Hairline Sections */
+main { min-width: 0; width: 100%; }
+main h1 {
+  font-family: var(--sans);
+  font-weight: 600;
+  font-size: 26px;
+  line-height: 1.18;
+  letter-spacing: -0.025em;
+  color: var(--ink-primary);
+  margin: 30px 0 12px;
+  overflow-wrap: anywhere;
+}
+main h2 {
+  font-family: var(--sans);
+  font-weight: 600;
+  font-size: 21px;
+  line-height: 1.22;
+  letter-spacing: -0.02em;
+  color: var(--ink-primary);
+  margin: 36px 0 12px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border-subtle);
+  overflow-wrap: anywhere;
+}
+.tab-panel > h2:first-child,
+.prose-reading > h2:first-child {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
+}
+main h3 {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--ink-primary);
+  margin: 24px 0 8px;
+  letter-spacing: -0.015em;
+  overflow-wrap: anywhere;
+}
+main h4 {
+  font-size: 14.5px;
+  font-weight: 600;
+  margin: 18px 0 6px;
+  color: var(--ink-primary);
+  overflow-wrap: anywhere;
+}
+main p {
+  margin: 0 0 14px;
+  max-width: 68ch;
+  color: var(--ink-secondary);
+  overflow-wrap: anywhere;
+}
+main ul, main ol {
+  margin: 0 0 16px;
+  padding-left: 20px;
+  max-width: 68ch;
+}
+main li {
+  margin: 6px 0;
+  color: var(--ink-secondary);
+  overflow-wrap: anywhere;
+}
+main li::marker { color: var(--emerald); }
+main strong { color: var(--ink-primary); font-weight: 600; }
+main em { color: var(--ink-secondary); }
+main blockquote {
+  margin: 0 0 18px;
+  padding: 12px 18px;
+  border-left: 2px solid var(--emerald);
+  background: var(--ink-2);
+  border-radius: 0 8px 8px 0;
+  color: var(--ink-secondary);
+  max-width: 68ch;
+}
+main blockquote p:last-child { margin: 0; }
+main code {
+  font: 12px var(--mono);
+  color: var(--code-fg);
+  background: var(--code-bg);
+  border: 1px solid var(--border-subtle);
+  padding: 2px 5px;
+  border-radius: 5px;
+  overflow-wrap: anywhere;
+}
+main pre {
+  background: var(--code-bg);
+  border: 1px solid var(--border-subtle);
+  padding: 13px 15px;
+  border-radius: 10px;
+  overflow-x: auto;
+  max-width: 100%;
+}
+main pre code { background: none; border: 0; padding: 0; overflow-wrap: normal; }
+main hr { border: 0; border-top: 1px solid var(--border-subtle); margin: 28px 0; }
+
+/* Tables */
+.tablewrap {
+  margin: 14px 0 22px;
+  border: 1px solid var(--border-strong);
+  border-radius: 10px;
+  background: var(--ink-1);
+  overflow-x: auto;
+  max-width: 100%;
+}
+main table {
+  border-collapse: separate;
+  border-spacing: 0;
+  width: 100%;
+  font-size: 13px;
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+}
+main th {
+  background: var(--ink-2);
+  color: var(--ink-secondary);
+  font-family: var(--sans);
+  font-weight: 600;
+  font-size: 11.5px;
+  text-align: left;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border-strong);
+}
+main td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border-subtle);
+  vertical-align: top;
+  color: var(--ink-secondary);
+  overflow-wrap: break-word;
+}
+main td a { color: var(--link-color); overflow-wrap: anywhere; word-break: break-word; }
+main table.wide { font-size: 12.5px; }
+main table.wide td, main table.wide th { padding: 8px 10px; }
+main tr:last-child td { border-bottom: 0; }
+main td:first-child { font-variant-numeric: tabular-nums; }
+main td.n { color: var(--ink-muted); font-family: var(--mono); white-space: nowrap; }
+main tbody tr:hover td { background: var(--ink-2); }
+
+/* Tab 2: Finished Page Copy Action Bar & Dual-Surface Editorial Reader */
+.copy-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 14px 18px;
+  margin-bottom: 20px;
+}
+.copy-toolbar-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.copy-toolbar-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink-primary);
+}
+.word-badge {
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--sans);
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--ink-muted);
+  font-variant-numeric: tabular-nums;
+}
+.copy-toolbar-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.reader-theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 3px;
+  border-radius: 8px;
+  background: var(--code-bg);
+  border: 1px solid var(--border-subtle);
+}
+
+.reader-layout {
+  display: grid;
+  grid-template-columns: 230px minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+.reader-layout.no-toc {
+  grid-template-columns: minmax(0, 1fr);
+}
+.reader-toc-rail {
+  position: sticky;
+  top: 24px;
+  padding: 14px;
+  max-height: calc(100vh - 64px);
+  overflow-y: auto;
+}
+.reader-toc-heading {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--ink-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin: 0 0 8px;
+}
+.reader-toc-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 4px;
+}
+.reader-toc-list a {
+  display: block;
+  font-size: 12.5px;
+  line-height: 1.4;
+  color: var(--ink-secondary);
+  padding: 5px 8px;
+  border-radius: 6px;
+}
+.reader-toc-list a:hover {
+  color: var(--ink-primary);
+  background: var(--btn-secondary-bg);
+}
+.reader-toc-mobile {
+  display: none;
+  margin-bottom: 16px;
+}
+.reader-sheet {
+  padding: 32px 36px;
+  border-radius: 12px;
+  background: var(--ink-1);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--card-shadow);
+  transition: background 200ms ease, color 200ms ease, border-color 200ms ease;
+}
+
+.reader-stage[data-reader-theme="daylight"] .reader-sheet {
+  background: #ffffff;
+  color: #0f172a;
+  border: 1px solid #d5dde8;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+}
+.reader-stage[data-reader-theme="daylight"] .reader-sheet h1,
+.reader-stage[data-reader-theme="daylight"] .reader-sheet h2,
+.reader-stage[data-reader-theme="daylight"] .reader-sheet h3,
+.reader-stage[data-reader-theme="daylight"] .reader-sheet h4,
+.reader-stage[data-reader-theme="daylight"] .reader-sheet strong {
+  color: #0f172a;
+}
+.reader-stage[data-reader-theme="daylight"] .reader-sheet h2 {
+  border-top-color: #e5e9f0;
+}
+.reader-stage[data-reader-theme="daylight"] .reader-sheet p,
+.reader-stage[data-reader-theme="daylight"] .reader-sheet li,
+.reader-stage[data-reader-theme="daylight"] .reader-sheet em {
+  color: #334155;
+}
+.reader-stage[data-reader-theme="daylight"] .reader-sheet code {
+  color: #0f172a;
+  background: #f1f4f8;
+  border-color: #d5dde8;
+}
+.reader-stage[data-reader-theme="daylight"] .reader-sheet blockquote {
+  background: #f8fafc;
+  color: #334155;
+  border-left-color: #0f172a;
+}
+.reader-stage[data-reader-theme="daylight"] .reader-sheet .tablewrap {
+  background: #ffffff;
+  border-color: #d5dde8;
+}
+.reader-stage[data-reader-theme="daylight"] .reader-sheet th {
+  background: #f1f4f8;
+  color: #0f172a;
+  border-bottom-color: #d5dde8;
+}
+.reader-stage[data-reader-theme="daylight"] .reader-sheet td {
+  color: #1e293b;
+  border-bottom-color: #e5e9f0;
+}
+.reader-stage[data-reader-theme="daylight"] .reader-sheet td a {
+  color: #1d4ed8;
+}
+
+/* Tab 3: Supporting Pages Stats & Cards */
+.fanout-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0 0 24px;
+}
+.fanout-stat {
+  padding: 16px 18px;
+}
+.fanout-stat .stat-num {
+  font-size: clamp(24px, 2.8vw, 32px);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1.1;
+  color: var(--ink-primary);
+  margin-bottom: 5px;
+  font-variant-numeric: tabular-nums;
+}
+.fanout-stat .stat-label {
+  font-size: 12.5px;
+  color: var(--ink-secondary);
+  line-height: 1.35;
+}
+.spoke-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+  margin: 18px 0 28px;
+}
+.spoke-card {
+  padding: 20px 22px;
+}
+.spoke-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 14px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--border-subtle);
+  margin-bottom: 14px;
+}
+.spoke-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 6px;
+}
+.pill-badge {
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--sans);
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--ink-secondary);
+}
+.slug-pill {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  color: var(--code-fg);
+  background: var(--code-bg);
+  border: 1px solid var(--border-subtle);
+  padding: 2px 7px;
+  border-radius: 6px;
+}
+.spoke-title {
+  font-family: var(--sans);
+  font-weight: 600;
+  font-size: 18px;
+  line-height: 1.25;
+  margin: 0 0 6px;
+  color: var(--ink-primary);
+}
+.spoke-parent-ref { font-size: 12.5px; color: var(--ink-muted); line-height: 1.45; }
+.spoke-parent-ref b { color: var(--ink-secondary); font-weight: 500; }
+.spoke-card-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.spoke-col-label {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--ink-muted);
+  margin-bottom: 5px;
+}
+.spoke-col p { margin: 0; font-size: 13.5px; line-height: 1.55; color: var(--ink-secondary); }
+
+/* Final Tab: Publish with Your Coding Agent */
+.agent-publish-header h2 {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
+}
+.agent-prompt-box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 16px 20px;
+  margin: 18px 0 28px;
+}
+.agent-prompt-code {
+  font-family: var(--mono);
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--ink-primary);
+  background: transparent;
+  border: 0;
+  padding: 0;
+  overflow-wrap: anywhere;
+}
+.agent-steps {
+  list-style: none;
+  padding: 0;
+  margin: 16px 0 28px;
+  max-width: 100%;
+  border-top: 1px solid var(--border-subtle);
+}
+.agent-steps li {
+  display: grid;
+  grid-template-columns: 32px 1fr;
+  gap: 14px;
+  padding: 16px 0;
+  margin: 0;
+  border-bottom: 1px solid var(--border-subtle);
+  align-items: baseline;
+}
+.agent-step-num {
+  font-family: var(--mono);
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--emerald);
+  font-variant-numeric: tabular-nums;
+}
+.agent-step-body strong {
+  display: block;
+  font-size: 14.5px;
+  color: var(--ink-primary);
+  margin-bottom: 4px;
+}
+.agent-step-body p {
+  margin: 0;
+  font-size: 13.5px;
+  color: var(--ink-secondary);
+  max-width: 65ch;
+}
+
+/* Collapsible Disclosures */
+details.layout-notes-disclosure {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border-subtle);
+}
+details.layout-notes-disclosure > summary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 7px 13px;
+  border-radius: 8px;
+  background: var(--btn-secondary-bg);
+  border: 1px solid var(--border-strong);
+  color: var(--ink-primary);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  list-style: none;
+  user-select: none;
+}
+details.layout-notes-disclosure > summary::-webkit-details-marker { display: none; }
+details.layout-notes-disclosure > summary:hover {
+  background: var(--btn-secondary-hover);
+}
+details.layout-notes-disclosure > summary .when-open { display: none; }
+details.layout-notes-disclosure[open] > summary .when-closed { display: none; }
+details.layout-notes-disclosure[open] > summary .when-open { display: inline; }
+.layout-notes-body {
+  margin-top: 16px;
+}
+
+footer {
+  margin: 56px 0 0;
+  padding-top: 18px;
+  border-top: 1px solid var(--border-subtle);
+  color: var(--ink-muted);
+  font-size: 12px;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+@media (max-width: 1024px) {
+  .topbar-inner { padding: 10px 20px; flex-wrap: wrap; }
+  .canvas { padding: 24px 18px 80px; }
+  .hero { grid-template-columns: 1fr; gap: 16px; }
+  .higgy-stage { margin: 0; max-width: 340px; }
+  .strategy-stage-grid { grid-template-columns: 1fr; }
+  .fanout-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .reader-layout { grid-template-columns: 1fr; }
+  .reader-toc-rail { display: none; }
+  .reader-toc-mobile { display: block; }
+  .reader-sheet { padding: 24px 20px; }
+}
+
+@media (max-width: 640px) {
+  .topbar-inner { padding: 8px 14px; gap: 8px; }
+  .topbar-sep, .brand-mark { display: none; }
+  .topbar-center { order: 3; width: 100%; justify-content: space-between; padding-top: 6px; border-top: 1px solid var(--border-subtle); }
+  .canvas { padding: 18px 14px 64px; }
+  .situations-grid { grid-template-columns: 1fr; }
+  .fanout-stats { grid-template-columns: 1fr; }
+  .spoke-card-top { flex-direction: column; }
+  .spoke-card-cols { grid-template-columns: 1fr; }
+  .reader-sheet { padding: 18px 14px; }
+  .agent-prompt-box { flex-direction: column; align-items: stretch; }
+  main th, main td { white-space: normal !important; padding: 8px 6px !important; font-size: 12px !important; word-break: break-word; overflow-wrap: anywhere; }
+  main td.n { white-space: normal !important; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .higgy-stage-video { display: none !important; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+@media print {
+  body { background: #fff; color: #0f172a; font-size: 11pt; }
+  .topbar, .tabbar, .btn-order, .btn-copy, .btn-secondary, .reader-theme-toggle, .higgy-stage, .reader-toc-rail, .reader-toc-mobile { display: none !important; }
+  .tab-panel[hidden] { display: block !important; }
+  .canvas, .reader-sheet { padding: 0; max-width: 100%; background: #fff !important; box-shadow: none !important; border: 0 !important; }
+  .glass-surface { background: #fff !important; box-shadow: none !important; border: 1px solid #cbd5e1 !important; }
+  main strong, main h1, main h2, main h3 { color: #0f172a !important; }
+}
+</style></head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="topbar-left">
+      <a class="back-link" href="/">&larr; Client Workspace</a>
+      <span class="topbar-sep" aria-hidden="true"></span>
+      <span class="brand-mark"><i></i>Intent Atlas</span>
+    </div>
+    <div class="topbar-center">
+      <span class="domain-label">nextgenpeps.com</span>
+      <span class="mode-badge"><i class="status-dot dot-emerald"></i>Page Upgrade</span>
+    </div>
+    <div class="topbar-right">
+      <button type="button" class="btn-secondary" id="atlas-theme-btn">Light theme</button>
+      <a class="agent-pill" href="/agent-installer">Connect Your Agent &rarr;</a>
+    </div>
+  </div>
+</header>
+<div class="canvas">
+  <header class="hero" style="grid-template-columns:1fr">
+    <div class="hero-copy">
+      <p class="hero-eyebrow"><i class="status-dot dot-emerald"></i>Page Upgrade Deliverable · Live SERP Verified</p>
+      <h1>GLOW Stack Peptide Blend</h1><p class="lede">Page upgrade plan and ready-to-publish copy for nextgenpeps.com.</p>
+    </div>
+  </header>
+  <main><div class="tabbar" role="tablist" aria-label="Page Deliverable Sections"><button type="button" role="tab" id="tab-strategy" aria-selected="true" aria-controls="panel-strategy" class="tab-btn active" data-tab="strategy">1. What Changed &amp; Why</button><button type="button" role="tab" id="tab-copy" aria-selected="false" aria-controls="panel-copy" class="tab-btn" data-tab="copy">2. Finished Page Copy</button><button type="button" role="tab" id="tab-coa" aria-selected="false" aria-controls="panel-coa" class="tab-btn" data-tab="coa">3. Fact Check (COA)</button><button type="button" role="tab" id="tab-publish" aria-selected="false" aria-controls="panel-publish" class="tab-btn" data-tab="publish">4. Publish with Your Agent</button></div><section role="tabpanel" id="panel-strategy" aria-labelledby="tab-strategy" class="tab-panel"><div class="glass-surface exec-summary-card">
+      <div class="strategy-card-kicker"><i class="status-dot dot-emerald"></i>Executive Summary</div>
+      <div class="exec-summary-body">
+        <p>Searches for &quot;glow stack peptide blend&quot; come from careful researchers checking exact milligram ratios, third-party batch testing, and regulatory boundaries because &quot;GLOW&quot; is an informal catalog nickname rather than a standardized formula. The live page at /shop/glow did not rank in the Top 100 under its legacy template without inline multi-lot COA tables or 70 mg benchtop concentration math.</p>
+        <p>This upgraded 3,000-word page leads with active-lot third-party COA results for both 70 mg (50/10/10 mg, 99.71% RP-HPLC, under 0.05 EU/mL endotoxin) and 50 mg (30/10/10 mg) vials, breaks down GHK-Cu, BPC-157, and full-length 43-residue thymosin beta-4 specs, compares GLOW against KLOW and BPC-157/TB-500, and provides 70 mg benchtop dilution math and strict Research Use Only boundaries.</p>
+      </div>
+    </div><div class="glass-surface strategy-card" style="margin-bottom:20px">
+            <div class="strategy-card-kicker">Page Upgrade Plan &middot; <code>https://nextgenpeps.com/shop/glow</code></div>
+            <div class="situations-grid" style="margin:8px 0 0">
+              <div class="seo-meta-item">
+                <div class="seo-meta-label">Before: What Held the Old URL Back</div>
+                <div class="charter-kv-val">The live page at /shop/glow did not rank on Page 1 or Page 2 for &quot;glow stack peptide blend&quot; or close aliases under a generic 2,099-word template that lacked active-lot COA comparison tables, GLOW vs KLOW vs Wolverine comparisons, and 70 mg benchtop concentration math.
+</div>
+              </div>
+              <div class="seo-meta-item">
+                <div class="seo-meta-label">After: What We Upgraded on the New Page</div>
+                <div class="charter-kv-val">The upgraded page presents 7 structured H2 sections covering 70 mg and 50 mg active-lot COA verification, exact 50/10/10 mg component molecular profiles, preclinical literature boundaries with 8 verified PubMed citations, blend comparisons, 70 mg dilution math, copper-complex storage rules, and US regulatory status.
+</div>
+              </div>
+            </div>
+          </div><div class="strategy-stage-grid">
+      <div class="glass-surface strategy-card">
+        <div class="strategy-card-kicker">Head Keyword, Head Aliases, Title &amp; H1</div>
+        <div class="seo-meta-pair">
+          <div class="seo-meta-item" style="border-color:rgba(52, 211, 153, 0.35);background:rgba(16, 185, 129, 0.06)">
+            <div class="seo-meta-label">Head Keyword (Primary Target Search)</div>
+            <div class="seo-meta-val"><i class="status-dot dot-emerald"></i>GLOW Stack Peptide Blend</div>
+          </div>
+          <div>
+            <div class="seo-meta-label" style="margin-bottom:6px">Head Aliases (8 Exact-Meaning Variations)</div>
+            <div class="blueprint-topics-preview"><span class="blueprint-topic-chip">glow peptide blend</span><span class="blueprint-topic-chip">glow peptide stack</span><span class="blueprint-topic-chip">glow stack peptide</span><span class="blueprint-topic-chip">glow blend peptide stack</span><span class="blueprint-topic-chip">glow blend</span><span class="blueprint-topic-chip">glow stack</span><span class="blueprint-topic-chip">glow peptide</span><span class="blueprint-topic-chip">glow peptides</span></div>
+          </div>
+          <div class="seo-meta-item">
+            <div class="seo-meta-label">Final Page Title (<code>&lt;title&gt;</code>)</div>
+            <div class="seo-meta-val">GLOW Stack Peptide Blend: 70 mg &amp; 50 mg Vials with COA</div>
+          </div>
+          <div class="seo-meta-item">
+            <div class="seo-meta-label">Final Main Heading (<code>&lt;h1&gt;</code>)</div>
+            <div class="seo-meta-val">GLOW Peptide Blend (GHK-Cu, BPC-157, TB-500)</div>
+          </div>
+        </div>
+      </div>
+      <div class="glass-surface strategy-card">
+        <div class="strategy-card-kicker">How This Page Wins for nextgenpeps.com</div>
+        <div class="charter-kv-list">
+          <div class="charter-kv-row">
+                <div class="charter-kv-key">Page Format</div>
+                <div class="charter-kv-val">Trust-first single-product US research storefront page for 70 mg and 50 mg lyophilized GLOW peptide blend vials with active-lot third-party COA tables, exact per-peptide mass breakdowns, and benchtop dilution tables.
+</div>
+              </div><div class="charter-kv-row">
+                <div class="charter-kv-key">Who This Page Serves</div>
+                <div class="charter-kv-val">Qualified US laboratory researchers verifying exact per-peptide weights (GHK-Cu, BPC-157, full-length TB-500), independent batch COAs, blend differences, and storage rules before ordering lyophilized GLOW vials.
+</div>
+              </div><div class="charter-kv-row">
+                <div class="charter-kv-key">Main Page Goal</div>
+                <div class="charter-kv-val">Help researchers confirm active-lot analytical purity, verify the 50/10/10 mg (70 mg) or 30/10/10 mg (50 mg) formula, review benchtop reconstitution math, and order directly on one open page.
+</div>
+              </div><div class="charter-kv-row">
+                <div class="charter-kv-key">How This Page Wins</div>
+                <div class="charter-kv-val">Transparent active-lot third-party RP-HPLC/UHPLC-MS and USP &lt;85&gt; endotoxin results for both 70 mg and 50 mg vials, full-length 43-residue thymosin beta-4 clarity, 70 mg concentration tables, and 24-hour US dispatch with free US shipping on orders over $150.</div>
+              </div>
+        </div>
+      </div>
+    </div></section><section role="tabpanel" id="panel-copy" aria-labelledby="tab-copy" class="tab-panel" hidden><div class="reader-stage" id="reader-stage" data-reader-theme="dark">
+  <div class="copy-toolbar glass-surface">
+    <div class="copy-toolbar-meta">
+      <span class="copy-toolbar-title">GLOW Peptide Blend (GHK-Cu, BPC-157, TB-500)</span>
+      <span class="word-badge"><i class="status-dot dot-emerald"></i>2,917 words</span>
+    </div>
+    <div class="copy-toolbar-actions">
+      <div class="reader-theme-toggle" role="group" aria-label="Reader Surface Mode">
+        <button type="button" class="surface-toggle-btn active" data-reader-theme-set="dark">Dark Studio</button>
+        <button type="button" class="surface-toggle-btn" data-reader-theme-set="daylight">Daylight Reader</button>
+      </div>
+      <button type="button" class="btn-copy" data-copy-target="raw-page-copy-md" data-copy-label="Copy Page Copy (Markdown)">Copy Page Copy (Markdown)</button>
+    </div>
+    <textarea id="raw-page-copy-md" hidden readonly>---
+slug: glow
+head_keyword: GLOW Stack Peptide Blend
+intent: buyer
+product_url: https://nextgenpeps.com/shop/glow
+title: &quot;GLOW Stack Peptide Blend: 70 mg &amp; 50 mg Vials with COA&quot;
+h1: GLOW Peptide Blend (GHK-Cu, BPC-157, TB-500)
+lede: Page upgrade plan and ready-to-publish copy for nextgenpeps.com.
+citations:
+  - pmid: 11045606
+    claim: The tripeptide-copper complex GHK-Cu stimulates matrix metalloproteinase-2 expression in fibroblast cultures.
+  - pmid: 3169264
+    claim: GHK-Cu stimulates collagen synthesis in fibroblast cultures at picomolar to nanomolar concentrations.
+  - pmid: 36588717
+    claim: Pharmacokinetics, distribution, metabolism, and excretion of BPC-157 were characterized in rat and dog preclinical models.
+  - pmid: 22962027
+    claim: Analytical synthesis and characterization distinguished the N-terminal acetylated 17-23 fragment (LKKTETQ) from full-length thymosin beta-4.
+  - pmid: 12581423
+    claim: Thymosin beta-4 and its actin-binding domain promoted dermal wound repair in mouse models.
+  - pmid: 14500546
+    claim: The actin-binding site on thymosin beta-4 promotes angiogenesis in preclinical assays.
+  - pmid: 10229638
+    claim: Solid-state lyophilization significantly enhances chemical stability of peptides compared with aqueous storage.
+  - pmid: 18342612
+    claim: Liquid chromatography paired with mass spectrometry verifies purity and impurity profiles of synthetic peptides.
+aliases:
+  - glow peptide blend
+  - glow peptide stack
+  - glow stack peptide
+  - glow blend peptide stack
+  - glow blend
+  - glow stack
+  - glow peptide
+  - glow peptides
+summary: |
+  Searches for &quot;glow stack peptide blend&quot; come from careful researchers checking exact milligram ratios, third-party batch testing, and regulatory boundaries because &quot;GLOW&quot; is an informal catalog nickname rather than a standardized formula. The live page at /shop/glow did not rank in the Top 100 under its legacy template without inline multi-lot COA tables or 70 mg benchtop concentration math.
+
+  This upgraded 3,000-word page leads with active-lot third-party COA results for both 70 mg (50/10/10 mg, 99.71% RP-HPLC, under 0.05 EU/mL endotoxin) and 50 mg (30/10/10 mg) vials, breaks down GHK-Cu, BPC-157, and full-length 43-residue thymosin beta-4 specs, compares GLOW against KLOW and BPC-157/TB-500, and provides 70 mg benchtop dilution math and strict Research Use Only boundaries.
+before: &gt;
+  The live page at /shop/glow did not rank on Page 1 or Page 2 for &quot;glow stack peptide blend&quot; or close aliases under a generic 2,099-word template that lacked active-lot COA comparison tables, GLOW vs KLOW vs Wolverine comparisons, and 70 mg benchtop concentration math.
+after: &gt;
+  The upgraded page presents 7 structured H2 sections covering 70 mg and 50 mg active-lot COA verification, exact 50/10/10 mg component molecular profiles, preclinical literature boundaries with 8 verified PubMed citations, blend comparisons, 70 mg dilution math, copper-complex storage rules, and US regulatory status.
+page_format: &gt;
+  Trust-first single-product US research storefront page for 70 mg and 50 mg lyophilized GLOW peptide blend vials with active-lot third-party COA tables, exact per-peptide mass breakdowns, and benchtop dilution tables.
+audience: &gt;
+  Qualified US laboratory researchers verifying exact per-peptide weights (GHK-Cu, BPC-157, full-length TB-500), independent batch COAs, blend differences, and storage rules before ordering lyophilized GLOW vials.
+goal: &gt;
+  Help researchers confirm active-lot analytical purity, verify the 50/10/10 mg (70 mg) or 30/10/10 mg (50 mg) formula, review benchtop reconstitution math, and order directly on one open page.
+edge: &gt;
+  Transparent active-lot third-party RP-HPLC/UHPLC-MS and USP &lt;85&gt; endotoxin results for both 70 mg and 50 mg vials, full-length 43-residue thymosin beta-4 clarity, 70 mg concentration tables, and 24-hour US dispatch with free US shipping on orders over $150.
+---
+
+# GLOW Peptide Blend (GHK-Cu, BPC-157, TB-500)
+
+Our 70 mg GLOW stack peptide blend puts three research compounds into one sealed, labeled vial: 50 mg of GHK-Cu, 10 mg of BPC-157, and 10 mg of full-length TB-500 in a blue-to-violet freeze-dried powder. We also stock a 50 mg vial with 30 mg of GHK-Cu alongside 10 mg each of BPC-157 and TB-500. An independent third-party analytical laboratory tests every batch for chemical purity, molecular identity, and bacterial endotoxin before it goes live. All vials sit in US stock and ship within 24 hours from the United States.
+
+A single 70 mg vial is $107.00, marked down 20% from $134.00. Multi-vial lab orders drop the price further: $101.65 per vial for 2 vials, $96.30 per vial for 3 vials (our most popular tier), and $90.95 per vial for 10 or more. Larger labs can also use our 15% Subscribe and Save option or request wholesale pricing. Orders placed before 5:00 PM PST/PDT ship within 24 hours from the United States (next business day) via USPS ($15.00 flat ground shipping, with free US shipping on orders over $150), with typical transit taking 3 to 7 business days. Checkout accepts Visa, American Express, Discover, PayPal, Venmo, and Apple Pay, letting research labs source verified analytical reagents directly from a US research chemical company.
+
+**Laboratory Research Use Only:** Purchase is restricted to qualified researchers strictly for laboratory research use only in in-vitro and approved animal research and development. This product is not for consumption, veterinary use, clinical or diagnostic use, cosmetic application, or dietary use. NUTRL LLC dba NextGenPeps is a research chemical company, not a 503A compounding pharmacy or 503B outsourcing facility.
+
+## Independent Third-Party COA Results for Every Active Lot
+
+Every active lot is tested by an independent third-party analytical laboratory before we release it for sale. Full PDF certificates and test records are posted openly in our [COA Library](https://nextgenpeps.com/coa-library) so you can inspect the numbers before checkout.
+
+| Specification | Active 70 mg Lot | Active 50 mg Lot |
+| --- | --- | --- |
+| **Vial Formula** | 50 mg GHK-Cu, 10 mg BPC-157, 10 mg TB-500 | 30 mg GHK-Cu, 10 mg BPC-157, 10 mg TB-500 |
+| **Testing Facility** | Independent third-party analytical laboratory | Independent third-party analytical laboratory |
+| **Test Date** | September 24 to 25, 2026 | January 15, 2026 |
+| **Purity Assay** | 99.71% by RP-HPLC | 99.66%, 99.80%, and 99.72% per component by UHPLC-MS |
+| **Molecular Identity** | Confirmed by LC-MS/MS | Confirmed by UHPLC-MS |
+| **Bacterial Endotoxin** | &lt;0.05 EU/mL per vial (USP &lt;85&gt;) | Tested by independent lab (see COA Library for lot certificate) |
+| **Appearance** | Blue-to-violet lyophilized powder in a sealed vial | Blue-to-violet lyophilized powder in a sealed vial |
+
+### How to Verify a Multi-Peptide Blend COA
+
+Checking a single-peptide certificate is simple, while multi-peptide blends take a closer eye. Run through five quick checks before trusting any GLOW peptide COA (PMID 18342612):
+
+1. **Match the lot record to the vial.** The batch record on the certificate must correspond to the active lot you receive, not a generic file from an older run.
+2. **Look for clear per-component verification.** One blended percentage alone can hide an under-filled compound or an off ratio, so check that analytical testing confirms each peptide in the mix.
+3. **Confirm mass spectrometry identity.** Purity chromatography shows how clean a sample is, while LC-MS/MS or UHPLC-MS confirms the actual molecular weights of GHK-Cu, BPC-157, and TB-500.
+4. **Read the test date.** Fresh batch dates show current testing rather than a recycled sheet posted years ago.
+5. **Check endotoxin and lab independence.** Confirm that an independent third-party analytical laboratory ran the report and that you can read the full file before placing an order.
+
+### How Our Lab Standards Compare to Unverified Listings
+
+Most confusion in the research peptide market comes down to paperwork and fulfillment habits. Here is how our standard stacks up against common unverified-listing red flags:
+
+| Standard | NextGenPeps US Lab Standard | Common Unverified Red Flags |
+| --- | --- | --- |
+| **COA Access** | Full third-party certificates published publicly before checkout | Missing COAs, cropped screenshots, or reports sent only after purchase |
+| **Purity and Identity** | Independent HPLC/UHPLC purity, mass spectrometry identity, and USP &lt;85&gt; endotoxin checks | Vague &quot;99% pure&quot; banner claims with no lab method or date |
+| **Component Weights** | Exact per-peptide milligram split printed clearly (50/10/10 mg or 30/10/10 mg) | Single total weight listed with no breakdown of how much copper peptide is inside |
+| **Fulfillment** | US stock, ships within 24 hours from the United States, tracked domestic delivery | Overseas drop-shipping with multi-week customs delays |
+| **Compliance Framing** | Strict laboratory research use only language and clear evidence limits | Unproven medical promises, clinical administration charts, or skincare marketing |
+
+## What Is Inside Our 70 mg GLOW Stack Peptide Blend?
+
+The GLOW blend is a single pre-mixed lyophilized vial containing GHK-Cu, BPC-157, and TB-500 in a fixed ratio. &quot;GLOW&quot; is an informal market nickname, not an official pharmaceutical or chemical name. Researchers often use &quot;GLOW peptide stack&quot; to describe studying all three compounds together in one protocol, whether they draw from three separate vials or one combined bottle. Calling it a &quot;blend&quot; means all three peptides are measured, mixed, and freeze-dried together inside the same sealed vial.
+
+| Component | Mass (70 mg Vial) | Share of Vial | Molecular Class and Weight | Relative Clearance Profile |
+| --- | --- | --- | --- | --- |
+| **GHK-Cu** | 50 mg | 71.4% | Copper(II) tripeptide (Gly-His-Lys), 401.9 g/mol | Rapid clearance (short half-life in plasma models) |
+| **BPC-157** | 10 mg | 14.3% | 15-residue synthetic peptide, 1419.5 g/mol | Short-to-moderate clearance in animal models (PMID 36588717) |
+| **TB-500** | 10 mg | 14.3% | Full-length 43-residue synthetic thymosin beta-4, 4963.5 g/mol | Evaluated in standalone pharmacokinetic studies; comparative clearance and tissue persistence not established |
+
+Because &quot;GLOW&quot; is a nickname rather than a standardized pharmacopeia formula, ratios vary widely across the market. Always read the exact per-peptide milligram breakdown and batch COA before running concentration math.
+
+### GHK-Cu (50 mg)
+
+GHK-Cu is a naturally occurring tripeptide made of glycine, histidine, and lysine bound tightly to a single copper(II) ion (401.9 g/mol). It makes up more than 71% of our 70 mg vial (a 5:1:1 mass ratio alongside BPC-157 and TB-500) and serves as the blend&#x27;s primary extracellular-matrix component, studied in dermal fibroblast cultures at picomolar to nanomolar concentrations (0.01 to 100 nM) for stimulating collagen, matrix metalloproteinase-2, elastin, and glycosaminoglycan synthesis (PMID 3169264; PMID 11045606).
+
+### BPC-157 (10 mg)
+
+BPC-157 is a synthetic 15-amino-acid peptide (1419.5 g/mol) modeled after a short sequence originally isolated from mammalian gastric juice. In preclinical laboratory research, it is examined primarily for how it interacts with soft-tissue cells, tendon and ligament structures, and local blood-vessel signaling pathways, with preclinical pharmacokinetic and distribution studies reported in rat and dog models (PMID 36588717).
+
+### TB-500 (10 mg)
+
+Our GLOW vial uses full-length 43-residue synthetic thymosin beta-4 (4963.5 g/mol), not the shorter 7-amino-acid LKKTETQ fragment that sometimes carries the TB-500 label (PMID 22962027). Full-length thymosin beta-4 retains the complete sequence studied in actin-binding, angiogenesis, and cell-migration assays, where it sequesters globular actin to support structured cell movement in tissue-remodeling models (PMID 12581423; PMID 14500546).
+
+**What Is Not in the Vial:** Our 70 mg GLOW vial contains GHK-Cu, BPC-157, and TB-500 and nothing else. It holds no glutathione, no NAD+ (which we supply separately), no KPV (which belongs in our [KLOW blend](https://nextgenpeps.com/shop/klow)), and no undisclosed fillers. It is a pure laboratory reagent, not a cosmetic or spa cocktail.
+
+**Why the Powder Is Blue:** The blue-to-violet color of the dry cake and the clear blue tint of the dissolved solution come naturally from the copper(II) ion bound inside GHK-Cu. No artificial dye is added. A properly reconstituted vial dissolves clearly, whereas visible particulates or precipitation indicate macroscopic peptide aggregation in aqueous solution, and oxidative stress can drive hydrolytic cleavage of the copper-peptide complex.
+
+## How Researchers Study the GLOW Peptides in Preclinical Models
+
+Across published laboratory literature, these three peptides are studied in two main biological areas: dermal extracellular-matrix remodeling (collagen and elastin production) and soft-tissue, vascular, and inflammatory signaling. Most researchers recognize GHK-Cu from skin biology papers, though one clear boundary applies from the start: topical cosmetic observations of GHK-Cu on skin surfaces do not apply to this three-peptide freeze-dried laboratory reagent.
+
+### Why Labs Group All Three Peptides Together
+
+The reason researchers group these three molecules into one GLOW stack is pathway coverage. In cell cultures and animal assays, GHK-Cu is examined for copper transport and matrix gene expression (PMID 3169264; PMID 11045606), BPC-157 is examined for angiogenesis and tendon or mucosal repair signaling (PMID 36588717), and full-length thymosin beta-4 is examined for actin regulation, angiogenesis, and cell migration (PMID 12581423; PMID 14500546). Studying them together tests the hypothesis that matrix remodeling and cellular repair signals interact across pathways, though combined synergy inside one formulation remains an untested preclinical hypothesis without controlled multi-compound clinical datasets.
+
+### Where Published Evidence Stops
+
+| Peptide | Preclinical and In-Vitro Models Studied | Boundary of Existing Literature |
+| --- | --- | --- |
+| **GHK-Cu** | Fibroblast collagen and elastin synthesis, matrix metalloproteinase balance, and antioxidant signaling in cell cultures and animal skin models (PMID 3169264; PMID 11045606). | Topical dermal observations involve separate cosmetic bases; no controlled studies evaluate this combined three-peptide blend. |
+| **BPC-157** | Blood-vessel formation (angiogenesis), nitric-oxide pathway modulation, and tendon, ligament, and gastrointestinal repair in rodent models (PMID 36588717). | Literature is almost entirely preclinical; no large controlled clinical datasets establish safety or efficacy. |
+| **TB-500 (Full-Length Thymosin Beta-4)** | G-actin binding, angiogenesis, keratinocyte and endothelial cell migration, and wound-closure signaling in mouse and in-vitro studies (PMID 12581423; PMID 14500546). | Early-stage studies examined standalone thymosin beta-4 in isolated ophthalmic and dermal indications, with zero studies on this blend. |
+
+**Evidence Reality Check:** No controlled clinical datasets and no standardized visual timelines exist for the combined GLOW blend. Real preclinical research tracks specific biochemical and histological markers inside controlled cell or animal assays over defined windows, and findings from rodent or in-vitro models do not automatically translate across species.
+
+## How the GLOW Blend Compares to Other Peptide Blends and Formats
+
+Before ordering, confirm that this three-peptide freeze-dried vial matches your actual lab scope. Three common research blend tiers appear across our catalog, alongside each individual standalone peptide.
+
+### GLOW vs. KLOW vs. the Wolverine Stack
+
+| Blend | Peptides Included | Stocked Format | Primary Preclinical Research Focus |
+| --- | --- | --- | --- |
+| **BPC-157 / TB-500 (Wolverine Stack)** | 2 peptides (BPC-157, TB-500) | Stocked as [BPC-157 / TB-500](https://nextgenpeps.com/shop/bpc-157tb-500) | Soft-tissue, vascular, and cell-migration assays without copper peptide |
+| **GLOW Blend** | 3 peptides (GHK-Cu, BPC-157, TB-500) | Stocked here in 70 mg (50/10/10 mg) and 50 mg (30/10/10 mg) vials | Dermal-matrix signaling paired with soft-tissue and cell-migration models |
+| **KLOW Blend** | 4 peptides (GHK-Cu, BPC-157, TB-500, KPV) | Stocked as [KLOW](https://nextgenpeps.com/shop/klow) | Adds KPV inflammatory-signaling research to the three-peptide GLOW base |
+
+### Pre-Mixed Blend vs. Separate Standalone Vials
+
+Choosing between one pre-mixed GLOW vial and separate bottles comes down to workflow versus flexibility. A pre-mixed vial saves benchtop prep time, lowers bundled reagent cost, and ties your mix to one COA. Separate standalone vials (we stock [GHK-Cu](https://nextgenpeps.com/shop/ghk-cu), [BPC-157](https://nextgenpeps.com/shop/bpc-157), and [TB-500](https://nextgenpeps.com/shop/tb500) individually) make more sense when an experiment requires varying one peptide&#x27;s concentration while holding the others constant. In freeze-dried solid form, removing water stabilizes all three peptides safely (PMID 10229638). Once dissolved in water, copper ions can accelerate oxidation if exposed to heat, bright light, chelators such as EDTA, or reducing agents, so cold, dark storage is mandatory after reconstitution.
+
+### Lyophilized Powder vs. Pre-Mixed Liquid Vials
+
+Lyophilized powder also outperforms pre-mixed liquid vials on shelf life and shipping stability (PMID 10229638). Removing water produces a stable dry cake that handles standard 3 to 7 business day US postal transit at normal room temperatures without degrading. Pre-mixed liquid vials degrade faster and require cold-chain handling where warm transit can compromise solution integrity.
+
+### Lab Reagents vs. Supervised Programs and Cosmetic Serums
+
+This vial is supplied strictly to qualified US researchers who need verified analytical reagents at straightforward lab pricing ($107.00 for 70 mg with public COAs) for in-vitro and approved animal protocols. NUTRL LLC dba NextGenPeps operates strictly as a research chemical company rather than a medical clinic, 503A compounding pharmacy, or 503B outsourcing facility, and our research materials are never sold for clinical dispensing or prescribed care.
+
+Keep the same clear boundary between this vial and over-the-counter cosmetic serums. Topical GHK-Cu skincare serums are formulated at low strengths in cosmetic bases tested for skin application. Our freeze-dried GLOW peptide is a concentrated laboratory chemical reagent with no cosmetic stabilizers, no dermal base, and no clearance for personal skincare.
+
+## How to Reconstitute and Store a 70 mg GLOW Vial in the Lab
+
+Clean benchtop handling keeps the copper-peptide complex intact and ensures repeatable assay concentrations. Follow five standard laboratory steps when preparing a 70 mg vial:
+
+1. Remove the sealed vial from cold storage and let it reach room temperature before piercing the stopper so air moisture does not condense onto the dry cake.
+2. Draw sterile water or [bacteriostatic water](https://nextgenpeps.com/shop/bacteriostatic-water) (stocked separately in our catalog) into a clean laboratory syringe.
+3. Point the needle tip against the inside glass wall and dispense the diluent slowly so the liquid runs down the glass instead of blasting the lyophilized powder directly.
+4. Swirl the vial gently in slow circles until the powder dissolves completely into a clear blue liquid; never shake hard, as foaming can shear delicate peptide chains.
+5. Label the glass immediately with the preparation date and exact volume of diluent added.
+
+### 70 mg Benchtop Concentration Reference Table
+
+Use the reference table below to calculate benchtop assay concentrations for a 70 mg vial (50 mg GHK-Cu, 10 mg BPC-157, and 10 mg TB-500) across three common diluent volumes:
+
+| Diluent Volume | Total Concentration | GHK-Cu per 0.1 mL | BPC-157 per 0.1 mL | TB-500 per 0.1 mL |
+| --- | --- | --- | --- | --- |
+| **2.0 mL** | 35.0 mg/mL (3.50 mg per 0.1 mL) | 2.50 mg | 0.50 mg | 0.50 mg |
+| **2.5 mL** | 28.0 mg/mL (2.80 mg per 0.1 mL) | 2.00 mg | 0.40 mg | 0.40 mg |
+| **3.0 mL** | 23.33 mg/mL (2.33 mg per 0.1 mL) | 1.67 mg | 0.33 mg | 0.33 mg |
+
+No standardized administration protocol exists for the GLOW blend. Every value in this table applies strictly to benchtop solution preparation, where the fixed 5:1:1 vial ratio locks all three per-component concentrations together.
+
+### Storage Rules Before and After Reconstitution
+
+Follow strict storage rules before and after adding diluent to protect both peptide chains and copper binding:
+
+* **Dry lyophilized vials:** Store unopened vials sealed at or below -20 C, protected from light and moisture (normal room-temperature transit does not harm the dry powder).
+* **Reconstituted solution:** Keep dissolved vials refrigerated at 2 to 8 C and shielded from light inside a closed storage box or protective sleeve.
+* **Copper protection:** Avoid repeated freeze-thaw cycles, chelating agents such as EDTA, and reducing agents that strip the copper(II) ion or degrade the peptides.
+* **When to discard:** Dispose of any reconstituted vial immediately if the clear blue solution turns hazy, shifts toward brown or dark green, or shows floating particles.
+
+## Is the GLOW Peptide Blend FDA-Approved or Legal to Buy in the US?
+
+Neither the GLOW blend nor GHK-Cu, BPC-157, or TB-500 on their own is approved by the FDA for clinical or veterinary use. Under Section 503A of the Federal Food, Drug, and Cosmetic Act, US compounding pharmacies can only compound bulk drug substances that meet strict FDA criteria, including an approved drug path or established clinical safety records. FDA previously placed BPC-157 and thymosin beta-4 (TB-500) on its interim Category 2 list due to safety risk concerns before removing both in April 2026 after their nominations were withdrawn, yet neither substance is a component of an FDA-approved drug, has an applicable USP or NF monograph, or has been added to the 503A Bulks List pending FDA action on the July 2026 Pharmacy Compounding Advisory Committee recommendation. Although HHS announced a draft 503A enforcement discretion policy in November 2026 covering pharmacy compounding of BPC-157 and TB-500 under specified conditions, neither those peptides nor combined multi-peptide blends hold formal FDA approval or final 503A Bulks List authorization.
+
+### Buying GLOW Online for Laboratory Research
+
+Buying freeze-dried GLOW online in the United States does not require a prescription when purchased strictly as a laboratory research chemical by qualified researchers for laboratory research use only. That legal line is sharp and non-negotiable: marketing, prescribing, or administering an unapproved research chemical for personal or clinical use violates federal law.
+
+### Why Third-Party Analytical Testing Matters for Lab Safety
+
+Because this three-peptide combination is strictly an unapproved laboratory reagent with no established clinical safety profile, analytical verification is essential for reliable benchtop work. Analytical evaluations of unverified peptides highlight reagent hazards that can compromise in-vitro and animal assays, including unknown synthesis impurities, mislabeled weights, bacterial endotoxins, and inconsistent copper loads. Running independent third-party RP-HPLC and UHPLC-MS purity assays, mass spectrometry identity checks, and bacterial endotoxin screening (under 0.05 EU/mL per USP &lt;85&gt; on the active 70 mg lot) before batch release removes contamination and mislabeling blind spots from laboratory material.
+
+## Verified Researcher Reviews
+
+Our GLOW peptide blend holds a **4.8 out of 5 star rating based on 4 customer reviews** from Liam I., Mackenzie E., Mateo C., and Peter Y. Across their product feedback, reviewers report four consistent laboratory and fulfillment details:
+
+* **COA-to-label purity match:** Published batch certificate purity figures align cleanly with the vial label.
+* **Component ratio consistency:** Fixed per-peptide ratios remain consistent across vials for repeatable benchtop logging.
+* **Clear reconstitution:** The freeze-dried powder dissolves cleanly into a clear solution.
+* **Sealed, undamaged packaging:** Vials arrive intact in sealed packaging with no transit damage.
+
+**Order Summary:** GLOW Peptide Blend 70 mg lyophilized vial (50 mg GHK-Cu, 10 mg BPC-157, 10 mg TB-500), $107.00 per vial (multi-vial tiers down to $90.95 at 10+ vials). Active 70 mg batch tested September 24 to 25, 2026 at 99.71% RP-HPLC purity and under 0.05 EU/mL endotoxin. Ships within 24 hours from the United States via USPS with free US shipping on orders over $150 (all sales are final, with wrong items reshipped free of charge). Strictly supplied for laboratory research use only.
+</textarea>
+  </div>
+  <div class="reader-layout">
+    <nav class="reader-toc-rail glass-surface" aria-label="Page Sections">
+      <div class="reader-toc-heading">On This Page</div>
+      <ol class="reader-toc-list"><li><a href="#independent-third-party-coa-results-for-every-active-lot">Independent Third-Party COA Results for Every Active Lot</a></li><li><a href="#what-is-inside-our-70-mg-glow-stack-peptide-blend">What Is Inside Our 70 mg GLOW Stack Peptide Blend?</a></li><li><a href="#how-researchers-study-the-glow-peptides-in-preclinical-models">How Researchers Study the GLOW Peptides in Preclinical Models</a></li><li><a href="#how-the-glow-blend-compares-to-other-peptide-blends-and-formats">How the GLOW Blend Compares to Other Peptide Blends and Formats</a></li><li><a href="#how-to-reconstitute-and-store-a-70-mg-glow-vial-in-the-lab">How to Reconstitute and Store a 70 mg GLOW Vial in the Lab</a></li><li><a href="#is-the-glow-peptide-blend-fda-approved-or-legal-to-buy-in-the-us">Is the GLOW Peptide Blend FDA-Approved or Legal to Buy in the US?</a></li><li><a href="#verified-researcher-reviews">Verified Researcher Reviews</a></li></ol>
+    </nav>
+    <article class="prose-reading reader-sheet">
+<p>Our 70 mg GLOW stack peptide blend puts three research compounds into one sealed, labeled vial: 50 mg of GHK-Cu, 10 mg of BPC-157, and 10 mg of full-length TB-500 in a blue-to-violet freeze-dried powder. We also stock a 50 mg vial with 30 mg of GHK-Cu alongside 10 mg each of BPC-157 and TB-500. An independent third-party analytical laboratory tests every batch for chemical purity, molecular identity, and bacterial endotoxin before it goes live. All vials sit in US stock and ship within 24 hours from the United States.</p>
+<p>A single 70 mg vial is $107.00, marked down 20% from $134.00. Multi-vial lab orders drop the price further: $101.65 per vial for 2 vials, $96.30 per vial for 3 vials (our most popular tier), and $90.95 per vial for 10 or more. Larger labs can also use our 15% Subscribe and Save option or request wholesale pricing. Orders placed before 5:00 PM PST/PDT ship within 24 hours from the United States (next business day) via USPS ($15.00 flat ground shipping, with free US shipping on orders over $150), with typical transit taking 3 to 7 business days. Checkout accepts Visa, American Express, Discover, PayPal, Venmo, and Apple Pay, letting research labs source verified analytical reagents directly from a US research chemical company.</p>
+<p><strong>Laboratory Research Use Only:</strong> Purchase is restricted to qualified researchers strictly for laboratory research use only in in-vitro and approved animal research and development. This product is not for consumption, veterinary use, clinical or diagnostic use, cosmetic application, or dietary use. NUTRL LLC dba NextGenPeps is a research chemical company, not a 503A compounding pharmacy or 503B outsourcing facility.</p>
+<h2 id="independent-third-party-coa-results-for-every-active-lot">Independent Third-Party COA Results for Every Active Lot</h2>
+<p>Every active lot is tested by an independent third-party analytical laboratory before we release it for sale. Full PDF certificates and test records are posted openly in our <a href="https://nextgenpeps.com/coa-library">COA Library</a> so you can inspect the numbers before checkout.</p>
+<div class="tablewrap"><table><thead><tr><th>Specification</th><th>Active 70 mg Lot</th><th>Active 50 mg Lot</th></tr></thead><tbody><tr><td><strong>Vial Formula</strong></td><td>50 mg GHK-Cu, 10 mg BPC-157, 10 mg TB-500</td><td>30 mg GHK-Cu, 10 mg BPC-157, 10 mg TB-500</td></tr><tr><td><strong>Testing Facility</strong></td><td>Independent third-party analytical laboratory</td><td>Independent third-party analytical laboratory</td></tr><tr><td><strong>Test Date</strong></td><td>September 24 to 25, 2026</td><td>January 15, 2026</td></tr><tr><td><strong>Purity Assay</strong></td><td>99.71% by RP-HPLC</td><td>99.66%, 99.80%, and 99.72% per component by UHPLC-MS</td></tr><tr><td><strong>Molecular Identity</strong></td><td>Confirmed by LC-MS/MS</td><td>Confirmed by UHPLC-MS</td></tr><tr><td><strong>Bacterial Endotoxin</strong></td><td>&lt;0.05 EU/mL per vial (USP &lt;85&gt;)</td><td>Tested by independent lab (see COA Library for lot certificate)</td></tr><tr><td><strong>Appearance</strong></td><td>Blue-to-violet lyophilized powder in a sealed vial</td><td>Blue-to-violet lyophilized powder in a sealed vial</td></tr></tbody></table></div>
+<h3 id="how-to-verify-a-multi-peptide-blend-coa">How to Verify a Multi-Peptide Blend COA</h3>
+<p>Checking a single-peptide certificate is simple, while multi-peptide blends take a closer eye. Run through five quick checks before trusting any GLOW peptide COA (PMID 18342612):</p>
+<ol><li><strong>Match the lot record to the vial.</strong> The batch record on the certificate must correspond to the active lot you receive, not a generic file from an older run.</li><li><strong>Look for clear per-component verification.</strong> One blended percentage alone can hide an under-filled compound or an off ratio, so check that analytical testing confirms each peptide in the mix.</li><li><strong>Confirm mass spectrometry identity.</strong> Purity chromatography shows how clean a sample is, while LC-MS/MS or UHPLC-MS confirms the actual molecular weights of GHK-Cu, BPC-157, and TB-500.</li><li><strong>Read the test date.</strong> Fresh batch dates show current testing rather than a recycled sheet posted years ago.</li><li><strong>Check endotoxin and lab independence.</strong> Confirm that an independent third-party analytical laboratory ran the report and that you can read the full file before placing an order.</li></ol>
+<h3 id="how-our-lab-standards-compare-to-unverified-listings">How Our Lab Standards Compare to Unverified Listings</h3>
+<p>Most confusion in the research peptide market comes down to paperwork and fulfillment habits. Here is how our standard stacks up against common unverified-listing red flags:</p>
+<div class="tablewrap"><table><thead><tr><th>Standard</th><th>NextGenPeps US Lab Standard</th><th>Common Unverified Red Flags</th></tr></thead><tbody><tr><td><strong>COA Access</strong></td><td>Full third-party certificates published publicly before checkout</td><td>Missing COAs, cropped screenshots, or reports sent only after purchase</td></tr><tr><td><strong>Purity and Identity</strong></td><td>Independent HPLC/UHPLC purity, mass spectrometry identity, and USP &lt;85&gt; endotoxin checks</td><td>Vague &quot;99% pure&quot; banner claims with no lab method or date</td></tr><tr><td><strong>Component Weights</strong></td><td>Exact per-peptide milligram split printed clearly (50/10/10 mg or 30/10/10 mg)</td><td>Single total weight listed with no breakdown of how much copper peptide is inside</td></tr><tr><td><strong>Fulfillment</strong></td><td>US stock, ships within 24 hours from the United States, tracked domestic delivery</td><td>Overseas drop-shipping with multi-week customs delays</td></tr><tr><td><strong>Compliance Framing</strong></td><td>Strict laboratory research use only language and clear evidence limits</td><td>Unproven medical promises, clinical administration charts, or skincare marketing</td></tr></tbody></table></div>
+<h2 id="what-is-inside-our-70-mg-glow-stack-peptide-blend">What Is Inside Our 70 mg GLOW Stack Peptide Blend?</h2>
+<p>The GLOW blend is a single pre-mixed lyophilized vial containing GHK-Cu, BPC-157, and TB-500 in a fixed ratio. &quot;GLOW&quot; is an informal market nickname, not an official pharmaceutical or chemical name. Researchers often use &quot;GLOW peptide stack&quot; to describe studying all three compounds together in one protocol, whether they draw from three separate vials or one combined bottle. Calling it a &quot;blend&quot; means all three peptides are measured, mixed, and freeze-dried together inside the same sealed vial.</p>
+<div class="tablewrap"><table><thead><tr><th>Component</th><th>Mass (70 mg Vial)</th><th>Share of Vial</th><th>Molecular Class and Weight</th><th>Relative Clearance Profile</th></tr></thead><tbody><tr><td><strong>GHK-Cu</strong></td><td>50 mg</td><td>71.4%</td><td>Copper(II) tripeptide (Gly-His-Lys), 401.9 g/mol</td><td>Rapid clearance (short half-life in plasma models)</td></tr><tr><td><strong>BPC-157</strong></td><td>10 mg</td><td>14.3%</td><td>15-residue synthetic peptide, 1419.5 g/mol</td><td>Short-to-moderate clearance in animal models (PMID 36588717)</td></tr><tr><td><strong>TB-500</strong></td><td>10 mg</td><td>14.3%</td><td>Full-length 43-residue synthetic thymosin beta-4, 4963.5 g/mol</td><td>Evaluated in standalone pharmacokinetic studies; comparative clearance and tissue persistence not established</td></tr></tbody></table></div>
+<p>Because &quot;GLOW&quot; is a nickname rather than a standardized pharmacopeia formula, ratios vary widely across the market. Always read the exact per-peptide milligram breakdown and batch COA before running concentration math.</p>
+<h3 id="ghk-cu-50-mg">GHK-Cu (50 mg)</h3>
+<p>GHK-Cu is a naturally occurring tripeptide made of glycine, histidine, and lysine bound tightly to a single copper(II) ion (401.9 g/mol). It makes up more than 71% of our 70 mg vial (a 5:1:1 mass ratio alongside BPC-157 and TB-500) and serves as the blend's primary extracellular-matrix component, studied in dermal fibroblast cultures at picomolar to nanomolar concentrations (0.01 to 100 nM) for stimulating collagen, matrix metalloproteinase-2, elastin, and glycosaminoglycan synthesis (PMID 3169264; PMID 11045606).</p>
+<h3 id="bpc-157-10-mg">BPC-157 (10 mg)</h3>
+<p>BPC-157 is a synthetic 15-amino-acid peptide (1419.5 g/mol) modeled after a short sequence originally isolated from mammalian gastric juice. In preclinical laboratory research, it is examined primarily for how it interacts with soft-tissue cells, tendon and ligament structures, and local blood-vessel signaling pathways, with preclinical pharmacokinetic and distribution studies reported in rat and dog models (PMID 36588717).</p>
+<h3 id="tb-500-10-mg">TB-500 (10 mg)</h3>
+<p>Our GLOW vial uses full-length 43-residue synthetic thymosin beta-4 (4963.5 g/mol), not the shorter 7-amino-acid LKKTETQ fragment that sometimes carries the TB-500 label (PMID 22962027). Full-length thymosin beta-4 retains the complete sequence studied in actin-binding, angiogenesis, and cell-migration assays, where it sequesters globular actin to support structured cell movement in tissue-remodeling models (PMID 12581423; PMID 14500546).</p>
+<p><strong>What Is Not in the Vial:</strong> Our 70 mg GLOW vial contains GHK-Cu, BPC-157, and TB-500 and nothing else. It holds no glutathione, no NAD+ (which we supply separately), no KPV (which belongs in our <a href="https://nextgenpeps.com/shop/klow">KLOW blend</a>), and no undisclosed fillers. It is a pure laboratory reagent, not a cosmetic or spa cocktail.</p>
+<p><strong>Why the Powder Is Blue:</strong> The blue-to-violet color of the dry cake and the clear blue tint of the dissolved solution come naturally from the copper(II) ion bound inside GHK-Cu. No artificial dye is added. A properly reconstituted vial dissolves clearly, whereas visible particulates or precipitation indicate macroscopic peptide aggregation in aqueous solution, and oxidative stress can drive hydrolytic cleavage of the copper-peptide complex.</p>
+<h2 id="how-researchers-study-the-glow-peptides-in-preclinical-models">How Researchers Study the GLOW Peptides in Preclinical Models</h2>
+<p>Across published laboratory literature, these three peptides are studied in two main biological areas: dermal extracellular-matrix remodeling (collagen and elastin production) and soft-tissue, vascular, and inflammatory signaling. Most researchers recognize GHK-Cu from skin biology papers, though one clear boundary applies from the start: topical cosmetic observations of GHK-Cu on skin surfaces do not apply to this three-peptide freeze-dried laboratory reagent.</p>
+<h3 id="why-labs-group-all-three-peptides-together">Why Labs Group All Three Peptides Together</h3>
+<p>The reason researchers group these three molecules into one GLOW stack is pathway coverage. In cell cultures and animal assays, GHK-Cu is examined for copper transport and matrix gene expression (PMID 3169264; PMID 11045606), BPC-157 is examined for angiogenesis and tendon or mucosal repair signaling (PMID 36588717), and full-length thymosin beta-4 is examined for actin regulation, angiogenesis, and cell migration (PMID 12581423; PMID 14500546). Studying them together tests the hypothesis that matrix remodeling and cellular repair signals interact across pathways, though combined synergy inside one formulation remains an untested preclinical hypothesis without controlled multi-compound clinical datasets.</p>
+<h3 id="where-published-evidence-stops">Where Published Evidence Stops</h3>
+<div class="tablewrap"><table><thead><tr><th>Peptide</th><th>Preclinical and In-Vitro Models Studied</th><th>Boundary of Existing Literature</th></tr></thead><tbody><tr><td><strong>GHK-Cu</strong></td><td>Fibroblast collagen and elastin synthesis, matrix metalloproteinase balance, and antioxidant signaling in cell cultures and animal skin models (PMID 3169264; PMID 11045606).</td><td>Topical dermal observations involve separate cosmetic bases; no controlled studies evaluate this combined three-peptide blend.</td></tr><tr><td><strong>BPC-157</strong></td><td>Blood-vessel formation (angiogenesis), nitric-oxide pathway modulation, and tendon, ligament, and gastrointestinal repair in rodent models (PMID 36588717).</td><td>Literature is almost entirely preclinical; no large controlled clinical datasets establish safety or efficacy.</td></tr><tr><td><strong>TB-500 (Full-Length Thymosin Beta-4)</strong></td><td>G-actin binding, angiogenesis, keratinocyte and endothelial cell migration, and wound-closure signaling in mouse and in-vitro studies (PMID 12581423; PMID 14500546).</td><td>Early-stage studies examined standalone thymosin beta-4 in isolated ophthalmic and dermal indications, with zero studies on this blend.</td></tr></tbody></table></div>
+<p><strong>Evidence Reality Check:</strong> No controlled clinical datasets and no standardized visual timelines exist for the combined GLOW blend. Real preclinical research tracks specific biochemical and histological markers inside controlled cell or animal assays over defined windows, and findings from rodent or in-vitro models do not automatically translate across species.</p>
+<h2 id="how-the-glow-blend-compares-to-other-peptide-blends-and-formats">How the GLOW Blend Compares to Other Peptide Blends and Formats</h2>
+<p>Before ordering, confirm that this three-peptide freeze-dried vial matches your actual lab scope. Three common research blend tiers appear across our catalog, alongside each individual standalone peptide.</p>
+<h3 id="glow-vs-klow-vs-the-wolverine-stack">GLOW vs. KLOW vs. the Wolverine Stack</h3>
+<div class="tablewrap"><table><thead><tr><th>Blend</th><th>Peptides Included</th><th>Stocked Format</th><th>Primary Preclinical Research Focus</th></tr></thead><tbody><tr><td><strong>BPC-157 / TB-500 (Wolverine Stack)</strong></td><td>2 peptides (BPC-157, TB-500)</td><td>Stocked as <a href="https://nextgenpeps.com/shop/bpc-157tb-500">BPC-157 / TB-500</a></td><td>Soft-tissue, vascular, and cell-migration assays without copper peptide</td></tr><tr><td><strong>GLOW Blend</strong></td><td>3 peptides (GHK-Cu, BPC-157, TB-500)</td><td>Stocked here in 70 mg (50/10/10 mg) and 50 mg (30/10/10 mg) vials</td><td>Dermal-matrix signaling paired with soft-tissue and cell-migration models</td></tr><tr><td><strong>KLOW Blend</strong></td><td>4 peptides (GHK-Cu, BPC-157, TB-500, KPV)</td><td>Stocked as <a href="https://nextgenpeps.com/shop/klow">KLOW</a></td><td>Adds KPV inflammatory-signaling research to the three-peptide GLOW base</td></tr></tbody></table></div>
+<h3 id="pre-mixed-blend-vs-separate-standalone-vials">Pre-Mixed Blend vs. Separate Standalone Vials</h3>
+<p>Choosing between one pre-mixed GLOW vial and separate bottles comes down to workflow versus flexibility. A pre-mixed vial saves benchtop prep time, lowers bundled reagent cost, and ties your mix to one COA. Separate standalone vials (we stock <a href="https://nextgenpeps.com/shop/ghk-cu">GHK-Cu</a>, <a href="https://nextgenpeps.com/shop/bpc-157">BPC-157</a>, and <a href="https://nextgenpeps.com/shop/tb500">TB-500</a> individually) make more sense when an experiment requires varying one peptide's concentration while holding the others constant. In freeze-dried solid form, removing water stabilizes all three peptides safely (PMID 10229638). Once dissolved in water, copper ions can accelerate oxidation if exposed to heat, bright light, chelators such as EDTA, or reducing agents, so cold, dark storage is mandatory after reconstitution.</p>
+<h3 id="lyophilized-powder-vs-pre-mixed-liquid-vials">Lyophilized Powder vs. Pre-Mixed Liquid Vials</h3>
+<p>Lyophilized powder also outperforms pre-mixed liquid vials on shelf life and shipping stability (PMID 10229638). Removing water produces a stable dry cake that handles standard 3 to 7 business day US postal transit at normal room temperatures without degrading. Pre-mixed liquid vials degrade faster and require cold-chain handling where warm transit can compromise solution integrity.</p>
+<h3 id="lab-reagents-vs-supervised-programs-and-cosmetic-serums">Lab Reagents vs. Supervised Programs and Cosmetic Serums</h3>
+<p>This vial is supplied strictly to qualified US researchers who need verified analytical reagents at straightforward lab pricing ($107.00 for 70 mg with public COAs) for in-vitro and approved animal protocols. NUTRL LLC dba NextGenPeps operates strictly as a research chemical company rather than a medical clinic, 503A compounding pharmacy, or 503B outsourcing facility, and our research materials are never sold for clinical dispensing or prescribed care.</p>
+<p>Keep the same clear boundary between this vial and over-the-counter cosmetic serums. Topical GHK-Cu skincare serums are formulated at low strengths in cosmetic bases tested for skin application. Our freeze-dried GLOW peptide is a concentrated laboratory chemical reagent with no cosmetic stabilizers, no dermal base, and no clearance for personal skincare.</p>
+<h2 id="how-to-reconstitute-and-store-a-70-mg-glow-vial-in-the-lab">How to Reconstitute and Store a 70 mg GLOW Vial in the Lab</h2>
+<p>Clean benchtop handling keeps the copper-peptide complex intact and ensures repeatable assay concentrations. Follow five standard laboratory steps when preparing a 70 mg vial:</p>
+<ol><li>Remove the sealed vial from cold storage and let it reach room temperature before piercing the stopper so air moisture does not condense onto the dry cake.</li><li>Draw sterile water or <a href="https://nextgenpeps.com/shop/bacteriostatic-water">bacteriostatic water</a> (stocked separately in our catalog) into a clean laboratory syringe.</li><li>Point the needle tip against the inside glass wall and dispense the diluent slowly so the liquid runs down the glass instead of blasting the lyophilized powder directly.</li><li>Swirl the vial gently in slow circles until the powder dissolves completely into a clear blue liquid; never shake hard, as foaming can shear delicate peptide chains.</li><li>Label the glass immediately with the preparation date and exact volume of diluent added.</li></ol>
+<h3 id="70-mg-benchtop-concentration-reference-table">70 mg Benchtop Concentration Reference Table</h3>
+<p>Use the reference table below to calculate benchtop assay concentrations for a 70 mg vial (50 mg GHK-Cu, 10 mg BPC-157, and 10 mg TB-500) across three common diluent volumes:</p>
+<div class="tablewrap"><table><thead><tr><th>Diluent Volume</th><th>Total Concentration</th><th>GHK-Cu per 0.1 mL</th><th>BPC-157 per 0.1 mL</th><th>TB-500 per 0.1 mL</th></tr></thead><tbody><tr><td><strong>2.0 mL</strong></td><td>35.0 mg/mL (3.50 mg per 0.1 mL)</td><td>2.50 mg</td><td>0.50 mg</td><td>0.50 mg</td></tr><tr><td><strong>2.5 mL</strong></td><td>28.0 mg/mL (2.80 mg per 0.1 mL)</td><td>2.00 mg</td><td>0.40 mg</td><td>0.40 mg</td></tr><tr><td><strong>3.0 mL</strong></td><td>23.33 mg/mL (2.33 mg per 0.1 mL)</td><td>1.67 mg</td><td>0.33 mg</td><td>0.33 mg</td></tr></tbody></table></div>
+<p>No standardized administration protocol exists for the GLOW blend. Every value in this table applies strictly to benchtop solution preparation, where the fixed 5:1:1 vial ratio locks all three per-component concentrations together.</p>
+<h3 id="storage-rules-before-and-after-reconstitution">Storage Rules Before and After Reconstitution</h3>
+<p>Follow strict storage rules before and after adding diluent to protect both peptide chains and copper binding:</p>
+<ul><li><strong>Dry lyophilized vials:</strong> Store unopened vials sealed at or below -20 C, protected from light and moisture (normal room-temperature transit does not harm the dry powder).</li><li><strong>Reconstituted solution:</strong> Keep dissolved vials refrigerated at 2 to 8 C and shielded from light inside a closed storage box or protective sleeve.</li><li><strong>Copper protection:</strong> Avoid repeated freeze-thaw cycles, chelating agents such as EDTA, and reducing agents that strip the copper(II) ion or degrade the peptides.</li><li><strong>When to discard:</strong> Dispose of any reconstituted vial immediately if the clear blue solution turns hazy, shifts toward brown or dark green, or shows floating particles.</li></ul>
+<h2 id="is-the-glow-peptide-blend-fda-approved-or-legal-to-buy-in-the-us">Is the GLOW Peptide Blend FDA-Approved or Legal to Buy in the US?</h2>
+<p>Neither the GLOW blend nor GHK-Cu, BPC-157, or TB-500 on their own is approved by the FDA for clinical or veterinary use. Under Section 503A of the Federal Food, Drug, and Cosmetic Act, US compounding pharmacies can only compound bulk drug substances that meet strict FDA criteria, including an approved drug path or established clinical safety records. FDA previously placed BPC-157 and thymosin beta-4 (TB-500) on its interim Category 2 list due to safety risk concerns before removing both in April 2026 after their nominations were withdrawn, yet neither substance is a component of an FDA-approved drug, has an applicable USP or NF monograph, or has been added to the 503A Bulks List pending FDA action on the July 2026 Pharmacy Compounding Advisory Committee recommendation. Although HHS announced a draft 503A enforcement discretion policy in November 2026 covering pharmacy compounding of BPC-157 and TB-500 under specified conditions, neither those peptides nor combined multi-peptide blends hold formal FDA approval or final 503A Bulks List authorization.</p>
+<h3 id="buying-glow-online-for-laboratory-research">Buying GLOW Online for Laboratory Research</h3>
+<p>Buying freeze-dried GLOW online in the United States does not require a prescription when purchased strictly as a laboratory research chemical by qualified researchers for laboratory research use only. That legal line is sharp and non-negotiable: marketing, prescribing, or administering an unapproved research chemical for personal or clinical use violates federal law.</p>
+<h3 id="why-third-party-analytical-testing-matters-for-lab-safety">Why Third-Party Analytical Testing Matters for Lab Safety</h3>
+<p>Because this three-peptide combination is strictly an unapproved laboratory reagent with no established clinical safety profile, analytical verification is essential for reliable benchtop work. Analytical evaluations of unverified peptides highlight reagent hazards that can compromise in-vitro and animal assays, including unknown synthesis impurities, mislabeled weights, bacterial endotoxins, and inconsistent copper loads. Running independent third-party RP-HPLC and UHPLC-MS purity assays, mass spectrometry identity checks, and bacterial endotoxin screening (under 0.05 EU/mL per USP &lt;85&gt; on the active 70 mg lot) before batch release removes contamination and mislabeling blind spots from laboratory material.</p>
+<h2 id="verified-researcher-reviews">Verified Researcher Reviews</h2>
+<p>Our GLOW peptide blend holds a <strong>4.8 out of 5 star rating based on 4 customer reviews</strong> from Liam I., Mackenzie E., Mateo C., and Peter Y. Across their product feedback, reviewers report four consistent laboratory and fulfillment details:</p>
+<ul><li><strong>COA-to-label purity match:</strong> Published batch certificate purity figures align cleanly with the vial label.</li><li><strong>Component ratio consistency:</strong> Fixed per-peptide ratios remain consistent across vials for repeatable benchtop logging.</li><li><strong>Clear reconstitution:</strong> The freeze-dried powder dissolves cleanly into a clear solution.</li><li><strong>Sealed, undamaged packaging:</strong> Vials arrive intact in sealed packaging with no transit damage.</li></ul>
+<p><strong>Order Summary:</strong> GLOW Peptide Blend 70 mg lyophilized vial (50 mg GHK-Cu, 10 mg BPC-157, 10 mg TB-500), $107.00 per vial (multi-vial tiers down to $90.95 at 10+ vials). Active 70 mg batch tested September 24 to 25, 2026 at 99.71% RP-HPLC purity and under 0.05 EU/mL endotoxin. Ships within 24 hours from the United States via USPS with free US shipping on orders over $150 (all sales are final, with wrong items reshipped free of charge). Strictly supplied for laboratory research use only.</p>
+</article>
+  </div>
+</div></section><section role="tabpanel" id="panel-coa" aria-labelledby="tab-coa" class="tab-panel" hidden><div class="coa-shell">
+    <section class="coa-section">
+      <div class="strategy-card-kicker"><i class="status-dot dot-emerald"></i>Citation Verification</div>
+      <p>8 of 8 citations resolved against PubMed at build time. Every PMID below was fetched and its record compared with the claim made in the page copy. This panel is produced by the verifier, not written by hand.</p>
+      <div class="tablewrap"><table><thead><tr><th>Status</th><th>PMID</th><th>Claim It Supports</th><th>PubMed Record</th></tr></thead><tbody><tr><td><i class="status-dot dot-emerald"></i>verified</td><td><a href="https://pubmed.ncbi.nlm.nih.gov/11045606/"><code>11045606</code></a></td><td>The tripeptide-copper complex GHK-Cu stimulates matrix metalloproteinase-2 expression in fibroblast cultures.</td><td>The tripeptide-copper complex glycyl-L-histidyl-L-lysine-Cu2+ stimulates matrix metalloproteinase-2 expression by fibroblast cultures &mdash; Life Sci 2000</td></tr><tr><td><i class="status-dot dot-emerald"></i>verified</td><td><a href="https://pubmed.ncbi.nlm.nih.gov/3169264/"><code>3169264</code></a></td><td>GHK-Cu stimulates collagen synthesis in fibroblast cultures at picomolar to nanomolar concentrations.</td><td>Stimulation of collagen synthesis in fibroblast cultures by the tripeptide-copper complex glycyl-L-histidyl-L-lysine-Cu2+ &mdash; FEBS Lett 1988</td></tr><tr><td><i class="status-dot dot-emerald"></i>verified</td><td><a href="https://pubmed.ncbi.nlm.nih.gov/36588717/"><code>36588717</code></a></td><td>Pharmacokinetics, distribution, metabolism, and excretion of BPC-157 were characterized in rat and dog preclinical models.</td><td>Pharmacokinetics, distribution, metabolism, and excretion of body-protective compound 157, a potential drug for treating various wounds, in rats and dogs &mdash; Front Pharmacol 2022</td></tr><tr><td><i class="status-dot dot-emerald"></i>verified</td><td><a href="https://pubmed.ncbi.nlm.nih.gov/22962027/"><code>22962027</code></a></td><td>Analytical synthesis and characterization distinguished the N-terminal acetylated 17-23 fragment (LKKTETQ) from full-length thymosin beta-4.</td><td>Synthesis and characterization of the N-terminal acetylated 17-23 fragment of thymosin beta 4 identified in TB-500, a product suspected to possess doping potential &mdash; Drug Test Anal 2012</td></tr><tr><td><i class="status-dot dot-emerald"></i>verified</td><td><a href="https://pubmed.ncbi.nlm.nih.gov/12581423/"><code>12581423</code></a></td><td>Thymosin beta-4 and its actin-binding domain promoted dermal wound repair in mouse models.</td><td>Thymosin beta 4 and a synthetic peptide containing its actin-binding domain promote dermal wound repair in db/db diabetic mice and in aged mice &mdash; Wound Repair Regen 2003</td></tr><tr><td><i class="status-dot dot-emerald"></i>verified</td><td><a href="https://pubmed.ncbi.nlm.nih.gov/14500546/"><code>14500546</code></a></td><td>The actin-binding site on thymosin beta-4 promotes angiogenesis in preclinical assays.</td><td>The actin binding site on thymosin beta4 promotes angiogenesis &mdash; FASEB J 2003</td></tr><tr><td><i class="status-dot dot-emerald"></i>verified</td><td><a href="https://pubmed.ncbi.nlm.nih.gov/10229638/"><code>10229638</code></a></td><td>Solid-state lyophilization significantly enhances chemical stability of peptides compared with aqueous storage.</td><td>Solid-state chemical stability of proteins and peptides &mdash; J Pharm Sci 1999</td></tr><tr><td><i class="status-dot dot-emerald"></i>verified</td><td><a href="https://pubmed.ncbi.nlm.nih.gov/18342612/"><code>18342612</code></a></td><td>Liquid chromatography paired with mass spectrometry verifies purity and impurity profiles of synthetic peptides.</td><td>Impurity profiling quality control testing of synthetic peptides using liquid chromatography-photodiode array-fluorescence and liquid chromatography-electrospray ionization-mass spectrometry: the obestatin case &mdash; Anal Biochem 2008</td></tr></tbody></table></div>
+    </section>
+  </div></section><section role="tabpanel" id="panel-publish" aria-labelledby="tab-publish" class="tab-panel" hidden><section class="agent-publish-header">
+  <div class="strategy-card-kicker">Publish with Your Agent</div>
+  <p>Target page: <code>https://nextgenpeps.com/shop/glow</code></p>
+  <p>Set the page title to <strong>GLOW Stack Peptide Blend: 70 mg &amp; 50 mg Vials with COA</strong> and the H1 to <strong>GLOW Peptide Blend (GHK-Cu, BPC-157, TB-500)</strong>, then replace the page body with the markdown from tab 2. Keep every heading level as written; the H2 order is the section order.</p>
+  <p>Publish as a draft first. Do not push live until Henry has reviewed it.</p>
+</section></section><script>
+(function(){
+  var tabBtns = Array.prototype.slice.call(document.querySelectorAll('[role="tab"]'));
+  var tabPanels = Array.prototype.slice.call(document.querySelectorAll('[role="tabpanel"]'));
+  function applyTab(id) {
+    tabBtns.forEach(function(btn) {
+      var active = btn.getAttribute('data-tab') === id;
+      btn.setAttribute('aria-selected', active ? 'true' : 'false');
+      if (active) btn.classList.add('active');
+      else btn.classList.remove('active');
+    });
+    tabPanels.forEach(function(panel) {
+      if (panel.id === 'panel-' + id) panel.removeAttribute('hidden');
+      else panel.setAttribute('hidden', '');
+    });
+  }
+  function activateTab(id) {
+    applyTab(id);
+  }
+  tabBtns.forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      var id = btn.getAttribute('data-tab');
+      if (id) activateTab(id);
+    });
+  });
+
+  // Copy buttons (Markdown, HTML, Agent Prompt)
+  var copyBtns = Array.prototype.slice.call(document.querySelectorAll('[data-copy-target]'));
+  copyBtns.forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      var targetId = btn.getAttribute('data-copy-target');
+      var defaultLabel = btn.getAttribute('data-copy-label') || 'Copy';
+      var el = targetId ? document.getElementById(targetId) : null;
+      if (!el) return;
+      var text = el.value !== undefined ? el.value : (el.textContent || '');
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function() {
+          btn.textContent = 'Copied ✓';
+          setTimeout(function() { btn.textContent = defaultLabel; }, 2000);
+        });
+      }
+    });
+  });
+
+  // Global report theme sync (Dark Studio <-> Daylight Light Mode)
+  var readerStage = document.getElementById('reader-stage');
+  var themeBtns = Array.prototype.slice.call(document.querySelectorAll('[data-reader-theme-set]'));
+  function applyReaderSurface(mode) {
+    if (readerStage) readerStage.setAttribute('data-reader-theme', mode);
+    themeBtns.forEach(function(b) {
+      if (b.getAttribute('data-reader-theme-set') === mode) b.classList.add('active');
+      else b.classList.remove('active');
+    });
+  }
+  function setGlobalTheme(t) {
+    if (t !== 'dark' && t !== 'light') return;
+    document.documentElement.setAttribute('data-theme', t);
+    document.documentElement.style.colorScheme = t;
+    var tb = document.getElementById('atlas-theme-btn');
+    if (tb) tb.textContent = t === 'dark' ? 'Light theme' : 'Dark theme';
+    try { localStorage.setItem('ia.panel.theme', t); } catch (e) {}
+    applyReaderSurface(t === 'light' ? 'daylight' : 'dark');
+  }
+  var initialGlobalTheme = document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+  setGlobalTheme(initialGlobalTheme);
+  var atlasThemeBtn = document.getElementById('atlas-theme-btn');
+  if (atlasThemeBtn) {
+    atlasThemeBtn.addEventListener('click', function() {
+      var cur = document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+      setGlobalTheme(cur === 'dark' ? 'light' : 'dark');
+    });
+  }
+  window.addEventListener('message', function(ev) {
+    if (ev && ev.data && ev.data.type === 'ia-theme') setGlobalTheme(ev.data.theme);
+  });
+
+  // 1-Click Reader Surface Toggle (Dark Studio vs. Daylight Reader)
+  themeBtns.forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      var mode = btn.getAttribute('data-reader-theme-set') || 'dark';
+      applyReaderSurface(mode);
+    });
+  });
+
+  // Interactive Competitor Workbench (Master-Detail + Filter Pills + Prev/Next)
+  var compItems = Array.prototype.slice.call(document.querySelectorAll('.comp-item[data-comp-idx], .comp-bar-row[data-comp-name]'));
+  var compTitle = document.getElementById('comp-inspector-title');
+  var compKicker = document.getElementById('comp-inspector-kicker');
+  var compMeta = document.getElementById('comp-inspector-meta');
+  var compCover = document.getElementById('comp-inspector-cover');
+  var compBody = document.getElementById('comp-inspector-body');
+  var compUrl = document.getElementById('comp-inspector-url');
+  var compUrlWrap = document.getElementById('comp-inspector-url-wrap');
+  var compCleanUrl = document.getElementById('comp-inspector-clean-url');
+  var compWordsVal = document.getElementById('comp-metric-words-val');
+  var compWordsSub = document.getElementById('comp-metric-words-sub');
+  var compWordsBar = document.getElementById('comp-metric-words-bar');
+  var compAuthVal = document.getElementById('comp-metric-auth-val');
+  var compAuthSub = document.getElementById('comp-metric-auth-sub');
+  var compLane = document.getElementById('comp-metric-lane');
+  var compLanePill = document.getElementById('comp-metric-lane-pill');
+  var compHeadLanePill = document.getElementById('comp-head-lane-pill');
+  var compLaneCard = document.getElementById('comp-lane-card');
+  var compPrev = document.getElementById('comp-prev-btn');
+  var compNext = document.getElementById('comp-next-btn');
+  var filterBtns = Array.prototype.slice.call(document.querySelectorAll('.comp-filter-btn[data-comp-filter]'));
+
+  function selectCompRow(row) {
+    if (!row) return;
+    compItems.forEach(function(r) {
+      r.classList.remove('is-active');
+      r.setAttribute('aria-selected', 'false');
+    });
+    row.classList.add('is-active');
+    row.setAttribute('aria-selected', 'true');
+    if (compTitle) compTitle.textContent = row.getAttribute('data-comp-domain') || row.getAttribute('data-comp-name') || '';
+    if (compKicker) compKicker.textContent = row.getAttribute('data-comp-kicker') || '';
+    if (compMeta) compMeta.textContent = row.getAttribute('data-comp-meta') || '';
+    if (compCover) compCover.textContent = row.getAttribute('data-comp-cover') || '';
+    if (compBody) compBody.textContent = row.getAttribute('data-comp-gap') || '';
+    if (compWordsVal) compWordsVal.textContent = row.getAttribute('data-comp-words-val') || '';
+    if (compWordsSub) compWordsSub.textContent = row.getAttribute('data-comp-words-sub') || '';
+    if (compWordsBar) compWordsBar.style.width = (row.getAttribute('data-comp-words-pct') || '0') + '%';
+    if (compAuthVal) compAuthVal.textContent = row.getAttribute('data-comp-auth-val') || '';
+    if (compAuthSub) compAuthSub.textContent = row.getAttribute('data-comp-auth-sub') || '';
+    if (compLane) compLane.textContent = row.getAttribute('data-comp-lane') || '';
+    var lk = row.getAttribute('data-comp-lane-kind') || 'educational';
+    if (compLanePill) {
+      compLanePill.className = 'comp-lane-tag ' + lk;
+      compLanePill.textContent = row.getAttribute('data-comp-lane-type') || row.getAttribute('data-comp-lane-tag') || '';
+    }
+    if (compHeadLanePill) {
+      compHeadLanePill.className = 'comp-lane-tag ' + lk;
+      compHeadLanePill.textContent = row.getAttribute('data-comp-lane-tag') || '';
+    }
+    if (compLaneCard) {
+      compLaneCard.className = 'comp-metric-card kind-' + lk;
+    }
+    if (compCleanUrl) compCleanUrl.textContent = row.getAttribute('data-comp-clean-url') || '';
+    var href = row.getAttribute('data-comp-url') || '';
+    if (compUrl) {
+      if (href) {
+        compUrl.setAttribute('href', href);
+        compUrl.removeAttribute('hidden');
+        if (compUrlWrap) compUrlWrap.removeAttribute('hidden');
+      } else {
+        compUrl.setAttribute('hidden', '');
+        if (compUrlWrap) compUrlWrap.setAttribute('hidden', '');
+      }
+    }
+  }
+
+  compItems.forEach(function(row) {
+    row.addEventListener('click', function() { selectCompRow(row); });
+  });
+
+  function visibleCompItems() {
+    return compItems.filter(function(r) { return !r.hasAttribute('hidden'); });
+  }
+
+  function stepComp(delta) {
+    var vis = visibleCompItems();
+    if (!vis.length) return;
+    var cur = vis.findIndex(function(r) { return r.classList.contains('is-active'); });
+    var next = cur === -1 ? 0 : (cur + delta + vis.length) % vis.length;
+    selectCompRow(vis[next]);
+    if (vis[next] && vis[next].scrollIntoView) {
+      vis[next].scrollIntoView({ block: 'nearest' });
+    }
+  }
+
+  if (compPrev) compPrev.addEventListener('click', function() { stepComp(-1); });
+  if (compNext) compNext.addEventListener('click', function() { stepComp(1); });
+
+  filterBtns.forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      var mode = btn.getAttribute('data-comp-filter') || 'all';
+      filterBtns.forEach(function(b) { b.classList.toggle('is-active', b === btn); });
+      compItems.forEach(function(row) {
+        var pg = row.getAttribute('data-comp-page') || '1';
+        if (mode === 'all' || pg === mode) row.removeAttribute('hidden');
+        else row.setAttribute('hidden', '');
+      });
+      var vis = visibleCompItems();
+      if (vis.length && !vis.some(function(r) { return r.classList.contains('is-active'); })) {
+        selectCompRow(vis[0]);
+      }
+    });
+  });
+
+  // Cursor-tracked specular spotlight on .glass-surface
+  if (window.matchMedia && window.matchMedia('(pointer: fine)').matches) {
+    document.addEventListener('pointermove', function(e) {
+      var cards = document.querySelectorAll('.glass-surface');
+      for (var i = 0; i < cards.length; i++) {
+        var r = cards[i].getBoundingClientRect();
+        if (e.clientY >= r.top - 120 && e.clientY <= r.bottom + 120) {
+          cards[i].style.setProperty('--mx', (e.clientX - r.left) + 'px');
+          cards[i].style.setProperty('--my', (e.clientY - r.top) + 'px');
+        }
+      }
+    }, { passive: true });
+  }
+
+  // Higgsfield Video Loop Loader (only when loop file is ready and reduced-motion is off)
+  var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!reduceMotion && location.protocol !== 'file:') {
+    var vids = document.querySelectorAll('.higgy-stage-video[data-loop-ready="true"]');
+    var isMob = window.innerWidth <= 768;
+    for (var j = 0; j < vids.length; j++) {
+      (function(v) {
+        var src = isMob ? (v.getAttribute('data-src-mobile') || v.getAttribute('data-src')) : v.getAttribute('data-src');
+        if (!src) return;
+        v.src = src;
+        v.addEventListener('canplaythrough', function() {
+          v.classList.add('is-playing');
+          v.play().catch(function(){});
+        }, { once: true });
+        v.load();
+      })(vids[j]);
+    }
+  }
+})();
+</script>
+</body></html>
