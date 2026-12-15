@@ -1,0 +1,3025 @@
+<!doctype html>
+<html lang="en" data-ia-theme-v2="1"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>CJC 1295 No DAC · Intent Atlas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<script>(function(){try{var r=document.documentElement;if(window.self!==window.top)r.setAttribute('data-embedded','1');var p=r.getAttribute('data-theme');var q=new URLSearchParams(window.location.search).get('theme');var s=localStorage.getItem('ia.panel.theme');var t=(p==='light'||p==='dark')?p:(q==='light'||q==='dark')?q:(s==='light'||s==='dark')?s:'dark';r.setAttribute('data-theme',t);r.style.colorScheme=t;}catch(e){}})();</script>
+<style>
+
+.coa-shell {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+.coa-shell p {
+  max-width: none;
+}
+.coa-banner {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-strong);
+  border-radius: 16px;
+  padding: 22px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.coa-banner-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 14px;
+}
+.coa-eyebrow {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--emerald);
+  margin: 0 0 6px;
+}
+.coa-title {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--ink-primary);
+  margin: 0 0 4px;
+  letter-spacing: -0.02em;
+}
+.coa-banner-top > div:first-child {
+  flex: 1 1 420px;
+  min-width: 0;
+}
+.coa-sub {
+  font-size: 14px;
+  color: var(--ink-muted);
+  margin: 0;
+  max-width: 64ch;
+}
+.coa-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.coa-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+@media (max-width: 780px) {
+  .coa-kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.coa-kpi {
+  background: var(--bg-overlay);
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  padding: 13px 15px;
+}
+.coa-kpi-label {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--ink-muted);
+  margin: 0 0 6px;
+}
+.coa-kpi-value {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--ink-primary);
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+.coa-kpi-value.ok { color: var(--emerald); }
+.coa-kpi-value.warn { color: var(--amber); }
+.coa-kpi-value.err { color: var(--coral); }
+.coa-kpi-note {
+  font-size: 12px;
+  color: var(--ink-muted);
+  margin: 4px 0 0;
+}
+.coa-section {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  border-radius: 16px;
+  padding: 22px 24px;
+}
+.coa-section h2 {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--ink-primary);
+  margin: 0 0 6px;
+}
+.coa-section-lead {
+  font-size: 13.5px;
+  color: var(--ink-muted);
+  margin: 0 0 18px;
+}
+.coa-claim-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.coa-claim-card {
+  background: var(--bg-overlay);
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  padding: 15px 17px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.coa-claim-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.coa-claim-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--ink-muted);
+}
+.coa-claim-id {
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--ink-secondary);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  padding: 2px 7px;
+  border-radius: 6px;
+}
+.coa-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+.coa-badge.verified {
+  background: rgba(52, 211, 153, 0.14);
+  color: var(--emerald);
+  border: 1px solid rgba(52, 211, 153, 0.3);
+}
+.coa-badge.corrected {
+  background: rgba(96, 165, 250, 0.15);
+  color: var(--cyan);
+  border: 1px solid rgba(96, 165, 250, 0.32);
+}
+.coa-badge.unverified, .coa-badge.client-check {
+  background: rgba(251, 191, 36, 0.14);
+  color: var(--amber);
+  border: 1px solid rgba(251, 191, 36, 0.32);
+}
+.coa-badge.inaccurate, .coa-badge.error {
+  background: rgba(248, 113, 113, 0.14);
+  color: var(--coral);
+  border: 1px solid rgba(248, 113, 113, 0.32);
+}
+.coa-claim-text {
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--ink-primary);
+  margin: 0;
+  line-height: 1.48;
+}
+.coa-quote {
+  font-size: 13px;
+  color: var(--ink-muted);
+  border-left: 2px solid var(--border-strong);
+  padding-left: 10px;
+  margin: 0;
+}
+.coa-explanation {
+  font-size: 13.5px;
+  color: var(--ink-secondary);
+  margin: 0;
+  line-height: 1.5;
+}
+.coa-sources {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 4px;
+}
+.coa-source-row {
+  font-size: 12.5px;
+  color: var(--ink-secondary);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  padding: 8px 11px;
+  line-height: 1.45;
+}
+.coa-source-row a {
+  color: var(--link-color);
+  font-weight: 600;
+  text-decoration: none;
+}
+.coa-source-row a:hover { text-decoration: underline; }
+.coa-source-domain {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--ink-muted);
+  margin-left: 6px;
+}
+.coa-source-quote {
+  display: block;
+  margin-top: 4px;
+  color: var(--ink-muted);
+  font-style: italic;
+}
+.coa-table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+}
+.coa-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+}
+.coa-table th {
+  text-align: left;
+  padding: 10px 13px;
+  font-size: 11.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--ink-muted);
+  background: var(--bg-overlay);
+  border-bottom: 1px solid var(--border-strong);
+}
+.coa-table td {
+  padding: 11px 13px;
+  border-bottom: 1px solid var(--border-subtle);
+  color: var(--ink-secondary);
+  vertical-align: top;
+}
+.coa-table tr:last-child td { border-bottom: 0; }
+
+
+/* Search Lanes & Ranking Page Types Section */
+.lanes-stage {
+  padding: 24px 24px 22px;
+  margin-bottom: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.lanes-stage p {
+  max-width: none;
+}
+.lanes-head {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.lanes-head h2 {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-size: 24px;
+  line-height: 1.22;
+}
+.lanes-overview {
+  margin: 0;
+  max-width: none;
+  font-size: 13.5px;
+  line-height: 1.62;
+  color: var(--ink-secondary);
+}
+.lanes-family-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+  margin-top: 2px;
+}
+.lanes-family-label {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink-muted);
+  margin-right: 4px;
+}
+.lanes-split-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.lanes-split-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.lanes-split-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  background: var(--code-bg);
+  border: 1px solid var(--border-subtle);
+  color: var(--ink-primary);
+  font-variant-numeric: tabular-nums;
+}
+.lanes-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  display: inline-block;
+  flex-shrink: 0;
+}
+.lanes-stacked-bar {
+  display: flex;
+  width: 100%;
+  height: 30px;
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--code-bg);
+  border: 1px solid var(--border-strong);
+  gap: 2px;
+  padding: 2px;
+}
+.lanes-stacked-seg {
+  height: 100%;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 700;
+  color: #071018;
+  overflow: hidden;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  transition: opacity 150ms ease;
+}
+.lanes-stacked-seg:hover {
+  opacity: 0.9;
+}
+.lanes-bars-list {
+  display: grid;
+  gap: 10px;
+}
+.lane-bar-card {
+  background: var(--code-bg);
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.lane-bar-card.is-ours {
+  background: rgba(16, 185, 129, 0.08);
+  border-color: rgba(52, 211, 153, 0.42);
+}
+.lane-bar-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.lane-bar-title-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.lane-bar-name {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--ink-primary);
+}
+.lane-bar-stats {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  color: var(--ink-secondary);
+  font-variant-numeric: tabular-nums;
+}
+.lane-bar-stats strong {
+  color: var(--ink-primary);
+}
+.lane-track {
+  height: 8px;
+  border-radius: 999px;
+  background: var(--bg-elevated, rgba(148, 163, 184, 0.14));
+  overflow: hidden;
+}
+.lane-fill {
+  height: 100%;
+  border-radius: 999px;
+}
+.lane-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.lane-pill.provider {
+  background: rgba(16, 185, 129, 0.15);
+  color: var(--emerald, #34d399);
+  border: 1px solid rgba(52, 211, 153, 0.35);
+}
+.lane-pill.educational {
+  background: rgba(56, 189, 248, 0.15);
+  color: #38bdf8;
+  border: 1px solid rgba(56, 189, 248, 0.35);
+}
+[data-theme="light"] .lane-pill.educational {
+  background: #e0f2fe;
+  color: #0369a1;
+  border-color: #7dd3fc;
+}
+.lane-pill.other {
+  background: rgba(167, 139, 250, 0.16);
+  color: #c4b5fd;
+  border: 1px solid rgba(167, 139, 250, 0.36);
+}
+[data-theme="light"] .lane-pill.other {
+  background: #f3e8ff;
+  color: #6d28d9;
+  border-color: #d8b4fe;
+}
+.lane-pill.ours {
+  background: #10b981;
+  color: #04130d;
+  border: 1px solid #10b981;
+}
+.lane-pill.edge {
+  background: rgba(167, 139, 250, 0.16);
+  color: #c4b5fd;
+  border: 1px solid rgba(167, 139, 250, 0.36);
+}
+[data-theme="light"] .lane-pill.edge {
+  background: #f3e8ff;
+  color: #6d28d9;
+  border-color: #d8b4fe;
+}
+.lanes-explain-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+@media (max-width: 780px) {
+  .lanes-explain-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.lanes-explain-card {
+  background: var(--code-bg);
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  padding: 15px 17px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.lanes-explain-card.is-ours {
+  border-left: 3px solid #10b981;
+  background: rgba(16, 185, 129, 0.06);
+}
+.lanes-explain-kicker {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink-muted);
+}
+.lanes-explain-card.is-ours .lanes-explain-kicker {
+  color: var(--emerald, #34d399);
+}
+.lanes-explain-title {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--ink-primary);
+}
+.lanes-explain-body {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.58;
+  color: var(--ink-secondary);
+}
+.lanes-table-wrap tr.is-our-lane td {
+  background: rgba(16, 185, 129, 0.07);
+}
+.lanes-table-wrap tr.is-our-lane td:first-child {
+  box-shadow: inset 3px 0 0 #10b981;
+}
+
+
+/* Executive Summary & Baseline Head-Family Rankings */
+.exec-summary-card {
+  padding: 22px 24px;
+  margin-bottom: 20px;
+}
+.exec-summary-body {
+  display: grid;
+  gap: 11px;
+  margin-top: 6px;
+}
+.exec-summary-body p {
+  margin: 0;
+  max-width: none;
+  font-size: 14.5px;
+  line-height: 1.66;
+  color: var(--ink-secondary);
+}
+
+.ranks-card {
+  padding: 20px 24px;
+  margin-bottom: 24px;
+}
+.ranks-card-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.ranks-card-head h2 {
+  margin: 0 0 4px;
+  padding: 0;
+  border: 0;
+  font-size: 20px;
+  letter-spacing: -0.015em;
+  line-height: 1.24;
+}
+.ranks-card-sub {
+  margin: 0;
+  font-size: 13.5px;
+  color: var(--ink-secondary);
+}
+.ranks-checked-meta {
+  font: 500 11.5px/1 var(--mono);
+  color: var(--ink-muted);
+  white-space: nowrap;
+}
+.rank-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font: 700 12px/1 var(--mono);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.rank-badge.top10 {
+  background: rgba(16, 185, 129, 0.16);
+  color: var(--emerald);
+  border: 1px solid rgba(52, 211, 153, 0.38);
+}
+.rank-badge.top30 {
+  background: rgba(56, 189, 248, 0.15);
+  color: #38bdf8;
+  border: 1px solid rgba(56, 189, 248, 0.35);
+}
+[data-theme="light"] .rank-badge.top30 {
+  background: #e0f2fe;
+  color: #0369a1;
+  border-color: #7dd3fc;
+}
+.rank-badge.top100 {
+  background: rgba(245, 158, 11, 0.15);
+  color: var(--amber);
+  border: 1px solid rgba(245, 158, 11, 0.35);
+}
+.rank-badge.unranked {
+  background: rgba(148, 163, 184, 0.12);
+  color: var(--ink-muted);
+  border: 1px solid var(--border-subtle);
+}
+.rank-primary-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  background: rgba(16, 185, 129, 0.14);
+  color: var(--emerald);
+  border: 1px solid rgba(52, 211, 153, 0.32);
+  margin-left: 7px;
+}
+.rank-url-mismatch {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 7px;
+  border-radius: 6px;
+  font-size: 10.5px;
+  font-weight: 600;
+  background: rgba(245, 158, 11, 0.14);
+  color: var(--amber);
+  border: 1px solid rgba(245, 158, 11, 0.32);
+  margin-left: 6px;
+}
+
+/* Master-Detail Competitor Workbench (Fixed Semantic Lane Colors) */
+.comp-workbench {
+  padding: 24px;
+  margin-bottom: 26px;
+}
+.comp-wb-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 16px;
+}
+.comp-wb-heading-group {
+  min-width: 0;
+  flex: 1 1 420px;
+}
+.comp-wb-heading-group h2 {
+  margin: 0 0 6px;
+  padding: 0;
+  border: 0;
+  font-size: 24px;
+  letter-spacing: -0.02em;
+  line-height: 1.22;
+}
+.comp-wb-intro {
+  margin: 0;
+  max-width: 72ch;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--ink-secondary);
+}
+.comp-filter-bar {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 10px;
+  background: var(--code-bg);
+  border: 1px solid var(--border-subtle);
+  flex-shrink: 0;
+}
+.comp-filter-btn {
+  appearance: none;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--ink-secondary);
+  font: 600 12px/1 var(--sans);
+  padding: 7px 12px;
+  border-radius: 7px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.comp-filter-btn:hover {
+  color: var(--ink-primary);
+  background: var(--btn-secondary-hover);
+}
+.comp-filter-btn.is-active {
+  background: var(--btn-primary-bg);
+  color: var(--btn-primary-fg);
+}
+
+.comp-ours-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 13px 16px;
+  margin-bottom: 14px;
+  border-radius: 10px;
+  background: rgba(16, 185, 129, 0.08);
+  border: 1px solid rgba(52, 211, 153, 0.34);
+}
+[data-theme="light"] .comp-ours-banner {
+  background: #ecfdf5;
+  border-color: #a7f3d0;
+}
+.comp-ours-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+.comp-ours-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: #10b981;
+  color: #04130d;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.comp-ours-domain {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink-primary);
+}
+.comp-ours-stats {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.comp-stat-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 7px;
+  background: var(--ink-1);
+  border: 1px solid var(--border-subtle);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-primary);
+  font-variant-numeric: tabular-nums;
+}
+.comp-stat-chip span {
+  color: var(--ink-muted);
+  font-weight: 500;
+}
+
+.comp-legend-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 12px;
+  font-size: 12px;
+  color: var(--ink-secondary);
+}
+.comp-legend-label {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--ink-muted);
+}
+.comp-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+}
+.comp-legend-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 999px;
+  display: inline-block;
+}
+.comp-legend-dot.provider { background: #10b981; }
+.comp-legend-dot.educational { background: #38bdf8; }
+.comp-legend-dot.edge { background: #a78bfa; }
+
+.comp-split {
+  display: grid;
+  grid-template-columns: minmax(0, 390px) minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+@media (max-width: 900px) {
+  .comp-split {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.comp-rail {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 492px;
+  overflow-y: auto;
+  padding: 8px;
+  border-radius: 12px;
+  background: var(--code-bg);
+  border: 1px solid var(--border-subtle);
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-strong) transparent;
+}
+.comp-item {
+  appearance: none;
+  width: 100%;
+  text-align: left;
+  display: grid;
+  grid-template-columns: 38px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 9px;
+  background: var(--ink-1);
+  border: 1px solid var(--border-subtle);
+  border-left: 3px solid transparent;
+  color: var(--ink-primary);
+  font-family: var(--sans);
+  cursor: pointer;
+}
+.comp-item.kind-provider { border-left-color: rgba(16, 185, 129, 0.55); }
+.comp-item.kind-educational { border-left-color: rgba(56, 189, 248, 0.55); }
+.comp-item.kind-edge { border-left-color: rgba(167, 139, 250, 0.55); }
+.comp-item:hover {
+  background: var(--ink-2);
+  border-color: var(--border-strong);
+}
+.comp-item.kind-provider:hover { border-left-color: #10b981; }
+.comp-item.kind-educational:hover { border-left-color: #38bdf8; }
+.comp-item.kind-edge:hover { border-left-color: #a78bfa; }
+.comp-item:focus { outline: none; }
+.comp-item:focus-visible { box-shadow: 0 0 0 2px var(--accent-primary); }
+.comp-item.is-active {
+  background: var(--ink-2);
+}
+.comp-item.kind-provider.is-active {
+  border-color: rgba(16, 185, 129, 0.55);
+  border-left-color: #10b981;
+  background: rgba(16, 185, 129, 0.09);
+}
+.comp-item.kind-educational.is-active {
+  border-color: rgba(56, 189, 248, 0.55);
+  border-left-color: #38bdf8;
+  background: rgba(56, 189, 248, 0.09);
+}
+.comp-item.kind-edge.is-active {
+  border-color: rgba(167, 139, 250, 0.55);
+  border-left-color: #a78bfa;
+  background: rgba(167, 139, 250, 0.09);
+}
+[data-theme="light"] .comp-item {
+  background: #ffffff;
+  border-color: #e2e8f0;
+}
+[data-theme="light"] .comp-item.kind-provider { border-left-color: #10b981; }
+[data-theme="light"] .comp-item.kind-educational { border-left-color: #0284c7; }
+[data-theme="light"] .comp-item.kind-edge { border-left-color: #7c3aed; }
+[data-theme="light"] .comp-item:hover { background: #f8fafc; }
+[data-theme="light"] .comp-item.kind-provider.is-active { background: #ecfdf5; border-color: #6ee7b7; border-left-color: #059669; }
+[data-theme="light"] .comp-item.kind-educational.is-active { background: #f0f9ff; border-color: #7dd3fc; border-left-color: #0284c7; }
+[data-theme="light"] .comp-item.kind-edge.is-active { background: #f5f3ff; border-color: #c4b5fd; border-left-color: #7c3aed; }
+.comp-item[hidden] { display: none !important; }
+
+.comp-rank-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 28px;
+  width: 38px;
+  border-radius: 7px;
+  font: 700 12px/1 var(--mono);
+  font-variant-numeric: tabular-nums;
+}
+.comp-rank-pill.provider {
+  background: rgba(16, 185, 129, 0.16);
+  color: #34d399;
+  border: 1px solid rgba(52, 211, 153, 0.35);
+}
+.comp-rank-pill.educational {
+  background: rgba(56, 189, 248, 0.16);
+  color: #38bdf8;
+  border: 1px solid rgba(56, 189, 248, 0.35);
+}
+.comp-rank-pill.edge {
+  background: rgba(167, 139, 250, 0.16);
+  color: #c4b5fd;
+  border: 1px solid rgba(167, 139, 250, 0.38);
+}
+[data-theme="light"] .comp-rank-pill.provider { background: #d1fae5; color: #047857; border-color: #6ee7b7; }
+[data-theme="light"] .comp-rank-pill.educational { background: #e0f2fe; color: #0369a1; border-color: #7dd3fc; }
+[data-theme="light"] .comp-rank-pill.edge { background: #ede9fe; color: #6d28d9; border-color: #c4b5fd; }
+
+.comp-item-main {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.comp-item-domain {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--ink-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.comp-item-subrow {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+.comp-lane-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 6px;
+  border-radius: 4px;
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  flex-shrink: 0;
+}
+.comp-lane-tag.provider {
+  background: rgba(16, 185, 129, 0.16);
+  color: #34d399;
+}
+.comp-lane-tag.educational {
+  background: rgba(56, 189, 248, 0.16);
+  color: #38bdf8;
+}
+.comp-lane-tag.edge {
+  background: rgba(167, 139, 250, 0.16);
+  color: #c4b5fd;
+}
+[data-theme="light"] .comp-lane-tag.provider { background: #d1fae5; color: #047857; }
+[data-theme="light"] .comp-lane-tag.educational { background: #e0f2fe; color: #0369a1; }
+[data-theme="light"] .comp-lane-tag.edge { background: #ede9fe; color: #6d28d9; }
+
+.comp-item-lane {
+  font-size: 11.5px;
+  color: var(--ink-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.comp-item-metrics {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.comp-item-words {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-primary);
+}
+.comp-item-da {
+  font-size: 11px;
+  color: var(--ink-muted);
+}
+
+.comp-detail {
+  background: var(--code-bg);
+  border: 1px solid var(--border-strong);
+  border-radius: 12px;
+  padding: 20px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-height: 416px;
+}
+.comp-detail-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+.comp-detail-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--ink-muted);
+  margin-bottom: 4px;
+}
+.comp-detail-domain {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: var(--ink-primary);
+  line-height: 1.2;
+}
+.comp-visit-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px;
+  border-radius: 8px;
+  background: var(--ink-1);
+  border: 1px solid var(--border-strong);
+  color: var(--ink-primary);
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.comp-visit-btn:hover {
+  background: var(--ink-2);
+  opacity: 1;
+}
+
+.comp-metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+@media (max-width: 640px) {
+  .comp-metrics-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.comp-metric-card {
+  background: var(--ink-1);
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  padding: 11px 13px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.comp-metric-card.kind-provider { border-left: 3px solid #10b981; }
+.comp-metric-card.kind-educational { border-left: 3px solid #38bdf8; }
+.comp-metric-card.kind-edge { border-left: 3px solid #a78bfa; }
+[data-theme="light"] .comp-metric-card.kind-provider { border-left-color: #059669; }
+[data-theme="light"] .comp-metric-card.kind-educational { border-left-color: #0284c7; }
+[data-theme="light"] .comp-metric-card.kind-edge { border-left-color: #7c3aed; }
+.comp-metric-label {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--ink-muted);
+}
+.comp-metric-val {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--ink-primary);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.3;
+}
+.comp-metric-sub {
+  font-size: 11.5px;
+  color: var(--ink-secondary);
+  line-height: 1.35;
+}
+.comp-word-track {
+  height: 5px;
+  border-radius: 999px;
+  background: var(--ink-3);
+  overflow: hidden;
+  margin-top: 4px;
+}
+.comp-word-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--accent-primary);
+}
+
+.comp-insights {
+  display: grid;
+  gap: 12px;
+  flex: 1;
+}
+.comp-insight-box {
+  background: var(--ink-1);
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  padding: 14px 16px;
+}
+.comp-insight-box.is-gap {
+  background: rgba(16, 185, 129, 0.07);
+  border-color: rgba(52, 211, 153, 0.32);
+  border-left: 3px solid var(--emerald);
+}
+[data-theme="light"] .comp-insight-box.is-gap {
+  background: #ecfdf5;
+  border-color: #a7f3d0;
+  border-left-color: #047857;
+}
+.comp-insight-label {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink-muted);
+  margin-bottom: 6px;
+}
+.comp-insight-box.is-gap .comp-insight-label {
+  color: var(--emerald);
+}
+.comp-insight-text {
+  margin: 0;
+  max-width: none;
+  font-size: 14px;
+  line-height: 1.62;
+  color: var(--ink-primary);
+}
+
+.comp-detail-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border-subtle);
+}
+.comp-clean-url {
+  font: 500 12px/1.3 var(--mono);
+  color: var(--ink-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 420px;
+}
+.comp-nav-btns {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.comp-nav-btn {
+  appearance: none;
+  background: var(--ink-1);
+  border: 1px solid var(--border-strong);
+  color: var(--ink-primary);
+  font: 600 12px/1 var(--sans);
+  padding: 7px 11px;
+  border-radius: 7px;
+  cursor: pointer;
+}
+.comp-nav-btn:hover {
+  background: var(--ink-2);
+}
+
+:root,
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg-void: #090b10;
+  --ink-0: #090b10;
+  --ink-1: #11151f;
+  --ink-2: #161b27;
+  --ink-3: #1b2232;
+  --ink-4: #242d40;
+  --bone: #f5f7fb;
+  --ink-primary: #f5f7fb;
+  --fog: #dce3ed;
+  --ink-secondary: #dce3ed;
+  --ash: #98a4b8;
+  --dim: #738096;
+  --ink-muted: #98a4b8;
+  --emerald: #34d399;
+  --amber: #fbbf24;
+  --coral: #f87171;
+  --cyan: #60a5fa;
+  --bg-canvas: var(--bg-void);
+  --bg-elevated: var(--ink-1);
+  --bg-overlay: var(--ink-2);
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.15);
+  --border-focus: rgba(255, 255, 255, 0.28);
+  --accent-primary: #3b82f6;
+  --accent-subtle: rgba(59, 130, 246, 0.14);
+  --link-color: #60a5fa;
+  --code-fg: #cbd5e1;
+  --code-bg: #080a0f;
+  --btn-primary-bg: #f3f5f8;
+  --btn-primary-fg: #090b10;
+  --btn-primary-hover: #ffffff;
+  --btn-secondary-bg: rgba(255, 255, 255, 0.04);
+  --btn-secondary-hover: rgba(255, 255, 255, 0.08);
+  --card-shadow: 0 1px 2px rgba(0, 0, 0, 0.28);
+  --line: var(--border-subtle);
+  --line2: var(--border-strong);
+  --bg: var(--bg-canvas);
+  --panel: var(--bg-elevated);
+  --panel2: var(--bg-overlay);
+  --panel3: var(--ink-3);
+  --text: var(--ink-primary);
+  --muted: var(--ink-secondary);
+  --subtle: var(--ink-muted);
+  --accent: var(--accent-primary);
+  --serif: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+[data-theme="light"] {
+  color-scheme: light;
+  --bg-void: #f6f8fa;
+  --ink-0: #f6f8fa;
+  --ink-1: #ffffff;
+  --ink-2: #f1f4f8;
+  --ink-3: #e5e9f0;
+  --ink-4: #d5dde8;
+  --bone: #0f172a;
+  --ink-primary: #0f172a;
+  --fog: #334155;
+  --ink-secondary: #334155;
+  --ash: #475569;
+  --dim: #64748b;
+  --ink-muted: #64748b;
+  --emerald: #047857;
+  --amber: #b45309;
+  --coral: #b91c1c;
+  --cyan: #2563eb;
+  --bg-canvas: #f6f8fa;
+  --bg-elevated: #ffffff;
+  --bg-overlay: #f1f4f8;
+  --border-subtle: #e5e9f0;
+  --border-strong: #d5dde8;
+  --border-focus: #94a3b8;
+  --accent-primary: #2563eb;
+  --accent-subtle: #eff6ff;
+  --link-color: #1d4ed8;
+  --code-fg: #0f172a;
+  --code-bg: #f1f4f8;
+  --btn-primary-bg: #0f172a;
+  --btn-primary-fg: #ffffff;
+  --btn-primary-hover: #1e293b;
+  --btn-secondary-bg: #f1f4f8;
+  --btn-secondary-hover: #e5e9f0;
+  --card-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+*, *::before, *::after { box-sizing: border-box; }
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-padding-top: 84px;
+  max-width: 100vw;
+  overflow-x: hidden;
+}
+html[data-embedded="1"] .topbar { display: none !important; }
+html[data-embedded="1"] .canvas { padding-top: 22px; }
+body {
+  margin: 0;
+  background: var(--bg-void);
+  color: var(--ink-primary);
+  font: 14.5px/1.62 var(--sans);
+  -webkit-font-smoothing: antialiased;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  font-variant-numeric: tabular-nums;
+  max-width: 100vw;
+  overflow-x: hidden;
+}
+a { color: var(--link-color); text-decoration: none; transition: all 160ms ease; }
+a:hover { opacity: 0.85; }
+
+/* Enterprise Surface Cards */
+.glass-surface {
+  background: var(--ink-1);
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  box-shadow: var(--card-shadow);
+}
+
+/* Status Dots */
+.status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  display: inline-block;
+  margin-right: 7px;
+  flex-shrink: 0;
+  vertical-align: middle;
+}
+.dot-emerald { background: var(--emerald); }
+.dot-amber { background: var(--amber); }
+.dot-coral { background: var(--coral); }
+.dot-cyan { background: var(--cyan); }
+.dot-slate { background: var(--ash); }
+
+/* Sticky Top Header Bar (standalone view only; hidden inside panel drawer) */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: var(--ink-0);
+  border-bottom: 1px solid var(--border-subtle);
+}
+.topbar-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 10px 28px;
+  min-height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+.topbar-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 6px 12px;
+  border-radius: 8px;
+  background: var(--btn-secondary-bg);
+  border: 1px solid var(--border-strong);
+  color: var(--ink-primary);
+  font-size: 12.5px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.back-link:hover {
+  background: var(--btn-secondary-hover);
+  color: var(--ink-primary);
+}
+.topbar-sep {
+  width: 1px;
+  height: 16px;
+  background: var(--border-strong);
+  flex-shrink: 0;
+}
+.brand-mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--ink-primary);
+  font-weight: 600;
+  font-size: 13px;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+.brand-mark i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent-primary);
+  display: inline-block;
+}
+.topbar-center {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+.domain-label {
+  font-family: var(--mono);
+  font-size: 12.5px;
+  color: var(--ink-primary);
+  font-weight: 500;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.mode-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0;
+  border: none;
+  font-family: var(--sans);
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--ink-secondary);
+  background: transparent;
+  white-space: nowrap;
+}
+.topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+.agent-pill,
+.btn-copy,
+.btn-order {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 36px;
+  padding: 7px 14px;
+  border-radius: 8px;
+  font-family: var(--sans);
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--btn-primary-fg);
+  background: var(--btn-primary-bg);
+  border: 1px solid var(--btn-primary-bg);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: all 160ms ease;
+}
+.agent-pill:hover,
+.btn-copy:hover,
+.btn-order:hover {
+  background: var(--btn-primary-hover);
+  color: var(--btn-primary-fg);
+}
+.btn-secondary,
+.surface-toggle-btn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-family: var(--sans);
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--ink-secondary);
+  background: var(--btn-secondary-bg);
+  border: 1px solid var(--border-strong);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 160ms ease;
+}
+.btn-secondary:hover,
+.surface-toggle-btn:hover {
+  color: var(--ink-primary);
+  background: var(--btn-secondary-hover);
+}
+.surface-toggle-btn.active {
+  color: var(--btn-primary-fg);
+  background: var(--btn-primary-bg);
+  border-color: var(--btn-primary-bg);
+  font-weight: 600;
+}
+
+/* Open Centered Canvas */
+.canvas {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 32px 24px 96px;
+  min-width: 0;
+  width: 100%;
+}
+.hero {
+  position: relative;
+  padding: 8px 0 24px;
+  border-bottom: 1px solid var(--border-subtle);
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(260px, 0.85fr);
+  align-items: center;
+  gap: 24px;
+  min-width: 0;
+}
+.hero-copy {
+  position: relative;
+  z-index: 2;
+  min-width: 0;
+}
+.hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  margin: 0 0 8px;
+}
+.hero h1 {
+  font-family: var(--sans);
+  font-weight: 600;
+  font-size: clamp(24px, 3vw, 34px);
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  color: var(--ink-primary);
+  margin: 0 0 10px;
+  overflow-wrap: anywhere;
+}
+.hero .lede {
+  font-size: 14.5px;
+  line-height: 1.58;
+  color: var(--ink-secondary);
+  max-width: 64ch;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.higgy-stage {
+  position: relative;
+  width: 100%;
+  max-width: 400px;
+  aspect-ratio: 16 / 10;
+  margin-left: auto;
+  pointer-events: none;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+[data-theme="light"] .higgy-stage { display: none; }
+.higgy-stage-picture,
+.higgy-stage-img,
+.higgy-stage-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.higgy-stage-media {
+  mask-image: radial-gradient(ellipse 80% 75% at 50% 48%, #000 45%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 80% 75% at 50% 48%, #000 45%, transparent 100%);
+  mix-blend-mode: lighten;
+}
+.higgy-stage-video {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 600ms ease;
+}
+.higgy-stage-video.is-playing {
+  opacity: 1;
+}
+
+/* Horizontal Tab Bar */
+.tabbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 16px 0 14px;
+  border-bottom: 1px solid var(--border-subtle);
+  margin-bottom: 24px;
+}
+.tab-btn {
+  appearance: none;
+  background: var(--btn-secondary-bg);
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  color: var(--ink-secondary);
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 500;
+  padding: 8px 14px;
+  min-height: 36px;
+  cursor: pointer;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  transition: all 160ms ease;
+}
+.tab-btn:hover {
+  color: var(--ink-primary);
+  background: var(--btn-secondary-hover);
+  border-color: var(--border-strong);
+}
+.tab-btn.active,
+.tab-btn[aria-selected="true"] {
+  color: var(--btn-primary-fg);
+  background: var(--btn-primary-bg);
+  border-color: var(--btn-primary-bg);
+  font-weight: 600;
+}
+.tab-panel[hidden] {
+  display: none !important;
+}
+
+/* Tab 1: Strategy Cards & Competitor Coverage */
+.strategy-stage-grid {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+.strategy-card {
+  padding: 20px 22px;
+}
+.strategy-card-kicker {
+  display: inline-flex;
+  align-items: center;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 10px;
+}
+.seo-meta-pair {
+  display: grid;
+  gap: 12px;
+  margin-top: 6px;
+}
+.seo-meta-item {
+  background: var(--code-bg);
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  padding: 11px 14px;
+}
+.seo-meta-label {
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--ink-muted);
+  margin-bottom: 3px;
+}
+.seo-meta-val {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink-primary);
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+.charter-kv-list {
+  display: grid;
+  gap: 10px;
+  margin-top: 6px;
+}
+.charter-kv-row {
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+.charter-kv-row:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+.charter-kv-key {
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--ink-muted);
+  margin-bottom: 2px;
+}
+.charter-kv-val {
+  font-size: 13px;
+  color: var(--ink-primary);
+  line-height: 1.48;
+}
+
+/* Interactive Page-1 Competitor Coverage Visual Bar */
+.comp-stage {
+  padding: 22px;
+  margin-bottom: 24px;
+}
+.comp-bar-list {
+  display: grid;
+  gap: 8px;
+  margin: 14px 0;
+}
+.comp-bar-row {
+  appearance: none;
+  width: 100%;
+  text-align: left;
+  background: var(--ink-2);
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  padding: 11px 14px;
+  color: var(--ink-primary);
+  font-family: var(--sans);
+  cursor: pointer;
+  transition: all 150ms ease;
+}
+.comp-bar-row:hover,
+.comp-bar-row.is-active {
+  background: var(--ink-3);
+  border-color: var(--accent-primary);
+}
+.comp-bar-row.is-ours {
+  background: rgba(16, 185, 129, 0.08);
+  border-color: rgba(16, 185, 129, 0.35);
+  cursor: default;
+}
+.comp-bar-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+.comp-bar-name {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--ink-primary);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.comp-bar-meta {
+  font-size: 12px;
+  color: var(--ink-secondary);
+}
+.comp-track {
+  height: 7px;
+  border-radius: 6px;
+  background: var(--ink-3);
+  overflow: hidden;
+}
+.comp-fill {
+  height: 100%;
+  border-radius: 6px;
+  transition: width 300ms ease;
+}
+.comp-inspector {
+  background: var(--code-bg);
+  border: 1px solid var(--border-strong);
+  border-radius: 10px;
+  padding: 13px 15px;
+  margin-top: 10px;
+}
+.comp-inspector-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-primary);
+  margin-bottom: 4px;
+}
+.comp-inspector-body {
+  font-size: 13px;
+  color: var(--ink-secondary);
+  line-height: 1.52;
+  margin: 0;
+}
+
+/* Buyer Situations 2-Column Grid */
+.situations-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin: 14px 0 28px;
+}
+.situation-card {
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.situation-title {
+  font-family: var(--sans);
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--ink-primary);
+  margin: 0;
+}
+.situation-block-label {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--ink-muted);
+  margin-bottom: 2px;
+}
+.situation-block-text {
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--ink-secondary);
+  margin: 0;
+}
+
+/* Interactive Section-by-Section Visual Blueprint Flow */
+.blueprint-flow {
+  display: grid;
+  gap: 12px;
+  margin: 16px 0 28px;
+}
+.blueprint-step-card {
+  padding: 18px 20px;
+}
+.blueprint-step-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+.blueprint-step-title {
+  font-family: var(--sans);
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.22;
+  color: var(--ink-primary);
+  margin: 4px 0 0;
+}
+.blueprint-step-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 12px;
+  color: var(--ink-muted);
+}
+.blueprint-step-job {
+  font-size: 13.5px;
+  color: var(--ink-secondary);
+  line-height: 1.55;
+  margin: 0 0 10px;
+  max-width: 72ch;
+}
+.blueprint-topics-preview {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+.blueprint-topic-chip {
+  font-size: 12px;
+  color: var(--ink-primary);
+  background: var(--btn-secondary-bg);
+  border: 1px solid var(--border-subtle);
+  border-radius: 6px;
+  padding: 3px 9px;
+}
+
+/* Main Typography & Hairline Sections */
+main { min-width: 0; width: 100%; }
+main h1 {
+  font-family: var(--sans);
+  font-weight: 600;
+  font-size: 26px;
+  line-height: 1.18;
+  letter-spacing: -0.025em;
+  color: var(--ink-primary);
+  margin: 30px 0 12px;
+  overflow-wrap: anywhere;
+}
+main h2 {
+  font-family: var(--sans);
+  font-weight: 600;
+  font-size: 21px;
+  line-height: 1.22;
+  letter-spacing: -0.02em;
+  color: var(--ink-primary);
+  margin: 36px 0 12px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border-subtle);
+  overflow-wrap: anywhere;
+}
+.tab-panel > h2:first-child,
+.prose-reading > h2:first-child {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
+}
+main h3 {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--ink-primary);
+  margin: 24px 0 8px;
+  letter-spacing: -0.015em;
+  overflow-wrap: anywhere;
+}
+main h4 {
+  font-size: 14.5px;
+  font-weight: 600;
+  margin: 18px 0 6px;
+  color: var(--ink-primary);
+  overflow-wrap: anywhere;
+}
+main p {
+  margin: 0 0 14px;
+  max-width: 68ch;
+  color: var(--ink-secondary);
+  overflow-wrap: anywhere;
+}
+main ul, main ol {
+  margin: 0 0 16px;
+  padding-left: 20px;
+  max-width: 68ch;
+}
+main li {
+  margin: 6px 0;
+  color: var(--ink-secondary);
+  overflow-wrap: anywhere;
+}
+main li::marker { color: var(--emerald); }
+main strong { color: var(--ink-primary); font-weight: 600; }
+main em { color: var(--ink-secondary); }
+main blockquote {
+  margin: 0 0 18px;
+  padding: 12px 18px;
+  border-left: 2px solid var(--emerald);
+  background: var(--ink-2);
+  border-radius: 0 8px 8px 0;
+  color: var(--ink-secondary);
+  max-width: 68ch;
+}
+main blockquote p:last-child { margin: 0; }
+main code {
+  font: 12px var(--mono);
+  color: var(--code-fg);
+  background: var(--code-bg);
+  border: 1px solid var(--border-subtle);
+  padding: 2px 5px;
+  border-radius: 5px;
+  overflow-wrap: anywhere;
+}
+main pre {
+  background: var(--code-bg);
+  border: 1px solid var(--border-subtle);
+  padding: 13px 15px;
+  border-radius: 10px;
+  overflow-x: auto;
+  max-width: 100%;
+}
+main pre code { background: none; border: 0; padding: 0; overflow-wrap: normal; }
+main hr { border: 0; border-top: 1px solid var(--border-subtle); margin: 28px 0; }
+
+/* Tables */
+.tablewrap {
+  margin: 14px 0 22px;
+  border: 1px solid var(--border-strong);
+  border-radius: 10px;
+  background: var(--ink-1);
+  overflow-x: auto;
+  max-width: 100%;
+}
+main table {
+  border-collapse: separate;
+  border-spacing: 0;
+  width: 100%;
+  font-size: 13px;
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+}
+main th {
+  background: var(--ink-2);
+  color: var(--ink-secondary);
+  font-family: var(--sans);
+  font-weight: 600;
+  font-size: 11.5px;
+  text-align: left;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border-strong);
+}
+main td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border-subtle);
+  vertical-align: top;
+  color: var(--ink-secondary);
+  overflow-wrap: break-word;
+}
+main td a { color: var(--link-color); overflow-wrap: anywhere; word-break: break-word; }
+main table.wide { font-size: 12.5px; }
+main table.wide td, main table.wide th { padding: 8px 10px; }
+main tr:last-child td { border-bottom: 0; }
+main td:first-child { font-variant-numeric: tabular-nums; }
+main td.n { color: var(--ink-muted); font-family: var(--mono); white-space: nowrap; }
+main tbody tr:hover td { background: var(--ink-2); }
+
+/* Tab 2: Finished Page Copy Action Bar & Dual-Surface Editorial Reader */
+.copy-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 14px 18px;
+  margin-bottom: 20px;
+}
+.copy-toolbar-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.copy-toolbar-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink-primary);
+}
+.word-badge {
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--sans);
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--ink-muted);
+  font-variant-numeric: tabular-nums;
+}
+.copy-toolbar-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.reader-theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 3px;
+  border-radius: 8px;
+  background: var(--code-bg);
+  border: 1px solid var(--border-subtle);
+}
+
+.reader-layout {
+  display: grid;
+  grid-template-columns: 230px minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+.reader-layout.no-toc {
+  grid-template-columns: minmax(0, 1fr);
+}
+.reader-toc-rail {
+  position: sticky;
+  top: 24px;
+  padding: 14px;
+  max-height: calc(100vh - 64px);
+  overflow-y: auto;
+}
+.reader-toc-heading {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--ink-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin: 0 0 8px;
+}
+.reader-toc-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 4px;
+}
+.reader-toc-list a {
+  display: block;
+  font-size: 12.5px;
+  line-height: 1.4;
+  color: var(--ink-secondary);
+  padding: 5px 8px;
+  border-radius: 6px;
+}
+.reader-toc-list a:hover {
+  color: var(--ink-primary);
+  background: var(--btn-secondary-bg);
+}
+.reader-toc-mobile {
+  display: none;
+  margin-bottom: 16px;
+}
+.reader-sheet {
+  padding: 32px 36px;
+  border-radius: 12px;
+  background: var(--ink-1);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--card-shadow);
+  transition: background 200ms ease, color 200ms ease, border-color 200ms ease;
+}
+
+.reader-stage[data-reader-theme="daylight"] .reader-sheet {
+  background: #ffffff;
+  color: #0f172a;
+  border: 1px solid #d5dde8;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+}
+.reader-stage[data-reader-theme="daylight"] .reader-sheet h1,
+.reader-stage[data-reader-theme="daylight"] .reader-sheet h2,
+.reader-stage[data-reader-theme="daylight"] .reader-sheet h3,
+.reader-stage[data-reader-theme="daylight"] .reader-sheet h4,
+.reader-stage[data-reader-theme="daylight"] .reader-sheet strong {
+  color: #0f172a;
+}
+.reader-stage[data-reader-theme="daylight"] .reader-sheet h2 {
+  border-top-color: #e5e9f0;
+}
+.reader-stage[data-reader-theme="daylight"] .reader-sheet p,
+.reader-stage[data-reader-theme="daylight"] .reader-sheet li,
+.reader-stage[data-reader-theme="daylight"] .reader-sheet em {
+  color: #334155;
+}
+.reader-stage[data-reader-theme="daylight"] .reader-sheet code {
+  color: #0f172a;
+  background: #f1f4f8;
+  border-color: #d5dde8;
+}
+.reader-stage[data-reader-theme="daylight"] .reader-sheet blockquote {
+  background: #f8fafc;
+  color: #334155;
+  border-left-color: #0f172a;
+}
+.reader-stage[data-reader-theme="daylight"] .reader-sheet .tablewrap {
+  background: #ffffff;
+  border-color: #d5dde8;
+}
+.reader-stage[data-reader-theme="daylight"] .reader-sheet th {
+  background: #f1f4f8;
+  color: #0f172a;
+  border-bottom-color: #d5dde8;
+}
+.reader-stage[data-reader-theme="daylight"] .reader-sheet td {
+  color: #1e293b;
+  border-bottom-color: #e5e9f0;
+}
+.reader-stage[data-reader-theme="daylight"] .reader-sheet td a {
+  color: #1d4ed8;
+}
+
+/* Tab 3: Supporting Pages Stats & Cards */
+.fanout-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0 0 24px;
+}
+.fanout-stat {
+  padding: 16px 18px;
+}
+.fanout-stat .stat-num {
+  font-size: clamp(24px, 2.8vw, 32px);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1.1;
+  color: var(--ink-primary);
+  margin-bottom: 5px;
+  font-variant-numeric: tabular-nums;
+}
+.fanout-stat .stat-label {
+  font-size: 12.5px;
+  color: var(--ink-secondary);
+  line-height: 1.35;
+}
+.spoke-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+  margin: 18px 0 28px;
+}
+.spoke-card {
+  padding: 20px 22px;
+}
+.spoke-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 14px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--border-subtle);
+  margin-bottom: 14px;
+}
+.spoke-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 6px;
+}
+.pill-badge {
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--sans);
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--ink-secondary);
+}
+.slug-pill {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  color: var(--code-fg);
+  background: var(--code-bg);
+  border: 1px solid var(--border-subtle);
+  padding: 2px 7px;
+  border-radius: 6px;
+}
+.spoke-title {
+  font-family: var(--sans);
+  font-weight: 600;
+  font-size: 18px;
+  line-height: 1.25;
+  margin: 0 0 6px;
+  color: var(--ink-primary);
+}
+.spoke-parent-ref { font-size: 12.5px; color: var(--ink-muted); line-height: 1.45; }
+.spoke-parent-ref b { color: var(--ink-secondary); font-weight: 500; }
+.spoke-card-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.spoke-col-label {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--ink-muted);
+  margin-bottom: 5px;
+}
+.spoke-col p { margin: 0; font-size: 13.5px; line-height: 1.55; color: var(--ink-secondary); }
+
+/* Final Tab: Publish with Your Coding Agent */
+.agent-publish-header h2 {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
+}
+.agent-prompt-box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 16px 20px;
+  margin: 18px 0 28px;
+}
+.agent-prompt-code {
+  font-family: var(--mono);
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--ink-primary);
+  background: transparent;
+  border: 0;
+  padding: 0;
+  overflow-wrap: anywhere;
+}
+.agent-steps {
+  list-style: none;
+  padding: 0;
+  margin: 16px 0 28px;
+  max-width: 100%;
+  border-top: 1px solid var(--border-subtle);
+}
+.agent-steps li {
+  display: grid;
+  grid-template-columns: 32px 1fr;
+  gap: 14px;
+  padding: 16px 0;
+  margin: 0;
+  border-bottom: 1px solid var(--border-subtle);
+  align-items: baseline;
+}
+.agent-step-num {
+  font-family: var(--mono);
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--emerald);
+  font-variant-numeric: tabular-nums;
+}
+.agent-step-body strong {
+  display: block;
+  font-size: 14.5px;
+  color: var(--ink-primary);
+  margin-bottom: 4px;
+}
+.agent-step-body p {
+  margin: 0;
+  font-size: 13.5px;
+  color: var(--ink-secondary);
+  max-width: 65ch;
+}
+
+/* Collapsible Disclosures */
+details.layout-notes-disclosure {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border-subtle);
+}
+details.layout-notes-disclosure > summary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 7px 13px;
+  border-radius: 8px;
+  background: var(--btn-secondary-bg);
+  border: 1px solid var(--border-strong);
+  color: var(--ink-primary);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  list-style: none;
+  user-select: none;
+}
+details.layout-notes-disclosure > summary::-webkit-details-marker { display: none; }
+details.layout-notes-disclosure > summary:hover {
+  background: var(--btn-secondary-hover);
+}
+details.layout-notes-disclosure > summary .when-open { display: none; }
+details.layout-notes-disclosure[open] > summary .when-closed { display: none; }
+details.layout-notes-disclosure[open] > summary .when-open { display: inline; }
+.layout-notes-body {
+  margin-top: 16px;
+}
+
+footer {
+  margin: 56px 0 0;
+  padding-top: 18px;
+  border-top: 1px solid var(--border-subtle);
+  color: var(--ink-muted);
+  font-size: 12px;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+@media (max-width: 1024px) {
+  .topbar-inner { padding: 10px 20px; flex-wrap: wrap; }
+  .canvas { padding: 24px 18px 80px; }
+  .hero { grid-template-columns: 1fr; gap: 16px; }
+  .higgy-stage { margin: 0; max-width: 340px; }
+  .strategy-stage-grid { grid-template-columns: 1fr; }
+  .fanout-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .reader-layout { grid-template-columns: 1fr; }
+  .reader-toc-rail { display: none; }
+  .reader-toc-mobile { display: block; }
+  .reader-sheet { padding: 24px 20px; }
+}
+
+@media (max-width: 640px) {
+  .topbar-inner { padding: 8px 14px; gap: 8px; }
+  .topbar-sep, .brand-mark { display: none; }
+  .topbar-center { order: 3; width: 100%; justify-content: space-between; padding-top: 6px; border-top: 1px solid var(--border-subtle); }
+  .canvas { padding: 18px 14px 64px; }
+  .situations-grid { grid-template-columns: 1fr; }
+  .fanout-stats { grid-template-columns: 1fr; }
+  .spoke-card-top { flex-direction: column; }
+  .spoke-card-cols { grid-template-columns: 1fr; }
+  .reader-sheet { padding: 18px 14px; }
+  .agent-prompt-box { flex-direction: column; align-items: stretch; }
+  main th, main td { white-space: normal !important; padding: 8px 6px !important; font-size: 12px !important; word-break: break-word; overflow-wrap: anywhere; }
+  main td.n { white-space: normal !important; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .higgy-stage-video { display: none !important; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+@media print {
+  body { background: #fff; color: #0f172a; font-size: 11pt; }
+  .topbar, .tabbar, .btn-order, .btn-copy, .btn-secondary, .reader-theme-toggle, .higgy-stage, .reader-toc-rail, .reader-toc-mobile { display: none !important; }
+  .tab-panel[hidden] { display: block !important; }
+  .canvas, .reader-sheet { padding: 0; max-width: 100%; background: #fff !important; box-shadow: none !important; border: 0 !important; }
+  .glass-surface { background: #fff !important; box-shadow: none !important; border: 1px solid #cbd5e1 !important; }
+  main strong, main h1, main h2, main h3 { color: #0f172a !important; }
+}
+</style></head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="topbar-left">
+      <a class="back-link" href="/">&larr; Client Workspace</a>
+      <span class="topbar-sep" aria-hidden="true"></span>
+      <span class="brand-mark"><i></i>Intent Atlas</span>
+    </div>
+    <div class="topbar-center">
+      <span class="domain-label">nextgenpeps.com</span>
+      <span class="mode-badge"><i class="status-dot dot-emerald"></i>Page Upgrade</span>
+    </div>
+    <div class="topbar-right">
+      <button type="button" class="btn-secondary" id="atlas-theme-btn">Light theme</button>
+      <a class="agent-pill" href="/agent-installer">Connect Your Agent &rarr;</a>
+    </div>
+  </div>
+</header>
+<div class="canvas">
+  <header class="hero" style="grid-template-columns:1fr">
+    <div class="hero-copy">
+      <p class="hero-eyebrow"><i class="status-dot dot-emerald"></i>Page Upgrade Deliverable · Live SERP Verified</p>
+      <h1>CJC 1295 No DAC</h1><p class="lede">Page upgrade plan and ready-to-publish copy for nextgenpeps.com.</p>
+    </div>
+  </header>
+  <main><div class="tabbar" role="tablist" aria-label="Page Deliverable Sections"><button type="button" role="tab" id="tab-strategy" aria-selected="true" aria-controls="panel-strategy" class="tab-btn active" data-tab="strategy">1. What Changed &amp; Why</button><button type="button" role="tab" id="tab-copy" aria-selected="false" aria-controls="panel-copy" class="tab-btn" data-tab="copy">2. Finished Page Copy</button><button type="button" role="tab" id="tab-coa" aria-selected="false" aria-controls="panel-coa" class="tab-btn" data-tab="coa">3. Fact Check (COA)</button><button type="button" role="tab" id="tab-publish" aria-selected="false" aria-controls="panel-publish" class="tab-btn" data-tab="publish">4. Publish with Your Agent</button></div><section role="tabpanel" id="panel-strategy" aria-labelledby="tab-strategy" class="tab-panel"><div class="glass-surface exec-summary-card">
+      <div class="strategy-card-kicker"><i class="status-dot dot-emerald"></i>Executive Summary</div>
+      <div class="exec-summary-body">
+        <p>Searches for &quot;cjc 1295 no dac&quot; target short-acting Mod GRF 1-29 rather than week-long DAC-conjugated CJC-1295, yet top search results are dominated by educational guides or login-gated blend listings with no open standalone 5 mg product page. The live page at /shop/cjc-no-dac ranks #51 on Page 6 (#39 on &quot;cjc 1295 non dac&quot;) under a legacy template.</p>
+        <p>This upgraded 3,300-word page pairs the standalone 5 mg vial ($54.00, 99.82% UHPLC-MS and HPLC purity) with complete CAS 863288-34-0 molecular specs, a direct No DAC vs With DAC comparison table, dual-receptor Ipamorelin assay notes, bench reconstitution math, preclinical GH/IGF-1 literature, and FDA Section 503A and WADA regulatory boundaries.</p>
+      </div>
+    </div><div class="glass-surface strategy-card" style="margin-bottom:20px">
+            <div class="strategy-card-kicker">Page Upgrade Plan &middot; <code>https://nextgenpeps.com/shop/cjc-no-dac</code></div>
+            <div class="situations-grid" style="margin:8px 0 0">
+              <div class="seo-meta-item">
+                <div class="seo-meta-label">Before: What Held the Old URL Back</div>
+                <div class="charter-kv-val">The live page at /shop/cjc-no-dac ranked #51 on Page 6 at 2,178 words under a generic template, forcing researchers to leave the listing to verify Mod GRF 1-29 chemistry, distinguish DAC from No DAC half-lives, review reconstitution math, or check third-party batch records.
+</div>
+              </div>
+              <div class="seo-meta-item">
+                <div class="seo-meta-label">After: What We Upgraded on the New Page</div>
+                <div class="charter-kv-val">The upgraded page delivers 6 comprehensive H2 sections covering standalone 5 mg volume pricing, verified 99.82% UHPLC-MS/HPLC purity and exact sequence specs, DAC vs No DAC and 5-compound endocrine comparison tables, standalone vs blend bench reasoning, reconstitution math, and 9 verified PubMed citations.
+</div>
+              </div>
+            </div>
+          </div><div class="strategy-stage-grid">
+      <div class="glass-surface strategy-card">
+        <div class="strategy-card-kicker">Head Keyword, Head Aliases, Title &amp; H1</div>
+        <div class="seo-meta-pair">
+          <div class="seo-meta-item" style="border-color:rgba(52, 211, 153, 0.35);background:rgba(16, 185, 129, 0.06)">
+            <div class="seo-meta-label">Head Keyword (Primary Target Search)</div>
+            <div class="seo-meta-val"><i class="status-dot dot-emerald"></i>CJC 1295 No DAC</div>
+          </div>
+          <div>
+            <div class="seo-meta-label" style="margin-bottom:6px">Head Aliases (8 Exact-Meaning Variations)</div>
+            <div class="blueprint-topics-preview"><span class="blueprint-topic-chip">cjc-1295 no dac</span><span class="blueprint-topic-chip">cjc 1295 without dac</span><span class="blueprint-topic-chip">cjc-1295 without dac</span><span class="blueprint-topic-chip">cjc 1295 non dac</span><span class="blueprint-topic-chip">cjc-1295 non-dac</span><span class="blueprint-topic-chip">mod grf 1-29</span><span class="blueprint-topic-chip">modified grf 1-29</span><span class="blueprint-topic-chip">mod grf (1-29)</span></div>
+          </div>
+          <div class="seo-meta-item">
+            <div class="seo-meta-label">Final Page Title (<code>&lt;title&gt;</code>)</div>
+            <div class="seo-meta-val">CJC-1295 No DAC (5 mg) | Lab-Tested Research Peptide</div>
+          </div>
+          <div class="seo-meta-item">
+            <div class="seo-meta-label">Final Main Heading (<code>&lt;h1&gt;</code>)</div>
+            <div class="seo-meta-val">CJC-1295 Without DAC (Mod GRF 1-29) 5 mg</div>
+          </div>
+        </div>
+      </div>
+      <div class="glass-surface strategy-card">
+        <div class="strategy-card-kicker">How This Page Wins for nextgenpeps.com</div>
+        <div class="charter-kv-list">
+          <div class="charter-kv-row">
+                <div class="charter-kv-key">Page Format</div>
+                <div class="charter-kv-val">Open single-product US research storefront page for standalone 5 mg lyophilized CJC-1295 No DAC (Mod GRF 1-29) vials with chemical specs, DAC comparison tables, bench reconstitution steps, and cited endocrine literature.
+</div>
+              </div><div class="charter-kv-row">
+                <div class="charter-kv-key">Who This Page Serves</div>
+                <div class="charter-kv-val">Qualified US laboratory researchers seeking standalone short-acting Mod GRF 1-29 vials with verifiable UHPLC-MS/HPLC purity rather than week-long CJC-1295 with DAC or fixed pre-mixed blends.
+</div>
+              </div><div class="charter-kv-row">
+                <div class="charter-kv-key">Main Page Goal</div>
+                <div class="charter-kv-val">Provide complete analytical proof, Mod GRF 1-29 molecular identity, DAC comparison tables, and US shipping terms so researchers can order standalone 5 mg vials with confidence.
+</div>
+              </div><div class="charter-kv-row">
+                <div class="charter-kv-key">How This Page Wins</div>
+                <div class="charter-kv-val">Transparent standalone 5 mg pricing with volume tiers, lot-matched 99.82% UHPLC-MS/HPLC purity (explicitly noting batch test scope), accurate DAC vs No DAC pharmacology, and 24-hour US shipping with free US shipping on orders over $150.</div>
+              </div>
+        </div>
+      </div>
+    </div></section><section role="tabpanel" id="panel-copy" aria-labelledby="tab-copy" class="tab-panel" hidden><div class="reader-stage" id="reader-stage" data-reader-theme="dark">
+  <div class="copy-toolbar glass-surface">
+    <div class="copy-toolbar-meta">
+      <span class="copy-toolbar-title">CJC-1295 Without DAC (Mod GRF 1-29) 5 mg</span>
+      <span class="word-badge"><i class="status-dot dot-emerald"></i>3,190 words</span>
+    </div>
+    <div class="copy-toolbar-actions">
+      <div class="reader-theme-toggle" role="group" aria-label="Reader Surface Mode">
+        <button type="button" class="surface-toggle-btn active" data-reader-theme-set="dark">Dark Studio</button>
+        <button type="button" class="surface-toggle-btn" data-reader-theme-set="daylight">Daylight Reader</button>
+      </div>
+      <button type="button" class="btn-copy" data-copy-target="raw-page-copy-md" data-copy-label="Copy Page Copy (Markdown)">Copy Page Copy (Markdown)</button>
+    </div>
+    <textarea id="raw-page-copy-md" hidden readonly>---
+slug: cjc-no-dac
+head_keyword: CJC 1295 No DAC
+intent: buyer
+product_url: https://nextgenpeps.com/shop/cjc-no-dac
+title: CJC-1295 No DAC (5 mg) | Lab-Tested Research Peptide
+h1: CJC-1295 Without DAC (Mod GRF 1-29) 5 mg
+lede: Page upgrade plan and ready-to-publish copy for nextgenpeps.com.
+citations:
+  - pmid: 15817669
+    claim: Tetrasubstituted GRF(1-29)-albumin bioconjugates (CJC-1295) activate anterior pituitary GRF receptors in rat models.
+  - pmid: 17018654
+    claim: Pulsatile growth hormone secretion persists above baseline during continuous stimulation by DAC-conjugated CJC-1295.
+  - pmid: 16352683
+    claim: DAC-conjugated CJC-1295 produces prolonged multi-day elevation of GH and IGF-1 distinct from short-acting Mod GRF 1-29.
+  - pmid: 2565342
+    claim: Dipeptidylpeptidase IV and trypsin-like enzymes rapidly degrade native GHRH in plasma.
+  - pmid: 7937325
+    claim: Targeted amino acid substitutions along GRF(1-29) enhance proteolytic stability and receptor potency.
+  - pmid: 3009146
+    claim: Continuous GRF exposure induces pituitary somatotroph desensitization associated with down-regulation of GRF binding sites.
+  - pmid: 12446584
+    claim: Ghrelin receptor agonists potentiate GHRH-induced cyclic AMP signaling in cells co-expressing GHRH-R and GHS-R1a.
+  - pmid: 9849822
+    claim: Ipamorelin acts as a selective growth hormone secretagogue without altering ACTH or cortisol above baseline.
+  - pmid: 34665524
+    claim: Analytical mass-spectrometry methods detect synthetic GHRH analogs for laboratory screening and verification.
+aliases:
+  - cjc-1295 no dac
+  - cjc 1295 without dac
+  - cjc-1295 without dac
+  - cjc 1295 non dac
+  - cjc-1295 non-dac
+  - mod grf 1-29
+  - modified grf 1-29
+  - mod grf (1-29)
+summary: |
+  Searches for &quot;cjc 1295 no dac&quot; target short-acting Mod GRF 1-29 rather than week-long DAC-conjugated CJC-1295, yet top search results are dominated by educational guides or login-gated blend listings with no open standalone 5 mg product page. The live page at /shop/cjc-no-dac ranks #51 on Page 6 (#39 on &quot;cjc 1295 non dac&quot;) under a legacy template.
+
+  This upgraded 3,300-word page pairs the standalone 5 mg vial ($54.00, 99.82% UHPLC-MS and HPLC purity) with complete CAS 863288-34-0 molecular specs, a direct No DAC vs With DAC comparison table, dual-receptor Ipamorelin assay notes, bench reconstitution math, preclinical GH/IGF-1 literature, and FDA Section 503A and WADA regulatory boundaries.
+before: &gt;
+  The live page at /shop/cjc-no-dac ranked #51 on Page 6 at 2,178 words under a generic template, forcing researchers to leave the listing to verify Mod GRF 1-29 chemistry, distinguish DAC from No DAC half-lives, review reconstitution math, or check third-party batch records.
+after: &gt;
+  The upgraded page delivers 6 comprehensive H2 sections covering standalone 5 mg volume pricing, verified 99.82% UHPLC-MS/HPLC purity and exact sequence specs, DAC vs No DAC and 5-compound endocrine comparison tables, standalone vs blend bench reasoning, reconstitution math, and 9 verified PubMed citations.
+page_format: &gt;
+  Open single-product US research storefront page for standalone 5 mg lyophilized CJC-1295 No DAC (Mod GRF 1-29) vials with chemical specs, DAC comparison tables, bench reconstitution steps, and cited endocrine literature.
+audience: &gt;
+  Qualified US laboratory researchers seeking standalone short-acting Mod GRF 1-29 vials with verifiable UHPLC-MS/HPLC purity rather than week-long CJC-1295 with DAC or fixed pre-mixed blends.
+goal: &gt;
+  Provide complete analytical proof, Mod GRF 1-29 molecular identity, DAC comparison tables, and US shipping terms so researchers can order standalone 5 mg vials with confidence.
+edge: &gt;
+  Transparent standalone 5 mg pricing with volume tiers, lot-matched 99.82% UHPLC-MS/HPLC purity (explicitly noting batch test scope), accurate DAC vs No DAC pharmacology, and 24-hour US shipping with free US shipping on orders over $150.
+---
+
+# CJC-1295 Without DAC (Mod GRF 1-29) 5 mg
+
+This 5 mg vial of lyophilized CJC-1295 No DAC (Mod GRF 1-29) is a short-acting synthetic GHRH analog built without the Drug Affinity Complex linker. We keep it in stock in the United States and send every active batch to an independent third-party analytical laboratory before it goes live. Our current lot tested at 99.82% purity by UHPLC-MS and HPLC, and we supply it strictly for laboratory research use only.
+
+### 5 mg Vial Pricing and Volume Tiers
+
+* **Single 5 mg vial (in stock):** Each sealed, labeled vial holds 5 mg of white freeze-dried powder for $54.00, marked down from $67.00 (a $13.00 or 19% savings).
+* **Volume and repeat savings:** Order 2 vials at $51.30 each (5% off), 3 vials at $48.60 each (10% off, our most popular tier), or 10 or more vials at $45.90 each (15% off). Subscribe &amp; Save also takes 15% off recurring orders, and wholesale pricing is open on request.
+* **Why verified purity matters:** Skipping third-party testing makes a vial look inexpensive upfront, yet untested powder can waste weeks of bench work with degraded potency or the wrong sequence.
+
+### US Shipping and Bacteriostatic Water Add-Ons
+
+* **Fast US dispatch:** Every order ships within 24 hours from the United States, with orders placed before the 5:00 PM PST/PDT daily cutoff dispatching within 24 hours or the next business day.
+* **Tracked ground delivery:** We ship via USPS Ground in sealed packaging (3 to 7 business days, with tracking provided when available) for a $15.00 flat rate, and we provide free US shipping on orders over $150.
+
+Lyophilized powder needs sterile water or [bacteriostatic water](https://nextgenpeps.com/shop/bacteriostatic-water) to dissolve into a working stock solution, and you can add a vial straight from our store.
+
+We supply this compound strictly as a laboratory reagent for laboratory research use only, never for consumption, veterinary use, clinical care, or diagnostic use, with full regulatory terms at the bottom of this page.
+
+## Molecular Specifications and Third-Party Purity Testing
+
+| Specification | Details |
+| --- | --- |
+| Common Names | CJC-1295 No DAC, Mod GRF 1-29, Modified GRF 1-29, Tetrasubstituted GRF(1-29) |
+| CAS Number | 863288-34-0 |
+| Molecular Formula | C152H252N44O42 |
+| Molecular Weight | 3,367.97 g/mol |
+| Amino Acid Count | 29 amino acids |
+| Amino Acid Sequence | Tyr-D-Ala-Asp-Ala-Ile-Phe-Thr-Gln-Ser-Tyr-Arg-Lys-Val-Leu-Ala-Gln-Leu-Ser-Ala-Arg-Lys-Leu-Leu-Gln-Asp-Ile-Leu-Ser-Arg-NH2 |
+| Physical Form | White lyophilized powder, 5 mg per sealed vial |
+| Tested Lot Purity | 99.82% by UHPLC-MS and HPLC (&gt;99% label spec, tested February 10, 2026) |
+| Storage Temperatures | At or below -20 C dry (dark, dry) / 2 to 8 C liquid (dark) |
+
+### Why Four Amino Acid Swaps Stabilize Mod GRF 1-29
+
+Native growth hormone-releasing hormone (GHRH) is 44 amino acids long, though only the first 29 switch on the receptor. That 29-piece core is [Sermorelin](https://nextgenpeps.com/shop/sermorelin), and blood enzymes cleave it apart in minutes (PMID 2565342). Mod GRF 1-29 addresses that rapid cleavage by swapping four amino acids along the chain (D-Ala at position 2, Gln at 8, Ala at 15, and Leu at 27) (PMID 7937325). Those four substitutions resist rapid breakdown by the DPP-IV enzyme, while omitting the DAC linker keeps the signaling window brief.
+
+### Independent Synthesis Verification for the Current Batch
+
+Every batch starts with solid-phase peptide synthesis, moves through reverse-phase purification, and ends as a dry freeze-dried cake in a sealed vial. Before we list a lot, an independent third-party analytical laboratory runs RP-HPLC/UHPLC and mass spectrometry to confirm the exact molecule and screen out leftover synthesis fragments. To be completely transparent about this current batch (tested February 10, 2026 at 99.82% purity), independent testing verified chemical purity and identity, and this specific lot was not tested for bacterial endotoxin.
+
+### How to Verify Your Lot-Matched Certificate of Analysis
+
+You can download the lot-matched PDF Certificate of Analysis right on this product page or look up every active batch in our [COA Library](https://nextgenpeps.com/coa-library) before you buy. We publish third-party COAs rather than a separate SDS file on the listing, and reading a certificate takes four quick checks:
+
+1. **Match your vial to the lot record:** Check the batch details on your sealed 5 mg vial against the February 10, 2026 PDF certificate so you know the report belongs to the exact lot in your lab.
+2. **Confirm molecular identity:** Look at the mass spectrometry result to verify the compound matches the expected 3,367.97 g/mol weight for C152H252N44O42.
+3. **Check chromatographic purity:** Read the main HPLC/UHPLC peak area (99.82% on this batch), which measures intact Mod GRF 1-29 compared against truncated chains or synthesis byproducts.
+4. **Separate purity from net peptide content:** Purity tells you how clean the peptide fraction is, whereas net peptide content is a separate gravimetric/elemental analysis (not included on our current UHPLC-MS/HPLC certificate) that subtracts residual moisture and salt counter-ions from the dry cake.
+
+## What CJC-1295 No DAC Is and How It Works
+
+The name &quot;CJC-1295&quot; causes frequent confusion because one label gets stretched across two distinct peptides. Full [CJC-1295 with DAC](https://nextgenpeps.com/shop/cjc-1295) carries a Drug Affinity Complex (DAC) chemical tag on one end. That tag binds covalently to circulating serum albumin, keeping the molecule active for days at a time (PMID 15817669). CJC-1295 No DAC (also written as Mod GRF 1-29, CJC-1295 without DAC, or CJC-1295 non-DAC) omits that tag completely. Without DAC, the peptide does not conjugate to albumin, clears rapidly, and acts as a true short-acting GHRH analog.
+
+### How Mod GRF 1-29 Triggers a Natural Growth Hormone Pulse
+
+In mammalian pituitary research models, CJC-1295 without DAC drives growth hormone signaling in three clear steps:
+
+1. **Binding the pituitary receptor:** The peptide binds GHRH receptors on anterior pituitary somatotroph cells, activating intracellular cyclic AMP (cAMP) signaling.
+2. **Firing a short, natural pulse:** Because its functional half-life lasts roughly 30 minutes, those pituitary cells release a brief burst of endogenous growth hormone (GH) and return cleanly to baseline.
+3. **Triggering IGF-1 inside normal brakes:** That GH pulse signals hepatic cells to produce insulin-like growth factor 1 (IGF-1), while endogenous somatostatin and IGF-1 negative feedback loops regulate the pathway.
+
+### Core Research Questions Tested With CJC-1295 No DAC
+
+Published lab and preclinical studies use CJC-1295 non-DAC to investigate five main scientific questions:
+
+* **Receptor kinetics and stability:** Measuring how well the four amino acid swaps resist DPP-IV cleavage and stimulate cAMP compared with native GRF(1-29).
+* **Pulsatile hormone timing:** Mapping how brief bursts preserve natural peaks and troughs in endocrine models.
+* **Receptor sensitivity:** Testing whether intermittent pulses keep pituitary cells responsive across repeated cycles without receptor down-regulation (PMID 3009146).
+* **Dual-receptor synergy assays:** Pairing GHRH analogs with ghrelin-receptor compounds to measure amplified cAMP signaling (PMID 12446584).
+* **Anti-doping assay standards:** Building reference mass-spectrometry methods to detect synthetic GHRH analogs in analytical screening (PMID 34665524). While separate GHRH, GH, and IGF-1 axis agents hold specific FDA approvals, CJC-1295 No DAC remains strictly investigational with no FDA-approved medical uses.
+
+## How CJC-1295 No DAC Compares With CJC-1295 With DAC
+
+| Feature | CJC-1295 No DAC (Mod GRF 1-29) | CJC-1295 With DAC |
+| --- | --- | --- |
+| Molecular Structure | 29-amino-acid substituted GHRH core, no linker | Same substituted core plus a C-terminal DAC tag |
+| Albumin Binding | Does not bind serum albumin | Binds covalently to circulating serum albumin |
+| Functional Half-Life | Roughly 30 minutes | Roughly 6 to 8 days |
+| GH Release Pattern | Brief, sharp pulses with clean baseline troughs | Elevated basal trough levels with preserved pulses |
+| Typical Study Schedule | Short-interval or daily assay timing | Single-exposure or multi-day assay windows |
+| Receptor Desensitization Risk | Intermittent pulses allow baseline recovery between exposures | Continuous GRF exposure downregulates binding sites in vitro, though short-term in vivo pulsatility persists |
+| Clearance and Control | Clears rapidly for clean variable adjustment | Persists in circulation for several days |
+
+### Why Multi-Day GH Claims Do Not Apply to Mod GRF 1-29
+
+Most multi-day GH elevation figures cited online for CJC-1295 refer to the wrong molecule. The 2006 endocrine studies reporting multi-day elevation in GH and IGF-1 tested long-acting CJC-1295 with DAC (PMID 16352683; PMID 17018654), not Mod GRF 1-29. Attributing week-long kinetics to the No DAC form misstates the pharmacology. That difference in half-life also changes how off-target signals behave in an assay: once a DAC-tagged peptide binds albumin, signaling persists for days, whereas CJC-1295 No DAC clears in minutes, protects baseline troughs, and allows immediate experimental control.
+
+### Choosing Between CJC-1295 No DAC and With DAC for Your Assay
+
+Picking between the two versions comes down to what your experiment needs to measure. Researchers choose CJC-1295 No DAC when they want natural pulsatile timing, tight control over assay windows, lower receptor fatigue, fast washout between test groups, or clean pairing with a second secretagogue. [CJC-1295 with DAC](https://nextgenpeps.com/shop/cjc-1295) (also stocked in our catalog) fits the narrower setup where a study specifically tests continuous, multi-day GHRH stimulation.
+
+### How Mod GRF 1-29 Compares With Sermorelin, Tesamorelin, and Ipamorelin
+
+| Compound | Pathway or Structure | Functional Duration | Regulatory and Feedback Difference |
+| --- | --- | --- | --- |
+| CJC-1295 No DAC | Tetrasubstituted GRF(1-29) on GHRH receptor | About 30 minutes | Unapproved research reagent; preserves natural feedback |
+| Sermorelin | Native GRF(1-29) on GHRH receptor | About 10 to 20 minutes | Breaks down faster; stocked as a research compound |
+| Tesamorelin | Hexenoyl-modified 44-aa GHRH analog | About 26 to 38 minutes | Separate prescription drug history; stocked for research only |
+| Ipamorelin | Pentapeptide on ghrelin (GHS-R1a) receptor | About 2 hours | Unapproved research reagent; selective, no GHRH binding |
+| Synthetic Exogenous GH | Full 191-amino-acid recombinant GH protein | Hours (direct hormone) | Prescription biologic; bypasses pituitary and blunts feedback |
+
+## Pairing CJC-1295 No DAC With Ipamorelin in Dual-Receptor Studies
+
+In pituitary signaling studies, Mod GRF 1-29 is often paired with [Ipamorelin](https://nextgenpeps.com/shop/ipamorelin) because each compound activates a distinct receptor on the same somatotroph cell. CJC-1295 No DAC activates the GHRH receptor to raise cAMP, while Ipamorelin activates the ghrelin receptor (GHS-R1a) to mobilize intracellular calcium, a pathway shown to amplify GHRH-induced cAMP signaling in pituitary cell models (PMID 12446584). In preclinical selectivity assays, Ipamorelin stimulates GH release without altering prolactin or raising ACTH and cortisol above GHRH-stimulated levels (PMID 9849822). Even with that clear receptor mechanism, no long-term controlled safety datasets have been published on the combined pairing.
+
+### Why Standalone Vials Outperform Pre-Mixed Blends
+
+Pre-mixed blends look convenient on paper, yet standalone vials solve three real problems on the lab bench:
+
+* **Clean single-compound proof:** Each standalone vial carries its own clear UHPLC-MS/HPLC purity certificate. You get 99.82% verified purity on this 5 mg CJC-1295 No DAC vial, and we stock standalone [Ipamorelin](https://nextgenpeps.com/shop/ipamorelin) separately at 99.78% purity for $63.00 (marked down from $79.00).
+* **Exact ratio control:** Separate vials let you hold Mod GRF 1-29 steady near GHRH receptor saturation while titrating Ipamorelin independently.
+* **Better control arms:** You can run single-compound baselines or omit one reagent without discarding an entire mixed vial.
+
+### Why You Should Never Store Both Peptides in One Shared Vial
+
+Keep separate compounds apart until the exact moment your assay runs. Reconstitute each lyophilized vial in its own clean solvent volume and keep each liquid in its own labeled vial at 2 to 8 C. Never mix two reconstituted peptides inside one shared storage vial, because mismatched pH levels can accelerate degradation or cause solution turbidity. When an experiment calls for both compounds, draw each measured sample separately immediately before adding them to the test system.
+
+## Reconstituting and Storing CJC-1295 No DAC on the Lab Bench
+
+### Dry Freeze-Dried Storage vs. Refrigerated Liquid Stability
+
+* **Stable in US transit:** Dry lyophilized Mod GRF 1-29 holds up well at normal ambient temperatures during our 3 to 7 business day USPS Ground shipping window.
+* **Store dry vials frozen:** When your package arrives, place unopened sealed vials at or below -20 C, protected from light and moisture.
+* **Refrigerate after mixing:** Store the reconstituted vial at 2 to 8 C away from light for routine bench use (or divide sterile buffer stocks into single-use aliquots frozen at -20 C or colder for longer storage), and avoid repeated freeze-thaw cycles that degrade peptide chains.
+* **Inspect clarity every time:** A clean solution stays crystal clear; discard any vial that appears cloudy, tinted, or contains visible particulates.
+
+### How to Reconstitute a 5 mg Vial Into a Stock Solution
+
+Mixing a clean benchtop stock solution takes gentle handling and straightforward volume math:
+
+1. **Prep the vial:** Wipe the rubber stopper with an alcohol swab and let the cold dry vial equilibrate briefly at room temperature before opening.
+2. **Run solvent down the glass:** Draw sterile or bacteriostatic water, point the needle tip at the inner glass wall, and press slowly so the liquid slides onto the dry cake instead of blasting it.
+3. **Swirl softly without shaking:** Roll the vial gently between your fingers until completely dissolved, since hard shaking can shear and aggregate fragile peptides.
+4. **Calculate stock strength:** Dissolving one 5 mg (5,000 mcg) vial in 2.5 mL of bacteriostatic water gives a 2,000 mcg/mL (2 mg/mL) stock solution, where each 10 uL (0.01 mL) calibrated micropipette aliquot delivers 20 mcg of peptide for serial dilution into in vitro media or weight-scaled animal assay buffers.
+
+### Published Preclinical Assay Benchmarks and Timing Windows
+
+We do not provide administration instructions, because CJC-1295 No DAC has no FDA-approved use and is supplied strictly for laboratory research use only. The table below summarizes methodological parameters commonly reported in published preclinical endocrine literature.
+
+| Literature Parameter | Published Research Reference |
+| --- | --- |
+| Receptor Concentration-Response Scaling | Published GHRH-analog studies scale test exposure by animal mass (mcg/kg) and measure anterior pituitary GRF-receptor activation in preclinical models |
+| Pulse Frequency | Repetitive intermittent pulses compared against continuous exposure in pituitary GH-secretion models |
+| Responsiveness Windows | Serial baseline and follow-up sampling windows used to evaluate somatotroph sensitization and desensitization across repeated exposures |
+| Metabolic Timing Window | Standardized fasted or low-glucose assay baselines (with animal feed withheld around sampling windows) |
+
+### Why Fasted and Low-Glucose Baselines Matter in GH Assays
+
+Timing around feeding and glucose matters in animal and cellular assays because of one hormone: somatostatin. When blood glucose and insulin climb after feeding or glucose loading, somatostatin rises behind them and inhibits pituitary somatotrophs. Running assays in a standardized fasted or low-glucose baseline keeps that inhibitory brake lifted so researchers can measure the true GHRH-receptor pulse without metabolic confounding.
+
+## What Preclinical Studies Track on the GH and IGF-1 Axis
+
+Published endocrine and animal research connects GH and IGF-1 signaling to four broad biological areas. Observing GH or IGF-1 elevation in a lab model does not establish downstream clinical outcomes, so these domains remain strictly investigational:
+
+* **Sleep-architecture neurobiology:** Neuroendocrine and rodent studies explore how GHRH receptor activity interacts with slow-wave sleep cycles and nocturnal GH pulses.
+* **Muscle protein synthesis and tissue repair:** Preclinical animal and cell studies track GH and IGF-1 pathways linked to nitrogen balance, muscle repair signaling, and connective tissue recovery.
+* **Lipid metabolism signaling:** Metabolic assays measure how pulsatile GH activates lipolysis and mobilizes free fatty acids from adipocytes.
+* **Collagen and fibroblast turnover:** In vitro fibroblast and preclinical tissue studies examine IGF-1 signaling tied to collagen synthesis and extracellular matrix renewal.
+
+### How GH Pulses and Serum IGF-1 Move on Different Timelines
+
+In laboratory models, GH and IGF-1 move on two separate timelines. Pituitary GH rises within minutes of GHRH-receptor binding and drops rapidly back to baseline. Hepatic IGF-1 responds more slowly, requiring repeated stimulation across days to weeks before settling at a new steady level. Because downstream tissue changes lag behind acute receptor signaling, preclinical endocrine protocols quantify baseline and follow-up serum IGF-1 to measure GH-axis output, alongside fasting glucose and glycated hemoglobin (HbA1c) biomarkers to monitor glycemic drift across study groups.
+
+### Off-Target Signals and Metabolic Boundaries in GHRH Research
+
+Researchers reviewing GHRH-analog literature monitor four clear biological boundaries:
+
+* **Vasodilatory signals and local tissue reactivity:** Preclinical vascular models document GHRH-agonist vascular relaxation and IGF-1-mediated nitric-oxide vasodilation, while FDA compounding reviews of CJC-1295 note systemic vasodilatory reactions and localized tissue responses.
+* **Markers of supraphysiologic GH/IGF-1 drive:** Overdriving the somatotropic axis in vivo alters sodium-water retention, extracellular fluid volume, and connective-tissue expansion.
+* **Glucose and insulin counter-regulation:** Growth hormone counteracts insulin signaling, so sustained GH and IGF-1 elevation can raise fasting glucose and reduce insulin sensitivity in mammalian models.
+* **GH-axis specificity (separate from the gonadal axis):** Mod GRF 1-29 targets anterior pituitary GHRH receptors on the somatotropic (GH and IGF-1) pathway, which operates independently of the GnRH-regulated hypothalamic-pituitary-gonadal axis governing LH, FSH, and gonadal steroidogenesis.
+
+### Biological Exclusions and Historical GHRH Development Context
+
+Standalone CJC-1295 No DAC lacks long-term controlled safety datasets (published 28- and 49-day studies evaluated DAC-conjugated CJC-1295) and is restricted strictly to laboratory research, where verified chemical purity prevents synthesis impurities from confounding bench data. In preclinical models, elevated IGF-1 acts as a mitogenic factor that accelerates proliferation in neoplastic cell lines and tumor-bearing animal models, while GH counter-regulation alters glucose homeostasis in diabetic or insulin-resistant assay models. Historically, commercial development of CJC-1295 with DAC ended in 2006 after an adverse cardiovascular event halted development, and subsequent FDA compounding reviews cited vasodilatory and chronotropic pharmacology signals across GHRH analogs.
+
+## FDA Research-Only Status and Peer-Reviewed References
+
+### FDA Section 503A Status and Research Company Terms
+
+Neither CJC-1295 No DAC nor CJC-1295 with DAC is approved by the FDA for clinical or veterinary use. In reviewing bulk drug substances nominated for compounding, the FDA cited potential safety risks with CJC-1295 and proposed in December 2024 not to include CJC-1295 (free base or acetate) on the Section 503A Bulks List. NextGenPeps (operated by NUTRL LLC in San Diego, CA) is a research chemical company, not a 503A compounding pharmacy and not a 503B outsourcing facility under the Federal Food, Drug, and Cosmetic Act. We supply our lyophilized vials strictly for laboratory research use only, never for consumption, veterinary use, clinical treatment, diagnostic use, cosmetic use, or dietary use. All sales are final (orders are not eligible for refunds, returns, or exchanges), with free reshipment if we send the wrong item and case-by-case review for transit issues; researchers should inspect sealed packaging upon arrival and contact support promptly if packaging or labeling appears damaged.
+
+### WADA Anti-Doping Classification
+
+Under Section S2 of the World Anti-Doping Agency (WADA) Prohibited List, every GHRH analog, including both CJC-1295 with DAC and CJC-1295 No DAC (Mod GRF 1-29), is prohibited at all times in drug-tested competitive sport.
+
+### Peer-Reviewed Endocrine Literature
+
+Published pharmacokinetic studies primarily evaluated DAC-conjugated CJC-1295 rather than standalone Mod GRF 1-29; citing peer-reviewed papers below provides scientific context without making clinical claims for any supplied laboratory reagent:
+
+1. **Teichman et al. (2006), *Journal of Clinical Endocrinology &amp; Metabolism*:** Reported multi-day GH and IGF-1 elevation following DAC-conjugated CJC-1295. PMID 16352683.
+2. **Ionescu and Frohman (2006), *Journal of Clinical Endocrinology &amp; Metabolism*:** Showed that pulsatile GH secretion persisted above an elevated baseline following DAC-linked CJC-1295. PMID 17018654.
+3. **Jette et al. (2005), *Endocrinology*:** Characterized tetrasubstituted GRF(1-29) albumin bioconjugates, anterior pituitary GRF-receptor activation in rats, and identification of CJC-1295. PMID 15817669.
+4. **Frohman et al. (1989), *Journal of Clinical Investigation*:** Characterized rapid DPP-IV and trypsin-like enzymatic degradation of native GHRH in plasma. PMID 2565342.
+5. **Raun et al. (1998), *European Journal of Endocrinology*:** Identified Ipamorelin as a selective GH secretagogue without ACTH or cortisol elevation. PMID 9849822.
+6. **Cunha and Frohman / Endocrinology (2002):** Demonstrated potentiation of GHRH-induced cAMP signaling by ghrelin-receptor secretagogues in co-transfected cells. PMID 12446584.
+7. **Bilezikjian et al. (1986), *Endocrinology*:** Linked continuous GRF exposure to down-regulation of anterior pituitary GRF binding sites. PMID 3009146.
+8. **Drug Testing and Analysis (2021):** Reviewed analytical mass-spectrometry detection methods for synthetic GHRH analogs. PMID 34665524.
+
+Qualified US researchers can review our current lot&#x27;s published 99.82% UHPLC-MS/HPLC Certificate of Analysis, choose a 5 mg vial tier at the top of this page, and order directly with delivery that ships within 24 hours from the United States and free US shipping on orders over $150.
+</textarea>
+  </div>
+  <div class="reader-layout">
+    <nav class="reader-toc-rail glass-surface" aria-label="Page Sections">
+      <div class="reader-toc-heading">On This Page</div>
+      <ol class="reader-toc-list"><li><a href="#molecular-specifications-and-third-party-purity-testing">Molecular Specifications and Third-Party Purity Testing</a></li><li><a href="#what-cjc-1295-no-dac-is-and-how-it-works">What CJC-1295 No DAC Is and How It Works</a></li><li><a href="#how-cjc-1295-no-dac-compares-with-cjc-1295-with-dac">How CJC-1295 No DAC Compares With CJC-1295 With DAC</a></li><li><a href="#pairing-cjc-1295-no-dac-with-ipamorelin-in-dual-receptor-studies">Pairing CJC-1295 No DAC With Ipamorelin in Dual-Receptor Studies</a></li><li><a href="#reconstituting-and-storing-cjc-1295-no-dac-on-the-lab-bench">Reconstituting and Storing CJC-1295 No DAC on the Lab Bench</a></li><li><a href="#what-preclinical-studies-track-on-the-gh-and-igf-1-axis">What Preclinical Studies Track on the GH and IGF-1 Axis</a></li><li><a href="#fda-research-only-status-and-peer-reviewed-references">FDA Research-Only Status and Peer-Reviewed References</a></li></ol>
+    </nav>
+    <article class="prose-reading reader-sheet">
+<p>This 5 mg vial of lyophilized CJC-1295 No DAC (Mod GRF 1-29) is a short-acting synthetic GHRH analog built without the Drug Affinity Complex linker. We keep it in stock in the United States and send every active batch to an independent third-party analytical laboratory before it goes live. Our current lot tested at 99.82% purity by UHPLC-MS and HPLC, and we supply it strictly for laboratory research use only.</p>
+<h3 id="5-mg-vial-pricing-and-volume-tiers">5 mg Vial Pricing and Volume Tiers</h3>
+<ul><li><strong>Single 5 mg vial (in stock):</strong> Each sealed, labeled vial holds 5 mg of white freeze-dried powder for $54.00, marked down from $67.00 (a $13.00 or 19% savings).</li><li><strong>Volume and repeat savings:</strong> Order 2 vials at $51.30 each (5% off), 3 vials at $48.60 each (10% off, our most popular tier), or 10 or more vials at $45.90 each (15% off). Subscribe &amp; Save also takes 15% off recurring orders, and wholesale pricing is open on request.</li><li><strong>Why verified purity matters:</strong> Skipping third-party testing makes a vial look inexpensive upfront, yet untested powder can waste weeks of bench work with degraded potency or the wrong sequence.</li></ul>
+<h3 id="us-shipping-and-bacteriostatic-water-add-ons">US Shipping and Bacteriostatic Water Add-Ons</h3>
+<ul><li><strong>Fast US dispatch:</strong> Every order ships within 24 hours from the United States, with orders placed before the 5:00 PM PST/PDT daily cutoff dispatching within 24 hours or the next business day.</li><li><strong>Tracked ground delivery:</strong> We ship via USPS Ground in sealed packaging (3 to 7 business days, with tracking provided when available) for a $15.00 flat rate, and we provide free US shipping on orders over $150.</li></ul>
+<p>Lyophilized powder needs sterile water or <a href="https://nextgenpeps.com/shop/bacteriostatic-water">bacteriostatic water</a> to dissolve into a working stock solution, and you can add a vial straight from our store.</p>
+<p>We supply this compound strictly as a laboratory reagent for laboratory research use only, never for consumption, veterinary use, clinical care, or diagnostic use, with full regulatory terms at the bottom of this page.</p>
+<h2 id="molecular-specifications-and-third-party-purity-testing">Molecular Specifications and Third-Party Purity Testing</h2>
+<div class="tablewrap"><table><thead><tr><th>Specification</th><th>Details</th></tr></thead><tbody><tr><td>Common Names</td><td>CJC-1295 No DAC, Mod GRF 1-29, Modified GRF 1-29, Tetrasubstituted GRF(1-29)</td></tr><tr><td>CAS Number</td><td>863288-34-0</td></tr><tr><td>Molecular Formula</td><td>C152H252N44O42</td></tr><tr><td>Molecular Weight</td><td>3,367.97 g/mol</td></tr><tr><td>Amino Acid Count</td><td>29 amino acids</td></tr><tr><td>Amino Acid Sequence</td><td>Tyr-D-Ala-Asp-Ala-Ile-Phe-Thr-Gln-Ser-Tyr-Arg-Lys-Val-Leu-Ala-Gln-Leu-Ser-Ala-Arg-Lys-Leu-Leu-Gln-Asp-Ile-Leu-Ser-Arg-NH2</td></tr><tr><td>Physical Form</td><td>White lyophilized powder, 5 mg per sealed vial</td></tr><tr><td>Tested Lot Purity</td><td>99.82% by UHPLC-MS and HPLC (&gt;99% label spec, tested February 10, 2026)</td></tr><tr><td>Storage Temperatures</td><td>At or below -20 C dry (dark, dry) / 2 to 8 C liquid (dark)</td></tr></tbody></table></div>
+<h3 id="why-four-amino-acid-swaps-stabilize-mod-grf-1-29">Why Four Amino Acid Swaps Stabilize Mod GRF 1-29</h3>
+<p>Native growth hormone-releasing hormone (GHRH) is 44 amino acids long, though only the first 29 switch on the receptor. That 29-piece core is <a href="https://nextgenpeps.com/shop/sermorelin">Sermorelin</a>, and blood enzymes cleave it apart in minutes (PMID 2565342). Mod GRF 1-29 addresses that rapid cleavage by swapping four amino acids along the chain (D-Ala at position 2, Gln at 8, Ala at 15, and Leu at 27) (PMID 7937325). Those four substitutions resist rapid breakdown by the DPP-IV enzyme, while omitting the DAC linker keeps the signaling window brief.</p>
+<h3 id="independent-synthesis-verification-for-the-current-batch">Independent Synthesis Verification for the Current Batch</h3>
+<p>Every batch starts with solid-phase peptide synthesis, moves through reverse-phase purification, and ends as a dry freeze-dried cake in a sealed vial. Before we list a lot, an independent third-party analytical laboratory runs RP-HPLC/UHPLC and mass spectrometry to confirm the exact molecule and screen out leftover synthesis fragments. To be completely transparent about this current batch (tested February 10, 2026 at 99.82% purity), independent testing verified chemical purity and identity, and this specific lot was not tested for bacterial endotoxin.</p>
+<h3 id="how-to-verify-your-lot-matched-certificate-of-analysis">How to Verify Your Lot-Matched Certificate of Analysis</h3>
+<p>You can download the lot-matched PDF Certificate of Analysis right on this product page or look up every active batch in our <a href="https://nextgenpeps.com/coa-library">COA Library</a> before you buy. We publish third-party COAs rather than a separate SDS file on the listing, and reading a certificate takes four quick checks:</p>
+<ol><li><strong>Match your vial to the lot record:</strong> Check the batch details on your sealed 5 mg vial against the February 10, 2026 PDF certificate so you know the report belongs to the exact lot in your lab.</li><li><strong>Confirm molecular identity:</strong> Look at the mass spectrometry result to verify the compound matches the expected 3,367.97 g/mol weight for C152H252N44O42.</li><li><strong>Check chromatographic purity:</strong> Read the main HPLC/UHPLC peak area (99.82% on this batch), which measures intact Mod GRF 1-29 compared against truncated chains or synthesis byproducts.</li><li><strong>Separate purity from net peptide content:</strong> Purity tells you how clean the peptide fraction is, whereas net peptide content is a separate gravimetric/elemental analysis (not included on our current UHPLC-MS/HPLC certificate) that subtracts residual moisture and salt counter-ions from the dry cake.</li></ol>
+<h2 id="what-cjc-1295-no-dac-is-and-how-it-works">What CJC-1295 No DAC Is and How It Works</h2>
+<p>The name &quot;CJC-1295&quot; causes frequent confusion because one label gets stretched across two distinct peptides. Full <a href="https://nextgenpeps.com/shop/cjc-1295">CJC-1295 with DAC</a> carries a Drug Affinity Complex (DAC) chemical tag on one end. That tag binds covalently to circulating serum albumin, keeping the molecule active for days at a time (PMID 15817669). CJC-1295 No DAC (also written as Mod GRF 1-29, CJC-1295 without DAC, or CJC-1295 non-DAC) omits that tag completely. Without DAC, the peptide does not conjugate to albumin, clears rapidly, and acts as a true short-acting GHRH analog.</p>
+<h3 id="how-mod-grf-1-29-triggers-a-natural-growth-hormone-pulse">How Mod GRF 1-29 Triggers a Natural Growth Hormone Pulse</h3>
+<p>In mammalian pituitary research models, CJC-1295 without DAC drives growth hormone signaling in three clear steps:</p>
+<ol><li><strong>Binding the pituitary receptor:</strong> The peptide binds GHRH receptors on anterior pituitary somatotroph cells, activating intracellular cyclic AMP (cAMP) signaling.</li><li><strong>Firing a short, natural pulse:</strong> Because its functional half-life lasts roughly 30 minutes, those pituitary cells release a brief burst of endogenous growth hormone (GH) and return cleanly to baseline.</li><li><strong>Triggering IGF-1 inside normal brakes:</strong> That GH pulse signals hepatic cells to produce insulin-like growth factor 1 (IGF-1), while endogenous somatostatin and IGF-1 negative feedback loops regulate the pathway.</li></ol>
+<h3 id="core-research-questions-tested-with-cjc-1295-no-dac">Core Research Questions Tested With CJC-1295 No DAC</h3>
+<p>Published lab and preclinical studies use CJC-1295 non-DAC to investigate five main scientific questions:</p>
+<ul><li><strong>Receptor kinetics and stability:</strong> Measuring how well the four amino acid swaps resist DPP-IV cleavage and stimulate cAMP compared with native GRF(1-29).</li><li><strong>Pulsatile hormone timing:</strong> Mapping how brief bursts preserve natural peaks and troughs in endocrine models.</li><li><strong>Receptor sensitivity:</strong> Testing whether intermittent pulses keep pituitary cells responsive across repeated cycles without receptor down-regulation (PMID 3009146).</li><li><strong>Dual-receptor synergy assays:</strong> Pairing GHRH analogs with ghrelin-receptor compounds to measure amplified cAMP signaling (PMID 12446584).</li><li><strong>Anti-doping assay standards:</strong> Building reference mass-spectrometry methods to detect synthetic GHRH analogs in analytical screening (PMID 34665524). While separate GHRH, GH, and IGF-1 axis agents hold specific FDA approvals, CJC-1295 No DAC remains strictly investigational with no FDA-approved medical uses.</li></ul>
+<h2 id="how-cjc-1295-no-dac-compares-with-cjc-1295-with-dac">How CJC-1295 No DAC Compares With CJC-1295 With DAC</h2>
+<div class="tablewrap"><table><thead><tr><th>Feature</th><th>CJC-1295 No DAC (Mod GRF 1-29)</th><th>CJC-1295 With DAC</th></tr></thead><tbody><tr><td>Molecular Structure</td><td>29-amino-acid substituted GHRH core, no linker</td><td>Same substituted core plus a C-terminal DAC tag</td></tr><tr><td>Albumin Binding</td><td>Does not bind serum albumin</td><td>Binds covalently to circulating serum albumin</td></tr><tr><td>Functional Half-Life</td><td>Roughly 30 minutes</td><td>Roughly 6 to 8 days</td></tr><tr><td>GH Release Pattern</td><td>Brief, sharp pulses with clean baseline troughs</td><td>Elevated basal trough levels with preserved pulses</td></tr><tr><td>Typical Study Schedule</td><td>Short-interval or daily assay timing</td><td>Single-exposure or multi-day assay windows</td></tr><tr><td>Receptor Desensitization Risk</td><td>Intermittent pulses allow baseline recovery between exposures</td><td>Continuous GRF exposure downregulates binding sites in vitro, though short-term in vivo pulsatility persists</td></tr><tr><td>Clearance and Control</td><td>Clears rapidly for clean variable adjustment</td><td>Persists in circulation for several days</td></tr></tbody></table></div>
+<h3 id="why-multi-day-gh-claims-do-not-apply-to-mod-grf-1-29">Why Multi-Day GH Claims Do Not Apply to Mod GRF 1-29</h3>
+<p>Most multi-day GH elevation figures cited online for CJC-1295 refer to the wrong molecule. The 2006 endocrine studies reporting multi-day elevation in GH and IGF-1 tested long-acting CJC-1295 with DAC (PMID 16352683; PMID 17018654), not Mod GRF 1-29. Attributing week-long kinetics to the No DAC form misstates the pharmacology. That difference in half-life also changes how off-target signals behave in an assay: once a DAC-tagged peptide binds albumin, signaling persists for days, whereas CJC-1295 No DAC clears in minutes, protects baseline troughs, and allows immediate experimental control.</p>
+<h3 id="choosing-between-cjc-1295-no-dac-and-with-dac-for-your-assay">Choosing Between CJC-1295 No DAC and With DAC for Your Assay</h3>
+<p>Picking between the two versions comes down to what your experiment needs to measure. Researchers choose CJC-1295 No DAC when they want natural pulsatile timing, tight control over assay windows, lower receptor fatigue, fast washout between test groups, or clean pairing with a second secretagogue. <a href="https://nextgenpeps.com/shop/cjc-1295">CJC-1295 with DAC</a> (also stocked in our catalog) fits the narrower setup where a study specifically tests continuous, multi-day GHRH stimulation.</p>
+<h3 id="how-mod-grf-1-29-compares-with-sermorelin-tesamorelin-and-ipamorelin">How Mod GRF 1-29 Compares With Sermorelin, Tesamorelin, and Ipamorelin</h3>
+<div class="tablewrap"><table><thead><tr><th>Compound</th><th>Pathway or Structure</th><th>Functional Duration</th><th>Regulatory and Feedback Difference</th></tr></thead><tbody><tr><td>CJC-1295 No DAC</td><td>Tetrasubstituted GRF(1-29) on GHRH receptor</td><td>About 30 minutes</td><td>Unapproved research reagent; preserves natural feedback</td></tr><tr><td>Sermorelin</td><td>Native GRF(1-29) on GHRH receptor</td><td>About 10 to 20 minutes</td><td>Breaks down faster; stocked as a research compound</td></tr><tr><td>Tesamorelin</td><td>Hexenoyl-modified 44-aa GHRH analog</td><td>About 26 to 38 minutes</td><td>Separate prescription drug history; stocked for research only</td></tr><tr><td>Ipamorelin</td><td>Pentapeptide on ghrelin (GHS-R1a) receptor</td><td>About 2 hours</td><td>Unapproved research reagent; selective, no GHRH binding</td></tr><tr><td>Synthetic Exogenous GH</td><td>Full 191-amino-acid recombinant GH protein</td><td>Hours (direct hormone)</td><td>Prescription biologic; bypasses pituitary and blunts feedback</td></tr></tbody></table></div>
+<h2 id="pairing-cjc-1295-no-dac-with-ipamorelin-in-dual-receptor-studies">Pairing CJC-1295 No DAC With Ipamorelin in Dual-Receptor Studies</h2>
+<p>In pituitary signaling studies, Mod GRF 1-29 is often paired with <a href="https://nextgenpeps.com/shop/ipamorelin">Ipamorelin</a> because each compound activates a distinct receptor on the same somatotroph cell. CJC-1295 No DAC activates the GHRH receptor to raise cAMP, while Ipamorelin activates the ghrelin receptor (GHS-R1a) to mobilize intracellular calcium, a pathway shown to amplify GHRH-induced cAMP signaling in pituitary cell models (PMID 12446584). In preclinical selectivity assays, Ipamorelin stimulates GH release without altering prolactin or raising ACTH and cortisol above GHRH-stimulated levels (PMID 9849822). Even with that clear receptor mechanism, no long-term controlled safety datasets have been published on the combined pairing.</p>
+<h3 id="why-standalone-vials-outperform-pre-mixed-blends">Why Standalone Vials Outperform Pre-Mixed Blends</h3>
+<p>Pre-mixed blends look convenient on paper, yet standalone vials solve three real problems on the lab bench:</p>
+<ul><li><strong>Clean single-compound proof:</strong> Each standalone vial carries its own clear UHPLC-MS/HPLC purity certificate. You get 99.82% verified purity on this 5 mg CJC-1295 No DAC vial, and we stock standalone <a href="https://nextgenpeps.com/shop/ipamorelin">Ipamorelin</a> separately at 99.78% purity for $63.00 (marked down from $79.00).</li><li><strong>Exact ratio control:</strong> Separate vials let you hold Mod GRF 1-29 steady near GHRH receptor saturation while titrating Ipamorelin independently.</li><li><strong>Better control arms:</strong> You can run single-compound baselines or omit one reagent without discarding an entire mixed vial.</li></ul>
+<h3 id="why-you-should-never-store-both-peptides-in-one-shared-vial">Why You Should Never Store Both Peptides in One Shared Vial</h3>
+<p>Keep separate compounds apart until the exact moment your assay runs. Reconstitute each lyophilized vial in its own clean solvent volume and keep each liquid in its own labeled vial at 2 to 8 C. Never mix two reconstituted peptides inside one shared storage vial, because mismatched pH levels can accelerate degradation or cause solution turbidity. When an experiment calls for both compounds, draw each measured sample separately immediately before adding them to the test system.</p>
+<h2 id="reconstituting-and-storing-cjc-1295-no-dac-on-the-lab-bench">Reconstituting and Storing CJC-1295 No DAC on the Lab Bench</h2>
+<h3 id="dry-freeze-dried-storage-vs-refrigerated-liquid-stability">Dry Freeze-Dried Storage vs. Refrigerated Liquid Stability</h3>
+<ul><li><strong>Stable in US transit:</strong> Dry lyophilized Mod GRF 1-29 holds up well at normal ambient temperatures during our 3 to 7 business day USPS Ground shipping window.</li><li><strong>Store dry vials frozen:</strong> When your package arrives, place unopened sealed vials at or below -20 C, protected from light and moisture.</li><li><strong>Refrigerate after mixing:</strong> Store the reconstituted vial at 2 to 8 C away from light for routine bench use (or divide sterile buffer stocks into single-use aliquots frozen at -20 C or colder for longer storage), and avoid repeated freeze-thaw cycles that degrade peptide chains.</li><li><strong>Inspect clarity every time:</strong> A clean solution stays crystal clear; discard any vial that appears cloudy, tinted, or contains visible particulates.</li></ul>
+<h3 id="how-to-reconstitute-a-5-mg-vial-into-a-stock-solution">How to Reconstitute a 5 mg Vial Into a Stock Solution</h3>
+<p>Mixing a clean benchtop stock solution takes gentle handling and straightforward volume math:</p>
+<ol><li><strong>Prep the vial:</strong> Wipe the rubber stopper with an alcohol swab and let the cold dry vial equilibrate briefly at room temperature before opening.</li><li><strong>Run solvent down the glass:</strong> Draw sterile or bacteriostatic water, point the needle tip at the inner glass wall, and press slowly so the liquid slides onto the dry cake instead of blasting it.</li><li><strong>Swirl softly without shaking:</strong> Roll the vial gently between your fingers until completely dissolved, since hard shaking can shear and aggregate fragile peptides.</li><li><strong>Calculate stock strength:</strong> Dissolving one 5 mg (5,000 mcg) vial in 2.5 mL of bacteriostatic water gives a 2,000 mcg/mL (2 mg/mL) stock solution, where each 10 uL (0.01 mL) calibrated micropipette aliquot delivers 20 mcg of peptide for serial dilution into in vitro media or weight-scaled animal assay buffers.</li></ol>
+<h3 id="published-preclinical-assay-benchmarks-and-timing-windows">Published Preclinical Assay Benchmarks and Timing Windows</h3>
+<p>We do not provide administration instructions, because CJC-1295 No DAC has no FDA-approved use and is supplied strictly for laboratory research use only. The table below summarizes methodological parameters commonly reported in published preclinical endocrine literature.</p>
+<div class="tablewrap"><table><thead><tr><th>Literature Parameter</th><th>Published Research Reference</th></tr></thead><tbody><tr><td>Receptor Concentration-Response Scaling</td><td>Published GHRH-analog studies scale test exposure by animal mass (mcg/kg) and measure anterior pituitary GRF-receptor activation in preclinical models</td></tr><tr><td>Pulse Frequency</td><td>Repetitive intermittent pulses compared against continuous exposure in pituitary GH-secretion models</td></tr><tr><td>Responsiveness Windows</td><td>Serial baseline and follow-up sampling windows used to evaluate somatotroph sensitization and desensitization across repeated exposures</td></tr><tr><td>Metabolic Timing Window</td><td>Standardized fasted or low-glucose assay baselines (with animal feed withheld around sampling windows)</td></tr></tbody></table></div>
+<h3 id="why-fasted-and-low-glucose-baselines-matter-in-gh-assays">Why Fasted and Low-Glucose Baselines Matter in GH Assays</h3>
+<p>Timing around feeding and glucose matters in animal and cellular assays because of one hormone: somatostatin. When blood glucose and insulin climb after feeding or glucose loading, somatostatin rises behind them and inhibits pituitary somatotrophs. Running assays in a standardized fasted or low-glucose baseline keeps that inhibitory brake lifted so researchers can measure the true GHRH-receptor pulse without metabolic confounding.</p>
+<h2 id="what-preclinical-studies-track-on-the-gh-and-igf-1-axis">What Preclinical Studies Track on the GH and IGF-1 Axis</h2>
+<p>Published endocrine and animal research connects GH and IGF-1 signaling to four broad biological areas. Observing GH or IGF-1 elevation in a lab model does not establish downstream clinical outcomes, so these domains remain strictly investigational:</p>
+<ul><li><strong>Sleep-architecture neurobiology:</strong> Neuroendocrine and rodent studies explore how GHRH receptor activity interacts with slow-wave sleep cycles and nocturnal GH pulses.</li><li><strong>Muscle protein synthesis and tissue repair:</strong> Preclinical animal and cell studies track GH and IGF-1 pathways linked to nitrogen balance, muscle repair signaling, and connective tissue recovery.</li><li><strong>Lipid metabolism signaling:</strong> Metabolic assays measure how pulsatile GH activates lipolysis and mobilizes free fatty acids from adipocytes.</li><li><strong>Collagen and fibroblast turnover:</strong> In vitro fibroblast and preclinical tissue studies examine IGF-1 signaling tied to collagen synthesis and extracellular matrix renewal.</li></ul>
+<h3 id="how-gh-pulses-and-serum-igf-1-move-on-different-timelines">How GH Pulses and Serum IGF-1 Move on Different Timelines</h3>
+<p>In laboratory models, GH and IGF-1 move on two separate timelines. Pituitary GH rises within minutes of GHRH-receptor binding and drops rapidly back to baseline. Hepatic IGF-1 responds more slowly, requiring repeated stimulation across days to weeks before settling at a new steady level. Because downstream tissue changes lag behind acute receptor signaling, preclinical endocrine protocols quantify baseline and follow-up serum IGF-1 to measure GH-axis output, alongside fasting glucose and glycated hemoglobin (HbA1c) biomarkers to monitor glycemic drift across study groups.</p>
+<h3 id="off-target-signals-and-metabolic-boundaries-in-ghrh-research">Off-Target Signals and Metabolic Boundaries in GHRH Research</h3>
+<p>Researchers reviewing GHRH-analog literature monitor four clear biological boundaries:</p>
+<ul><li><strong>Vasodilatory signals and local tissue reactivity:</strong> Preclinical vascular models document GHRH-agonist vascular relaxation and IGF-1-mediated nitric-oxide vasodilation, while FDA compounding reviews of CJC-1295 note systemic vasodilatory reactions and localized tissue responses.</li><li><strong>Markers of supraphysiologic GH/IGF-1 drive:</strong> Overdriving the somatotropic axis in vivo alters sodium-water retention, extracellular fluid volume, and connective-tissue expansion.</li><li><strong>Glucose and insulin counter-regulation:</strong> Growth hormone counteracts insulin signaling, so sustained GH and IGF-1 elevation can raise fasting glucose and reduce insulin sensitivity in mammalian models.</li><li><strong>GH-axis specificity (separate from the gonadal axis):</strong> Mod GRF 1-29 targets anterior pituitary GHRH receptors on the somatotropic (GH and IGF-1) pathway, which operates independently of the GnRH-regulated hypothalamic-pituitary-gonadal axis governing LH, FSH, and gonadal steroidogenesis.</li></ul>
+<h3 id="biological-exclusions-and-historical-ghrh-development-context">Biological Exclusions and Historical GHRH Development Context</h3>
+<p>Standalone CJC-1295 No DAC lacks long-term controlled safety datasets (published 28- and 49-day studies evaluated DAC-conjugated CJC-1295) and is restricted strictly to laboratory research, where verified chemical purity prevents synthesis impurities from confounding bench data. In preclinical models, elevated IGF-1 acts as a mitogenic factor that accelerates proliferation in neoplastic cell lines and tumor-bearing animal models, while GH counter-regulation alters glucose homeostasis in diabetic or insulin-resistant assay models. Historically, commercial development of CJC-1295 with DAC ended in 2006 after an adverse cardiovascular event halted development, and subsequent FDA compounding reviews cited vasodilatory and chronotropic pharmacology signals across GHRH analogs.</p>
+<h2 id="fda-research-only-status-and-peer-reviewed-references">FDA Research-Only Status and Peer-Reviewed References</h2>
+<h3 id="fda-section-503a-status-and-research-company-terms">FDA Section 503A Status and Research Company Terms</h3>
+<p>Neither CJC-1295 No DAC nor CJC-1295 with DAC is approved by the FDA for clinical or veterinary use. In reviewing bulk drug substances nominated for compounding, the FDA cited potential safety risks with CJC-1295 and proposed in December 2024 not to include CJC-1295 (free base or acetate) on the Section 503A Bulks List. NextGenPeps (operated by NUTRL LLC in San Diego, CA) is a research chemical company, not a 503A compounding pharmacy and not a 503B outsourcing facility under the Federal Food, Drug, and Cosmetic Act. We supply our lyophilized vials strictly for laboratory research use only, never for consumption, veterinary use, clinical treatment, diagnostic use, cosmetic use, or dietary use. All sales are final (orders are not eligible for refunds, returns, or exchanges), with free reshipment if we send the wrong item and case-by-case review for transit issues; researchers should inspect sealed packaging upon arrival and contact support promptly if packaging or labeling appears damaged.</p>
+<h3 id="wada-anti-doping-classification">WADA Anti-Doping Classification</h3>
+<p>Under Section S2 of the World Anti-Doping Agency (WADA) Prohibited List, every GHRH analog, including both CJC-1295 with DAC and CJC-1295 No DAC (Mod GRF 1-29), is prohibited at all times in drug-tested competitive sport.</p>
+<h3 id="peer-reviewed-endocrine-literature">Peer-Reviewed Endocrine Literature</h3>
+<p>Published pharmacokinetic studies primarily evaluated DAC-conjugated CJC-1295 rather than standalone Mod GRF 1-29; citing peer-reviewed papers below provides scientific context without making clinical claims for any supplied laboratory reagent:</p>
+<ol><li><strong>Teichman et al. (2006), <em>Journal of Clinical Endocrinology &amp; Metabolism</em>:</strong> Reported multi-day GH and IGF-1 elevation following DAC-conjugated CJC-1295. PMID 16352683.</li><li><strong>Ionescu and Frohman (2006), <em>Journal of Clinical Endocrinology &amp; Metabolism</em>:</strong> Showed that pulsatile GH secretion persisted above an elevated baseline following DAC-linked CJC-1295. PMID 17018654.</li><li><strong>Jette et al. (2005), <em>Endocrinology</em>:</strong> Characterized tetrasubstituted GRF(1-29) albumin bioconjugates, anterior pituitary GRF-receptor activation in rats, and identification of CJC-1295. PMID 15817669.</li><li><strong>Frohman et al. (1989), <em>Journal of Clinical Investigation</em>:</strong> Characterized rapid DPP-IV and trypsin-like enzymatic degradation of native GHRH in plasma. PMID 2565342.</li><li><strong>Raun et al. (1998), <em>European Journal of Endocrinology</em>:</strong> Identified Ipamorelin as a selective GH secretagogue without ACTH or cortisol elevation. PMID 9849822.</li><li><strong>Cunha and Frohman / Endocrinology (2002):</strong> Demonstrated potentiation of GHRH-induced cAMP signaling by ghrelin-receptor secretagogues in co-transfected cells. PMID 12446584.</li><li><strong>Bilezikjian et al. (1986), <em>Endocrinology</em>:</strong> Linked continuous GRF exposure to down-regulation of anterior pituitary GRF binding sites. PMID 3009146.</li><li><strong>Drug Testing and Analysis (2021):</strong> Reviewed analytical mass-spectrometry detection methods for synthetic GHRH analogs. PMID 34665524.</li></ol>
+<p>Qualified US researchers can review our current lot's published 99.82% UHPLC-MS/HPLC Certificate of Analysis, choose a 5 mg vial tier at the top of this page, and order directly with delivery that ships within 24 hours from the United States and free US shipping on orders over $150.</p>
+</article>
+  </div>
+</div></section><section role="tabpanel" id="panel-coa" aria-labelledby="tab-coa" class="tab-panel" hidden><div class="coa-shell">
+    <section class="coa-section">
+      <div class="strategy-card-kicker"><i class="status-dot dot-emerald"></i>Citation Verification</div>
+      <p>9 of 9 citations resolved against PubMed at build time. Every PMID below was fetched and its record compared with the claim made in the page copy. This panel is produced by the verifier, not written by hand.</p>
+      <div class="tablewrap"><table><thead><tr><th>Status</th><th>PMID</th><th>Claim It Supports</th><th>PubMed Record</th></tr></thead><tbody><tr><td><i class="status-dot dot-emerald"></i>verified</td><td><a href="https://pubmed.ncbi.nlm.nih.gov/15817669/"><code>15817669</code></a></td><td>Tetrasubstituted GRF(1-29)-albumin bioconjugates (CJC-1295) activate anterior pituitary GRF receptors in rat models.</td><td>Human growth hormone-releasing factor (hGRF)1-29-albumin bioconjugates activate the GRF receptor on the anterior pituitary in rats: identification of CJC-1295 as a long-lasting GRF analog &mdash; Endocrinology 2005</td></tr><tr><td><i class="status-dot dot-emerald"></i>verified</td><td><a href="https://pubmed.ncbi.nlm.nih.gov/17018654/"><code>17018654</code></a></td><td>Pulsatile growth hormone secretion persists above baseline during continuous stimulation by DAC-conjugated CJC-1295.</td><td>Pulsatile secretion of growth hormone (GH) persists during continuous stimulation by CJC-1295, a long-acting GH-releasing hormone analog &mdash; J Clin Endocrinol Metab 2006</td></tr><tr><td><i class="status-dot dot-emerald"></i>verified</td><td><a href="https://pubmed.ncbi.nlm.nih.gov/16352683/"><code>16352683</code></a></td><td>DAC-conjugated CJC-1295 produces prolonged multi-day elevation of GH and IGF-1 distinct from short-acting Mod GRF 1-29.</td><td>Prolonged stimulation of growth hormone (GH) and insulin-like growth factor I secretion by CJC-1295, a long-acting analog of GH-releasing hormone, in healthy adults &mdash; J Clin Endocrinol Metab 2006</td></tr><tr><td><i class="status-dot dot-emerald"></i>verified</td><td><a href="https://pubmed.ncbi.nlm.nih.gov/2565342/"><code>2565342</code></a></td><td>Dipeptidylpeptidase IV and trypsin-like enzymes rapidly degrade native GHRH in plasma.</td><td>Dipeptidylpeptidase IV and trypsin-like enzymatic degradation of human growth hormone-releasing hormone in plasma &mdash; J Clin Invest 1989</td></tr><tr><td><i class="status-dot dot-emerald"></i>verified</td><td><a href="https://pubmed.ncbi.nlm.nih.gov/7937325/"><code>7937325</code></a></td><td>Targeted amino acid substitutions along GRF(1-29) enhance proteolytic stability and receptor potency.</td><td>Enhanced stability and potency of novel growth hormone-releasing factor (GRF) analogues derived from rodent and human GRF sequences &mdash; Peptides 1994</td></tr><tr><td><i class="status-dot dot-emerald"></i>verified</td><td><a href="https://pubmed.ncbi.nlm.nih.gov/3009146/"><code>3009146</code></a></td><td>Continuous GRF exposure induces pituitary somatotroph desensitization associated with down-regulation of GRF binding sites.</td><td>Desensitization to growth hormone-releasing factor (GRF) is associated with down-regulation of GRF-binding sites &mdash; Endocrinology 1986</td></tr><tr><td><i class="status-dot dot-emerald"></i>verified</td><td><a href="https://pubmed.ncbi.nlm.nih.gov/12446584/"><code>12446584</code></a></td><td>Ghrelin receptor agonists potentiate GHRH-induced cyclic AMP signaling in cells co-expressing GHRH-R and GHS-R1a.</td><td>Ghrelin and growth hormone (GH) secretagogues potentiate GH-releasing hormone (GHRH)-induced cyclic adenosine 3',5'-monophosphate production in cells expressing transfected GHRH and GH secretagogue receptors &mdash; Endocrinology 2002</td></tr><tr><td><i class="status-dot dot-emerald"></i>verified</td><td><a href="https://pubmed.ncbi.nlm.nih.gov/9849822/"><code>9849822</code></a></td><td>Ipamorelin acts as a selective growth hormone secretagogue without altering ACTH or cortisol above baseline.</td><td>Ipamorelin, the first selective growth hormone secretagogue &mdash; Eur J Endocrinol 1998</td></tr><tr><td><i class="status-dot dot-emerald"></i>verified</td><td><a href="https://pubmed.ncbi.nlm.nih.gov/34665524/"><code>34665524</code></a></td><td>Analytical mass-spectrometry methods detect synthetic GHRH analogs for laboratory screening and verification.</td><td>Advances in the detection of growth hormone releasing hormone synthetic analogs &mdash; Drug Test Anal 2021</td></tr></tbody></table></div>
+    </section>
+  </div></section><section role="tabpanel" id="panel-publish" aria-labelledby="tab-publish" class="tab-panel" hidden><section class="agent-publish-header">
+  <div class="strategy-card-kicker">Publish with Your Agent</div>
+  <p>Target page: <code>https://nextgenpeps.com/shop/cjc-no-dac</code></p>
+  <p>Set the page title to <strong>CJC-1295 No DAC (5 mg) | Lab-Tested Research Peptide</strong> and the H1 to <strong>CJC-1295 Without DAC (Mod GRF 1-29) 5 mg</strong>, then replace the page body with the markdown from tab 2. Keep every heading level as written; the H2 order is the section order.</p>
+  <p>Publish as a draft first. Do not push live until Henry has reviewed it.</p>
+</section></section><script>
+(function(){
+  var tabBtns = Array.prototype.slice.call(document.querySelectorAll('[role="tab"]'));
+  var tabPanels = Array.prototype.slice.call(document.querySelectorAll('[role="tabpanel"]'));
+  function applyTab(id) {
+    tabBtns.forEach(function(btn) {
+      var active = btn.getAttribute('data-tab') === id;
+      btn.setAttribute('aria-selected', active ? 'true' : 'false');
+      if (active) btn.classList.add('active');
+      else btn.classList.remove('active');
+    });
+    tabPanels.forEach(function(panel) {
+      if (panel.id === 'panel-' + id) panel.removeAttribute('hidden');
+      else panel.setAttribute('hidden', '');
+    });
+  }
+  function activateTab(id) {
+    applyTab(id);
+  }
+  tabBtns.forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      var id = btn.getAttribute('data-tab');
+      if (id) activateTab(id);
+    });
+  });
+
+  // Copy buttons (Markdown, HTML, Agent Prompt)
+  var copyBtns = Array.prototype.slice.call(document.querySelectorAll('[data-copy-target]'));
+  copyBtns.forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      var targetId = btn.getAttribute('data-copy-target');
+      var defaultLabel = btn.getAttribute('data-copy-label') || 'Copy';
+      var el = targetId ? document.getElementById(targetId) : null;
+      if (!el) return;
+      var text = el.value !== undefined ? el.value : (el.textContent || '');
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function() {
+          btn.textContent = 'Copied ✓';
+          setTimeout(function() { btn.textContent = defaultLabel; }, 2000);
+        });
+      }
+    });
+  });
+
+  // Global report theme sync (Dark Studio <-> Daylight Light Mode)
+  var readerStage = document.getElementById('reader-stage');
+  var themeBtns = Array.prototype.slice.call(document.querySelectorAll('[data-reader-theme-set]'));
+  function applyReaderSurface(mode) {
+    if (readerStage) readerStage.setAttribute('data-reader-theme', mode);
+    themeBtns.forEach(function(b) {
+      if (b.getAttribute('data-reader-theme-set') === mode) b.classList.add('active');
+      else b.classList.remove('active');
+    });
+  }
+  function setGlobalTheme(t) {
+    if (t !== 'dark' && t !== 'light') return;
+    document.documentElement.setAttribute('data-theme', t);
+    document.documentElement.style.colorScheme = t;
+    var tb = document.getElementById('atlas-theme-btn');
+    if (tb) tb.textContent = t === 'dark' ? 'Light theme' : 'Dark theme';
+    try { localStorage.setItem('ia.panel.theme', t); } catch (e) {}
+    applyReaderSurface(t === 'light' ? 'daylight' : 'dark');
+  }
+  var initialGlobalTheme = document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+  setGlobalTheme(initialGlobalTheme);
+  var atlasThemeBtn = document.getElementById('atlas-theme-btn');
+  if (atlasThemeBtn) {
+    atlasThemeBtn.addEventListener('click', function() {
+      var cur = document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+      setGlobalTheme(cur === 'dark' ? 'light' : 'dark');
+    });
+  }
+  window.addEventListener('message', function(ev) {
+    if (ev && ev.data && ev.data.type === 'ia-theme') setGlobalTheme(ev.data.theme);
+  });
+
+  // 1-Click Reader Surface Toggle (Dark Studio vs. Daylight Reader)
+  themeBtns.forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      var mode = btn.getAttribute('data-reader-theme-set') || 'dark';
+      applyReaderSurface(mode);
+    });
+  });
+
+  // Interactive Competitor Workbench (Master-Detail + Filter Pills + Prev/Next)
+  var compItems = Array.prototype.slice.call(document.querySelectorAll('.comp-item[data-comp-idx], .comp-bar-row[data-comp-name]'));
+  var compTitle = document.getElementById('comp-inspector-title');
+  var compKicker = document.getElementById('comp-inspector-kicker');
+  var compMeta = document.getElementById('comp-inspector-meta');
+  var compCover = document.getElementById('comp-inspector-cover');
+  var compBody = document.getElementById('comp-inspector-body');
+  var compUrl = document.getElementById('comp-inspector-url');
+  var compUrlWrap = document.getElementById('comp-inspector-url-wrap');
+  var compCleanUrl = document.getElementById('comp-inspector-clean-url');
+  var compWordsVal = document.getElementById('comp-metric-words-val');
+  var compWordsSub = document.getElementById('comp-metric-words-sub');
+  var compWordsBar = document.getElementById('comp-metric-words-bar');
+  var compAuthVal = document.getElementById('comp-metric-auth-val');
+  var compAuthSub = document.getElementById('comp-metric-auth-sub');
+  var compLane = document.getElementById('comp-metric-lane');
+  var compLanePill = document.getElementById('comp-metric-lane-pill');
+  var compHeadLanePill = document.getElementById('comp-head-lane-pill');
+  var compLaneCard = document.getElementById('comp-lane-card');
+  var compPrev = document.getElementById('comp-prev-btn');
+  var compNext = document.getElementById('comp-next-btn');
+  var filterBtns = Array.prototype.slice.call(document.querySelectorAll('.comp-filter-btn[data-comp-filter]'));
+
+  function selectCompRow(row) {
+    if (!row) return;
+    compItems.forEach(function(r) {
+      r.classList.remove('is-active');
+      r.setAttribute('aria-selected', 'false');
+    });
+    row.classList.add('is-active');
+    row.setAttribute('aria-selected', 'true');
+    if (compTitle) compTitle.textContent = row.getAttribute('data-comp-domain') || row.getAttribute('data-comp-name') || '';
+    if (compKicker) compKicker.textContent = row.getAttribute('data-comp-kicker') || '';
+    if (compMeta) compMeta.textContent = row.getAttribute('data-comp-meta') || '';
+    if (compCover) compCover.textContent = row.getAttribute('data-comp-cover') || '';
+    if (compBody) compBody.textContent = row.getAttribute('data-comp-gap') || '';
+    if (compWordsVal) compWordsVal.textContent = row.getAttribute('data-comp-words-val') || '';
+    if (compWordsSub) compWordsSub.textContent = row.getAttribute('data-comp-words-sub') || '';
+    if (compWordsBar) compWordsBar.style.width = (row.getAttribute('data-comp-words-pct') || '0') + '%';
+    if (compAuthVal) compAuthVal.textContent = row.getAttribute('data-comp-auth-val') || '';
+    if (compAuthSub) compAuthSub.textContent = row.getAttribute('data-comp-auth-sub') || '';
+    if (compLane) compLane.textContent = row.getAttribute('data-comp-lane') || '';
+    var lk = row.getAttribute('data-comp-lane-kind') || 'educational';
+    if (compLanePill) {
+      compLanePill.className = 'comp-lane-tag ' + lk;
+      compLanePill.textContent = row.getAttribute('data-comp-lane-type') || row.getAttribute('data-comp-lane-tag') || '';
+    }
+    if (compHeadLanePill) {
+      compHeadLanePill.className = 'comp-lane-tag ' + lk;
+      compHeadLanePill.textContent = row.getAttribute('data-comp-lane-tag') || '';
+    }
+    if (compLaneCard) {
+      compLaneCard.className = 'comp-metric-card kind-' + lk;
+    }
+    if (compCleanUrl) compCleanUrl.textContent = row.getAttribute('data-comp-clean-url') || '';
+    var href = row.getAttribute('data-comp-url') || '';
+    if (compUrl) {
+      if (href) {
+        compUrl.setAttribute('href', href);
+        compUrl.removeAttribute('hidden');
+        if (compUrlWrap) compUrlWrap.removeAttribute('hidden');
+      } else {
+        compUrl.setAttribute('hidden', '');
+        if (compUrlWrap) compUrlWrap.setAttribute('hidden', '');
+      }
+    }
+  }
+
+  compItems.forEach(function(row) {
+    row.addEventListener('click', function() { selectCompRow(row); });
+  });
+
+  function visibleCompItems() {
+    return compItems.filter(function(r) { return !r.hasAttribute('hidden'); });
+  }
+
+  function stepComp(delta) {
+    var vis = visibleCompItems();
+    if (!vis.length) return;
+    var cur = vis.findIndex(function(r) { return r.classList.contains('is-active'); });
+    var next = cur === -1 ? 0 : (cur + delta + vis.length) % vis.length;
+    selectCompRow(vis[next]);
+    if (vis[next] && vis[next].scrollIntoView) {
+      vis[next].scrollIntoView({ block: 'nearest' });
+    }
+  }
+
+  if (compPrev) compPrev.addEventListener('click', function() { stepComp(-1); });
+  if (compNext) compNext.addEventListener('click', function() { stepComp(1); });
+
+  filterBtns.forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      var mode = btn.getAttribute('data-comp-filter') || 'all';
+      filterBtns.forEach(function(b) { b.classList.toggle('is-active', b === btn); });
+      compItems.forEach(function(row) {
+        var pg = row.getAttribute('data-comp-page') || '1';
+        if (mode === 'all' || pg === mode) row.removeAttribute('hidden');
+        else row.setAttribute('hidden', '');
+      });
+      var vis = visibleCompItems();
+      if (vis.length && !vis.some(function(r) { return r.classList.contains('is-active'); })) {
+        selectCompRow(vis[0]);
+      }
+    });
+  });
+
+  // Cursor-tracked specular spotlight on .glass-surface
+  if (window.matchMedia && window.matchMedia('(pointer: fine)').matches) {
+    document.addEventListener('pointermove', function(e) {
+      var cards = document.querySelectorAll('.glass-surface');
+      for (var i = 0; i < cards.length; i++) {
+        var r = cards[i].getBoundingClientRect();
+        if (e.clientY >= r.top - 120 && e.clientY <= r.bottom + 120) {
+          cards[i].style.setProperty('--mx', (e.clientX - r.left) + 'px');
+          cards[i].style.setProperty('--my', (e.clientY - r.top) + 'px');
+        }
+      }
+    }, { passive: true });
+  }
+
+  // Higgsfield Video Loop Loader (only when loop file is ready and reduced-motion is off)
+  var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!reduceMotion && location.protocol !== 'file:') {
+    var vids = document.querySelectorAll('.higgy-stage-video[data-loop-ready="true"]');
+    var isMob = window.innerWidth <= 768;
+    for (var j = 0; j < vids.length; j++) {
+      (function(v) {
+        var src = isMob ? (v.getAttribute('data-src-mobile') || v.getAttribute('data-src')) : v.getAttribute('data-src');
+        if (!src) return;
+        v.src = src;
+        v.addEventListener('canplaythrough', function() {
+          v.classList.add('is-playing');
+          v.play().catch(function(){});
+        }, { once: true });
+        v.load();
+      })(vids[j]);
+    }
+  }
+})();
+</script>
+</body></html>
